@@ -15,10 +15,11 @@
   - *Input Features ($\Phi_{\text{input}}$):* Clean prediction confidence, margin, entropy, input norm.
   - *Execution-State Features ($\Phi_{\text{state}}$):* Intermediate activation statistics (L2 norm, variance, sparsity, max abs, saturation ratio) extracted during clean forward pass.
   - *Nested Models:* Model A ($\Phi_{\text{static}}$), Model B ($\Phi_{\text{static}} \cup \Phi_{\text{input}}$), Model C ($\Phi_{\text{static}} \cup \Phi_{\text{input}} \cup \Phi_{\text{state}}$).
-  - *Incremental Predictive Value:* $\Delta\text{AUROC} = \text{AUROC}_C - \text{AUROC}_B$ and $\Delta\text{AUPRC} = \text{AUPRC}_C - \text{AUPRC}_B$.
+  - *Incremental Predictive Value (Hypothesis 1):* $\Delta\text{AUROC} = \text{AUROC}_C - \text{AUROC}_B > 0$.
   - *Verification Policy ($\pi$):* Scheduling mechanism allocating verification budget across layers.
   - *Residual Harm ($R$):* Proportion of unmitigated harmful faults allowed under policy $\pi$.
   - *Verification Cost ($V$):* Total verification budget consumed.
+  - *Policy Utility (Hypothesis 2):* $V(\pi_C) < V(\pi_B)$ subject to $R(\pi) \le \gamma$.
 
 ---
 
@@ -29,21 +30,23 @@
 - **Outcome Metrics:** $D_\infty$, $D_{\text{rel}}$ (with $\epsilon = 10^{-7}$), top-1 label flip, non-finite checks, and composite harm $Y$.
 - **Feature Extraction & Split:** Tabular assembler with strict sample identity partitioning ensuring 0% sample leakage.
 - **Consequence Estimators:** Class-balanced Logistic Regression and HistGradientBoostingClassifier with paired bootstrap hypothesis testing.
+- **Verification Policies:** 5 distinct policies (Uniform Random, Static Layer, Input Margin, Static+Input, State-Conditioned) with validation threshold calibration.
 - **Hardware:** NVIDIA GeForce RTX 3050 Laptop GPU (CUDA active).
 
 ---
 
 ## 3. Established vs. Unverified Status
 - **Established & Verified in Workspace:**
-  - 25 automated unit tests passing 100% via `pytest` across model, fault injection, outcome metrics, feature extraction, and estimator modules.
+  - 31 automated unit tests passing 100% via `pytest` across all 5 test suites.
   - Hardware-accurate in-place IEEE 754 bit mutation on GPU and CPU.
   - Zero sample identity overlap across dataset splits.
   - Estimator pipelines and bootstrap confidence interval machinery verified.
+  - Verification policy scheduling and Pareto evaluation frontier verified.
 - **Unverified Historical Claims:**
   - Any sensitivity percentages or layer vulnerability rankings from past conversations are treated as unverified historical observations until regenerated.
 
 ---
 
 ## 4. Current Limitations & Active Decisions
-- **Disjoint Splitting:** Guaranteed by partitioning exclusively on unique `sample_id`.
-- **Nested Models:** Strictly partitioned into static, static+input, and static+input+state to isolate information gain.
+- **Calibration Split:** Thresholds are calibrated strictly on validation data to eliminate optimistic bias on the test set.
+- **Pareto Sweeps:** Evaluated across multiple empirical residual-harm targets $\gamma \in [0.01, 0.20]$.

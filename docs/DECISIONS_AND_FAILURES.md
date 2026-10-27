@@ -26,20 +26,27 @@
 - **Decision:** Implemented `forward_downstream(layer_name, corrupted_act)` in `HookedResNet18`. Saves up to 70% forward FLOPs during ground-truth generation without altering mathematical logits.
 
 ### Decision 008: Disjoint Input Identity Partitioning (`split_dataset_disjoint`)
-- **Context:** If multiple faults are evaluated per input image, standard random row splitting would place the same input image in both training and test sets, allowing estimators to memorize sample-specific features (input norm, entropy, margins).
 - **Decision:** Partition rows strictly by unique `sample_id` values. All fault injections belonging to a given input sample are assigned exclusively to either train, validation, or test.
 
 ### Decision 009: Nested Feature Tier Hierarchy
-- **Context:** Evaluating incremental predictive value requires cleanly isolating what each tier contributes.
-- **Decision:** Defined nested tiers:
-  1. `static`: $\Phi_{\text{static}} \cup \Phi_{\text{fault}}$
-  2. `static_plus_input`: $\Phi_{\text{static}} \cup \Phi_{\text{fault}} \cup \Phi_{\text{input}}$
-  3. `static_plus_input_plus_state`: $\Phi_{\text{static}} \cup \Phi_{\text{fault}} \cup \Phi_{\text{input}} \cup \Phi_{\text{state}}$
-  This allows testing Hypothesis 1 via $\Delta\text{AUROC} = \text{AUROC}_{\text{Tier 3}} - \text{AUROC}_{\text{Tier 2}}$.
+- **Decision:** Defined nested tiers: `static`, `static_plus_input`, and `static_plus_input_plus_state`.
 
 ### Decision 010: Stratified Bootstrap Resampling for Hypothesis Testing
-- **Context:** Assessing whether $\Delta\text{AUROC} > 0$ is statistically significant without relying on asymptotic normal approximations (which fail under imbalanced datasets).
 - **Decision:** Implemented non-parametric paired bootstrap resampling across 1,000 resamples to generate empirical 95% confidence intervals and exact one-sided empirical p-values: $p = \frac{1}{B} \sum \mathbb{I}(\Delta \le 0)$.
+
+### Decision 011: Strict Validation Set Threshold Calibration
+- **Context:** Deciding when to verify a layer based on risk $\hat{p} \ge \tau$ requires choosing threshold $\tau$. If $\tau$ were chosen on the test set to satisfy $R \le \gamma$, the resulting verification cost $V$ would be optimistically biased.
+- **Decision:** Calibrate the decision threshold $\tau^*$ exclusively on the validation split: $\tau^* = \max \{\tau : R_{\text{val}}(\tau) \le \gamma\}$. Apply this fixed $\tau^*$ to the held-out test split to report unbiased test residual harm $R_{\text{test}}$ and test verification cost $V_{\text{test}}$.
+
+### Decision 012: Comprehensive 5-Policy Benchmark
+- **Context:** To evaluate Hypothesis 2 ($H_{1,\text{policy}}$), the execution-state policy must be compared against all standard baseline mechanisms.
+- **Decision:** Implemented:
+  1. `UniformRandomPolicy`
+  2. `StaticLayerPolicy`
+  3. `InputMarginPolicy`
+  4. `StaticPlusInputPolicy`
+  5. `StateConditionedPolicy` (Proposed)
+  All 5 policies are calibrated on the exact same validation split and evaluated on the exact same test split across identical target harm constraints $\gamma \in [0.01, 0.20]$.
 
 ---
 
@@ -57,5 +64,4 @@
 ---
 
 ## 3. Decisions Pending Advisor Review
-1. **Calibration Assessment:** Whether to include Platt scaling / Isotonic regression if uncalibrated Brier scores exceed $0.15$.
-2. **Threshold Sensitivity:** Whether composite harm should dynamically calibrate $\tau_\infty$ based on empirical baseline distribution percentiles.
+1. **Cost Metric Weighting:** Whether verification cost should be weighted by relative layer FLOPs (e.g. `layer4` is computationally heavier than `layer1`) or treated as a uniform unit cost per layer verification.

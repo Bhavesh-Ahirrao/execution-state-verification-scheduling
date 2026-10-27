@@ -1,6 +1,6 @@
 # ChatGPT Research Advisor Handoff
 
-**Session/Task:** Task 3 — Feature Extraction Pipeline & Consequence Estimator Harness  
+**Session/Task:** Task 4 — Budget-Constrained Verification Policy & Evaluation Frontier  
 **Date:** 2026-10-27  
 **Advisor Audience:** External LLM Research Advisor (ChatGPT)
 
@@ -21,38 +21,45 @@
 
 ## 2. Current Status
 - **What Works:** 
-  - `HookedResNet18` with clean forward hooks and downstream execution.
-  - `src/fault_injection.py`: Hardware-accurate IEEE 754 bit-flip engine operating in-place on CPU and GPU.
-  - `src/outcome_metrics.py`: Mathematical outcome metrics ($D_\infty$, $D_{\text{rel}}$, label change, non-finite checks, composite harm $Y$).
-  - `src/feature_extraction.py`: Tabular assembler and disjoint dataset splitting based on unique `sample_id` guaranteeing 0% data leakage.
-  - `src/consequence_model.py`: Nested estimator pipelines (Logistic Regression and HistGradientBoosting), evaluation metrics (AUROC, AUPRC, Brier score), and bootstrap confidence intervals / empirical p-values for $\Delta\text{AUROC}$.
-  - 25 automated unit tests passing 100% via `pytest` in 25.79s on NVIDIA GeForce RTX 3050 Laptop GPU.
+  - The entire core codebase is implemented and verified:
+    - `src/model.py`: `HookedResNet18` with CIFAR-10 stem and `forward_downstream()` support.
+    - `src/fault_injection.py`: Hardware-accurate IEEE 754 single-precision bit flipping in-place.
+    - `src/outcome_metrics.py`: Mathematical outcome metrics ($D_\infty$, $D_{\text{rel}}$, label change, non-finite checks, composite harm $Y$).
+    - `src/feature_extraction.py`: Tabular assembler and disjoint dataset splitting based on unique `sample_id`.
+    - `src/consequence_model.py`: Nested estimator pipelines (Logistic Regression and HistGradientBoosting), evaluation metrics (AUROC, AUPRC, Brier score), and bootstrap confidence intervals / empirical p-values for $\Delta\text{AUROC}$.
+    - `src/policy_evaluation.py`: 5 verification policies (Uniform Random, Static Layer, Input Margin, Static+Input Risk Threshold, State-Conditioned Risk Threshold), validation threshold calibration, and Pareto frontier evaluation.
+    - `src/statistical_analysis.py`: Statistical aggregation and cost reduction analysis ($\Delta V = V_{\text{baseline}} - V_{\text{proposed}}$).
+  - 31 automated unit tests passing 100% via `pytest` in 21.66s on NVIDIA GeForce RTX 3050 Laptop GPU.
 - **What Does Not:** Nothing broken. All active tests pass.
-- **What Remains Incomplete:** Budget-constrained policy evaluation (`src/policy_evaluation.py`) and empirical ground-truth profiling run on CIFAR-10.
+- **What Remains Incomplete:** Execution of the end-to-end experimental profiling run on real CIFAR-10 images to generate publication-grade empirical artifacts and plots.
 
 ---
 
 ## 3. Task Completed
-- Built `src/feature_extraction.py` implementing `FeatureRecordBuilder` and `split_dataset_disjoint()`.
-- Built `src/consequence_model.py` implementing `ConsequenceEstimator`, `evaluate_predictions()`, `bootstrap_delta_auc()`, and `compare_nested_tiers()`.
-- Created `tests/test_consequence_model.py` containing 6 comprehensive unit tests covering record building, disjoint splitting, model fitting, metric evaluation, bootstrap CIs, and full tier comparison.
-- Executed the full test suite (`pytest tests/ -v`) confirming 25/25 tests pass.
+- Built `src/policy_evaluation.py` implementing `compute_residual_harm()`, `compute_verification_cost()`, all 5 verification policies, threshold calibration on validation data, and `evaluate_pareto_frontier()`.
+- Built `src/statistical_analysis.py` implementing summary and cost reduction reporting functions.
+- Created `tests/test_policy_constraints.py` containing 6 comprehensive unit tests covering mathematical boundaries, policy calibrations, Pareto frontier sweeps, and cost reduction calculations.
+- Executed full test suite (`pytest tests/ -v`) confirming 31/31 tests pass.
 
 ---
 
 ## 4. Implementation Details
-- **Nested Feature Architecture (`FEATURE_TIERS`):**
-  - **Tier 1 (Static):** Layer depth index, parameter count, activation tensor element count, weight Frobenius norm + fault bit type / position.
-  - **Tier 2 (Static + Input):** Tier 1 + clean top-1 confidence, top-1/top-2 margin, predictive Shannon entropy, input Frobenius norm.
-  - **Tier 3 (Static + Input + State):** Tier 2 + clean activation L2 norm, activation variance, activation sparsity ratio, activation max absolute value, saturation ratio.
-- **Disjoint Partitioning:** `split_dataset_disjoint()` partitions rows exclusively by shuffling unique `sample_id` integers. This guarantees that all fault injections associated with a given input sample remain strictly within one partition.
-- **Statistical Hypothesis Testing:** `bootstrap_delta_auc()` performs paired non-parametric bootstrap resampling across 1,000 resamples to construct an empirical 95% confidence interval for $\Delta\text{AUROC} = \text{AUROC}_{\text{Tier 3}} - \text{AUROC}_{\text{Tier 2}}$ and compute an empirical one-sided p-value ($p = \frac{1}{B}\sum \mathbb{I}(\Delta \le 0)$).
+- **Verification Policy Hierarchy:**
+  1. `UniformRandomPolicy`: Verifies candidates with random probability $p = 1 - \gamma$.
+  2. `StaticLayerPolicy`: Greedily verifies layers ordered by offline historical layer vulnerability until validation residual harm $\le \gamma$.
+  3. `InputMarginPolicy`: Verifies samples whose clean top-1/top-2 margin is $\le \tau_{\text{margin}}$.
+  4. `RiskScoreThresholdPolicy("static_plus_input")`: Calibrates decision threshold on risk predicted by Model B ($\Phi_{\text{static}} \cup \Phi_{\text{input}}$).
+  5. `RiskScoreThresholdPolicy("state_conditioned_proposed")`: Calibrates decision threshold on risk predicted by Model C ($\Phi_{\text{static}} \cup \Phi_{\text{input}} \cup \Phi_{\text{state}}$).
+- **Threshold Calibration Protocol:**
+  For model-based policies, candidate faults in the validation split are sorted in descending order of predicted risk. The maximum threshold $\tau^*$ satisfying $R_{\text{val}}(\tau^*) \le \gamma$ is identified and frozen, then evaluated on the held-out test split.
+- **Cost Reduction Evaluation:**
+  $\Delta V(\gamma) = V_{\text{static+input}}(\gamma) - V_{\text{state}}(\gamma)$ measures the empirical verification budget saved while maintaining equivalent residual harm $R \le \gamma$.
 
 ---
 
 ## 5. Scientific Rationale
-- **Zero Leakage Guarantee:** In fault tolerance studies with multiple injections per input, naive row-level train/test splitting leaks input-level properties (e.g. image entropy or baseline margin) into the test set. Disjoint sample-identity splitting guarantees that estimators are evaluated on unseen inputs.
-- **Non-Parametric Bootstrap:** Ground-truth fault datasets frequently exhibit heavy class imbalance (most bit flips are benign). Standard asymptotic Wald tests for AUC differences are unreliable under extreme imbalance; paired bootstrap resampling provides distribution-free uncertainty intervals.
+- **Unbiased Policy Evaluation:** Calibrating decision thresholds on the validation set rather than the test set ensures that test residual harm $R_{\text{test}}$ and verification cost $V_{\text{test}}$ reflect genuine generalization rather than post-hoc threshold tuning.
+- **Multi-Baseline Rigor:** Comparing the proposed state-conditioned policy against four distinct baselines (Uniform, Static, Input Margin, Static+Input) isolates whether any observed efficiency gain is truly attributable to execution-state features or merely to static layer depth or input confidence.
 
 ---
 
@@ -63,45 +70,43 @@
   ```
 - **Test Output Summary:**
   ```
-  tests/test_consequence_model.py::test_feature_record_builder PASSED      [  4%]
-  tests/test_consequence_model.py::test_split_dataset_disjoint PASSED      [  8%]
-  tests/test_consequence_model.py::test_consequence_estimator_fitting PASSED [ 12%]
-  tests/test_consequence_model.py::test_evaluate_predictions PASSED        [ 16%]
-  tests/test_consequence_model.py::test_bootstrap_delta_auc PASSED         [ 20%]
-  tests/test_consequence_model.py::test_compare_nested_tiers PASSED        [ 24%]
-  tests/test_fault_injection.py (6 tests) PASSED                           [ 48%]
-  tests/test_model.py (8 tests) PASSED                                     [ 80%]
-  tests/test_outcomes.py (5 tests) PASSED                                  [100%]
-  ============================= 25 passed in 25.79s =============================
+  tests/test_policy_constraints.py::test_residual_harm_and_cost_calculation PASSED [ 83%]
+  tests/test_policy_constraints.py::test_uniform_random_policy PASSED      [ 87%]
+  tests/test_policy_constraints.py::test_static_layer_policy PASSED        [ 90%]
+  tests/test_policy_constraints.py::test_input_margin_policy PASSED        [ 93%]
+  tests/test_policy_constraints.py::test_risk_score_threshold_policy PASSED [ 96%]
+  tests/test_policy_constraints.py::test_evaluate_pareto_frontier_and_savings PASSED [100%]
+  tests/test_consequence_model.py (6 tests) PASSED
+  tests/test_fault_injection.py (6 tests) PASSED
+  tests/test_model.py (8 tests) PASSED
+  tests/test_outcomes.py (5 tests) PASSED
+  ============================= 31 passed in 21.66s =============================
   ```
 
 ---
 
 ## 7. Validation Status
 - **Tested & Passed:** 
-  - Feature flattening and DataFrame conversion.
-  - Zero sample identity overlap across dataset splits.
-  - Fitting and probabilistic prediction of Logistic Regression and HistGradientBoosting.
-  - Calculation of AUROC, AUPRC, and Brier calibration scores.
-  - Paired bootstrap confidence intervals and empirical p-values.
-- **Untested / Next:** Budget-constrained verification scheduling policies and residual harm trade-off curves.
+  - Complete software pipeline (31 unit tests passing).
+  - Threshold calibration satisfying empirical residual harm targets.
+  - Verification cost and Pareto frontier generation across all 5 policies.
+- **Untested / Next:** End-to-end execution on real CIFAR-10 data.
 
 ---
 
 ## 8. Known Bugs & Limitations
-- Current models are evaluated on synthetic tabular test fixtures within unit tests; actual benchmark performance will be evaluated once the CIFAR-10 ground-truth profiling run is executed.
+- Full execution across all 10,000 CIFAR-10 test images with thousands of fault injections requires batch profiling orchestration; staged for Task 5.
 
 ---
 
 ## 9. Decisions Made
-1. **Disjoint Partitioning:** Partitioning by unique `sample_id` rather than random row sampling.
-2. **Three-Tier Nested Evaluation:** Isolates static, input, and clean execution-state contributions to enable direct testing of Hypothesis 1 ($H_{1,\text{pred}}$).
-3. **Paired Bootstrap:** Evaluates $\Delta\text{AUROC}$ and $\Delta\text{AUPRC}$ with 95% empirical confidence intervals.
+1. **Validation-Only Calibration:** Thresholds calibrated strictly on validation data to prevent optimistic test bias.
+2. **Five Comparative Policies:** Uniform, Static, Input Margin, Static+Input, and State-Conditioned evaluated under identical budgets.
 
 ---
 
 ## 10. Research Implications
-The machine learning hypothesis testing apparatus is complete and mathematically sound. It provides an automated, objective, and leakage-free benchmark to determine whether clean execution-state features provide incremental predictive power.
+The verification scheduling framework is mathematically verified and ready to directly test Hypothesis 2 ($H_{1,\text{policy}}$: whether execution-state conditioning achieves lower verification cost $V$ under fixed empirical residual-harm constraint $\gamma$).
 
 ---
 
@@ -115,24 +120,23 @@ python -m pytest tests/ -v
 ---
 
 ## 12. Next Task & Acceptance Criteria
-- **Task 4: Budget-Constrained Verification Policy & Evaluation Frontier**
-  - **Dependencies:** Task 3 completed (Feature extraction & consequence models operational).
+- **Task 5: End-to-End Experiment Execution Pipeline on CIFAR-10**
+  - **Dependencies:** Task 4 completed (All core modules and unit tests verified).
   - **Deliverables:**
-    1. `src/policy_evaluation.py`: Verification scheduling algorithms allocating verification budget to satisfy fixed empirical residual-harm constraints $\gamma \in [0.01, 0.20]$.
-    2. Implemented Policies:
-       - Baseline 1: Uniform Random Policy.
-       - Baseline 2: Static Layer Vulnerability Policy.
-       - Baseline 3: Input Margin Vulnerability Policy.
-       - Baseline 4: Static + Input Combined Policy.
-       - Proposed: Execution-State-Conditioned Policy.
-    3. `tests/test_policy_constraints.py`: Automated tests verifying strict adherence to empirical residual-harm budgets and Pareto cost curve generation.
+    1. `experiments/run_experiment.py`: Orchestrates clean inference baseline on CIFAR-10, controlled FP32 bit-flip fault profiling across ResNet-18 layers, feature extraction, consequence model training, and Pareto policy evaluation.
+    2. Serialization of machine-readable artifacts:
+       - `artifacts/summaries/exp_001_clean_baseline.json`
+       - `artifacts/summaries/exp_002_fault_summary.json`
+       - `artifacts/summaries/exp_003_predictive_value.json`
+       - `artifacts/summaries/exp_004_pareto_results.json`
+    3. Automated test script verifying artifact schema and non-emptiness.
   - **Acceptance Criteria:**
-    - 100% of unit tests pass in `pytest`.
-    - Every policy satisfies the target residual-harm constraint $R(\pi) \le \gamma$ on the test split.
-    - Verification cost $V(\pi)$ is computed objectively across varying budgets $\gamma$.
+    - Experiment runs start-to-finish without errors on GPU.
+    - All output artifacts are generated as valid JSON / CSV with machine-readable metrics.
+    - All 31 unit tests remain passing.
 
 ---
 
 ## 13. Questions for ChatGPT Research Advisor
-1. **Verification Cost Metric:** In comparing policies, should verification cost $V(\pi)$ be quantified purely as the fraction of layers verified ($0.0 \dots 1.0$), or weighted by layer FLOPs / parameter count?
-2. **Scheduling Granularity:** During inference, should the policy make a single pre-execution decision per sample, or a sequential stage-by-stage decision as activations are computed at each layer?
+1. **Sample Budget for Profiling:** For the initial reproducible profiling run on the local RTX 3050 GPU, would you recommend evaluating $N = 500$ CIFAR-10 test images with 4 injections per image ($M = 2,000$ ground-truth points), or scaling up to $N = 2,000$ images ($M = 8,000$ points)?
+2. **Checkpoint Selection:** Should the CIFAR-10 ResNet-18 weights be loaded from a standard public pre-trained checkpoint (e.g., PyTorch Hub / Torchvision adapted), or should we train a fresh clean model for 10 epochs?

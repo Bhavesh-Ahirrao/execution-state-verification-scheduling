@@ -29,7 +29,7 @@ Every experiment must record:
 ## 3. Experiment Register
 
 ### `EXP_001_CLEAN_BASELINE`
-- **Status:** `In-Progress` (Harness verified; dataset runner queued)
+- **Status:** `Ready for Execution` (Harness verified; dataset runner queued)
 - **Objective:** Establish baseline clean inference accuracy on CIFAR-10 with ResNet-18; verify execution-state tensor hook extraction without performance or memory leakage.
 - **Config:** `configs/baseline.yaml`
 - **Dependencies:** `src/model.py` (Complete).
@@ -52,9 +52,10 @@ Every experiment must record:
 - **Unit Test Verification:** `tests/test_consequence_model.py` (6/6 passed).
 - **Artifacts:** `artifacts/summaries/exp_003_feature_value.json`
 
-### `EXP_004_POLICY_VERIFICATION_BUDGET` (Planned)
-- **Status:** `Proposed` (Staged for Task 4)
+### `EXP_004_POLICY_VERIFICATION_BUDGET`
+- **Status:** `Ready for Execution` (All 5 policies, calibration, and Pareto frontier implemented and verified)
 - **Objective:** Evaluate verification cost curves under empirical residual harm constraints $\gamma \in [0.01, 0.20]$. Compare proposed execution-state policy against static, input-level, and uniform baselines.
 - **Config:** `configs/baseline.yaml`
-- **Dependencies:** `EXP_003` estimators and `src/policy_evaluation.py`.
+- **Dependencies:** `src/policy_evaluation.py` (Verified), `src/statistical_analysis.py` (Verified).
+- **Unit Test Verification:** `tests/test_policy_constraints.py` (6/6 passed).
 - **Artifacts:** `artifacts/summaries/exp_004_policy_results.json`, `artifacts/plots/exp_004_pareto_curves.png`

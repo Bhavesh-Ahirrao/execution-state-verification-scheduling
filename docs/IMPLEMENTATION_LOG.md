@@ -33,16 +33,25 @@ This log provides an audit trail of every engineering task, command execution, t
 ## Task 3: Feature Extraction Pipeline & Consequence Estimators
 - **Date:** 2026-10-27
 - **Author:** AI/ML Engineering Agent (Antigravity)
+- **Objective:** Tabular dataset builder (`FeatureRecordBuilder`), strict disjoint splitting by `sample_id`, nested consequence estimators, bootstrap $\Delta\text{AUROC}$ hypothesis testing.
+- **Commands Executed:** `pytest tests/ -v`.
+- **Result:** 25/25 tests passed in 25.79s. Git commit `3ca2067`.
+
+---
+
+## Task 4: Budget-Constrained Verification Policy & Evaluation Frontier
+- **Date:** 2026-10-27
+- **Author:** AI/ML Engineering Agent (Antigravity)
 - **Objective:**
-  1. Implement `src/feature_extraction.py`: Tabular dataset builder (`FeatureRecordBuilder`) and strict disjoint dataset splitter (`split_dataset_disjoint`) guaranteeing 0% sample identity leakage.
-  2. Implement `src/consequence_model.py`: Nested consequence estimators ($M_{\text{static}}, M_{\text{static+input}}, M_{\text{static+input+state}}$), preprocessing pipelines with `StandardScaler` and class-weighted Logistic Regression / HistGradientBoostingClassifier, evaluation metrics (AUROC, AUPRC, Brier score), and bootstrap confidence intervals / p-values for $\Delta\text{AUROC}$.
-  3. Implement `tests/test_consequence_model.py` with 6 unit tests covering feature assembly, disjointness, model fitting, metric evaluation, bootstrap CIs, and full tier comparison.
+  1. Implement `src/policy_evaluation.py`: Mathematical residual harm and verification cost evaluators, 5 verification policies (Uniform Random, Static Layer Priority, Input Margin Priority, Static+Input Risk Threshold, Proposed State-Conditioned Risk Threshold), validation threshold calibration, and Pareto frontier evaluator.
+  2. Implement `src/statistical_analysis.py`: Summarization and cost reduction analysis functions ($\Delta V = V_{\text{baseline}} - V_{\text{proposed}}$).
+  3. Implement `tests/test_policy_constraints.py`: 6 unit tests validating mathematical bounds ($R=0$ when all verified, $R=1$ when none verified), policy calibrations, Pareto frontier generation, and cost savings computation.
   4. Run complete test suite and confirm 100% pass rate.
 
 ### Files Created / Modified
-- `src/feature_extraction.py` (New: Tabular feature matrix builder and disjoint partitioner)
-- `src/consequence_model.py` (New: Estimator pipelines and nested evaluation suite)
-- `tests/test_consequence_model.py` (New: 6 unit tests for ML pipeline)
+- `src/policy_evaluation.py` (New: 5 verification policies & Pareto curve evaluation)
+- `src/statistical_analysis.py` (New: Statistical summarization and savings reporting)
+- `tests/test_policy_constraints.py` (New: 6 unit tests for verification policies)
 - `PROJECT_STATE.md`
 - `docs/IMPLEMENTATION_LOG.md`
 - `docs/DECISIONS_AND_FAILURES.md`
@@ -51,35 +60,38 @@ This log provides an audit trail of every engineering task, command execution, t
 - `docs/CHATGPT_HANDOFF.md`
 
 ### Functions & Classes Changed
-- `src/feature_extraction.py`:
-  - `STATIC_FEATURE_NAMES`, `INPUT_FEATURE_NAMES`, `STATE_FEATURE_NAMES`, `FAULT_FEATURE_NAMES`.
-  - `FeatureRecordBuilder`: Accumulates records and exports clean pandas DataFrame.
-  - `split_dataset_disjoint(df, train_ratio, val_ratio, test_ratio, seed)`: Disjoint partitioning by unique `sample_id`.
-- `src/consequence_model.py`:
-  - `FEATURE_TIERS`: Defines column subsets for `static`, `static_plus_input`, and `static_plus_input_plus_state`.
-  - `EvaluationMetrics(dataclass)`: AUROC, AUPRC, Brier score, sample count, positive rate.
-  - `ConsequenceEstimator`: Scaler + Classifier pipeline supporting Logistic Regression and HistGradientBoosting.
-  - `evaluate_predictions(y_true, y_pred_proba)`: Calculates classification and calibration metrics.
-  - `bootstrap_delta_auc(y_true, proba_base, proba_extended, n_bootstraps, seed)`: Computes $\Delta\text{AUROC}$ with 95% bootstrap CI and empirical one-sided p-value.
-  - `compare_nested_tiers(train_df, test_df, model_type, ...)`: Full evaluation across nested feature sets.
+- `src/policy_evaluation.py`:
+  - `PolicyResult(dataclass)`: Stores policy evaluation results.
+  - `compute_residual_harm(y_harmful, is_verified)`: $R(\pi) = \frac{\sum Y (1 - \pi)}{\sum Y}$.
+  - `compute_verification_cost(is_verified, cost_weights)`: $V(\pi) = \text{mean}(\pi \cdot c)$.
+  - `VerificationPolicy`: Abstract base interface.
+  - `UniformRandomPolicy(seed)`: Random verification calibrated to $p = 1 - \gamma$.
+  - `StaticLayerPolicy()`: Greedy layer protection ranked by empirical layer vulnerability.
+  - `InputMarginPolicy()`: Threshold scheduling on clean prediction margin.
+  - `RiskScoreThresholdPolicy(name)`: Risk threshold scheduling calibrated on validation set.
+  - `evaluate_pareto_frontier(val_df, test_df, ...)`: Sweeps target budgets $\gamma$ across all 5 policies.
+- `src/statistical_analysis.py`:
+  - `summarize_predictive_results(comparison_results)`: Tabulates AUROC, AUPRC, Brier score.
+  - `summarize_policy_cost_savings(pareto_df, ...)`: Quantifies absolute and relative cost savings.
 
 ### Commands Actually Executed
 1. `python -m pytest tests/ -v`
-   - *Result:* Exit code 0. 25 passed in 25.79s on NVIDIA GeForce RTX 3050 Laptop GPU.
+   - *Result:* Exit code 0. 31 passed in 21.66s on NVIDIA GeForce RTX 3050 Laptop GPU.
 
 ### Tests Executed & Actual Results
-- `tests/test_consequence_model.py::test_feature_record_builder`: **PASSED**
-- `tests/test_consequence_model.py::test_split_dataset_disjoint`: **PASSED** (0% sample overlap verified)
-- `tests/test_consequence_model.py::test_consequence_estimator_fitting`: **PASSED** (LR and GB fitted, valid probabilities)
-- `tests/test_consequence_model.py::test_evaluate_predictions`: **PASSED** (AUROC, AUPRC, Brier score bounded)
-- `tests/test_consequence_model.py::test_bootstrap_delta_auc`: **PASSED** (Positive delta detected, valid CI)
-- `tests/test_consequence_model.py::test_compare_nested_tiers`: **PASSED** (All 3 tiers evaluated, deltas and CIs generated)
+- `tests/test_policy_constraints.py::test_residual_harm_and_cost_calculation`: **PASSED** (Mathematical bounds $R=0$, $R=1$, $V=0$, $V=1$ verified)
+- `tests/test_policy_constraints.py::test_uniform_random_policy`: **PASSED** (Calibrated probability $1 - \gamma$)
+- `tests/test_policy_constraints.py::test_static_layer_policy`: **PASSED** (Empirical layer ranking verified)
+- `tests/test_policy_constraints.py::test_input_margin_policy`: **PASSED** (Margin cutoff verified)
+- `tests/test_policy_constraints.py::test_risk_score_threshold_policy`: **PASSED** (Constraint satisfaction verified)
+- `tests/test_policy_constraints.py::test_evaluate_pareto_frontier_and_savings`: **PASSED** (Full Pareto evaluation verified)
+- `tests/test_consequence_model.py` (6 tests): **PASSED**
 - `tests/test_fault_injection.py` (6 tests): **PASSED**
 - `tests/test_model.py` (8 tests): **PASSED**
 - `tests/test_outcomes.py` (5 tests): **PASSED**
 
 ### Errors Encountered & Resolutions
-- None. All components executed cleanly on the stabilized environment.
+- None. All components executed cleanly.
 
 ### Remaining Technical Debt
-- Task 4: Implement verification policy evaluation under fixed empirical residual-harm constraints $\gamma$.
+- Task 5: Execute full experiment pipeline on real CIFAR-10 data to produce empirical artifacts and plots.
