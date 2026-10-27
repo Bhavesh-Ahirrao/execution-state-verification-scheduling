@@ -43,6 +43,7 @@
 - **Established & Verified in Workspace:**
   - 32 automated unit and integration tests passing 100% via `pytest`.
   - Full end-to-end experiment pipeline executed on RTX 3050 GPU.
+  - Complete formal research report authored in [`docs/RESEARCH_REPORT.md`](docs/RESEARCH_REPORT.md).
   - Real machine-readable artifact files stored in `artifacts/summaries/` and `artifacts/plots/`.
 - **Unverified Historical Claims:**
   - Past conversation claims are archived and superseded by reproducible measurements in this repository.
