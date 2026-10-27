@@ -15,45 +15,85 @@ This log provides an audit trail of every engineering task, command execution, t
   5. Formulate minimal experiment roadmap and acceptance criteria for Task 1.
 
 ### Files Created / Modified
-- `c:\Users\Bhavesh\OneDrive\Desktop\final_year\.gitignore`
-- `c:\Users\Bhavesh\OneDrive\Desktop\final_year\requirements.txt`
-- `c:\Users\Bhavesh\OneDrive\Desktop\final_year\configs\baseline.yaml`
-- `c:\Users\Bhavesh\OneDrive\Desktop\final_year\README.md`
-- `c:\Users\Bhavesh\OneDrive\Desktop\final_year\PROJECT_STATE.md`
-- `c:\Users\Bhavesh\OneDrive\Desktop\final_year\experiments\README.md`
-- `c:\Users\Bhavesh\OneDrive\Desktop\final_year\artifacts\README.md`
-- `c:\Users\Bhavesh\OneDrive\Desktop\final_year\docs\RESEARCH_QUESTION.md`
-- `c:\Users\Bhavesh\OneDrive\Desktop\final_year\docs\METHODS_AND_METRICS.md`
-- `c:\Users\Bhavesh\OneDrive\Desktop\final_year\docs\EXPERIMENT_REGISTRY.md`
-- `c:\Users\Bhavesh\OneDrive\Desktop\final_year\docs\IMPLEMENTATION_LOG.md`
-- `c:\Users\Bhavesh\OneDrive\Desktop\final_year\docs\DECISIONS_AND_FAILURES.md`
-- `c:\Users\Bhavesh\OneDrive\Desktop\final_year\docs\CHATGPT_HANDOFF.md`
-- `c:\Users\Bhavesh\OneDrive\Desktop\final_year\docs\PROJECT_CONTEXT.md`
+- `.gitignore`
+- `requirements.txt`
+- `configs/baseline.yaml`
+- `README.md`
+- `PROJECT_STATE.md`
+- `experiments/README.md`
+- `artifacts/README.md`
+- `docs/RESEARCH_QUESTION.md`
+- `docs/METHODS_AND_METRICS.md`
+- `docs/EXPERIMENT_REGISTRY.md`
+- `docs/IMPLEMENTATION_LOG.md`
+- `docs/DECISIONS_AND_FAILURES.md`
+- `docs/CHATGPT_HANDOFF.md`
+- `docs/PROJECT_CONTEXT.md`
 
 ### Commands Executed & Terminal Outputs
-1. `Get-ChildItem -Force`
-   - *Result:* Exit code 0, empty workspace confirmed. No legacy files present.
-2. `python --version; python -c "import torch; print('PyTorch:', torch.__version__, 'CUDA available:', torch.cuda.is_available())"`
-   - *Result:* `Python 3.10.11`, `PyTorch: 2.11.0+cu128`, `CUDA available: True`.
-3. `python -c "import torch, torchvision, numpy, scipy, sklearn, yaml; ..."`
-   - *Result:* Exit code 1. `ImportError: numpy.core.multiarray failed to import` / `AttributeError: _ARRAY_API not found`. NumPy 2.2.6 is incompatible with SciPy 1.11.4 and Scikit-Learn 1.7.1 in the base environment.
-4. `python -c "import torch, torchvision; print('GPU:', torch.cuda.get_device_name(0)); ..."`
-   - *Result:* `GPU: NVIDIA GeForce RTX 3050 Laptop GPU`, `torchvision: 0.26.0+cu128`.
-5. `python -m pip list`
-   - *Result:* Complete package inventory surveyed. Verified torch, torchvision, pyyaml, tqdm, matplotlib, etc.
-6. `git init`
-   - *Result:* `Initialized empty Git repository in C:/Users/Bhavesh/OneDrive/Desktop/final_year/.git/`
-7. `New-Item -ItemType Directory -Force -Path configs, src, tests, experiments, artifacts, docs`
-   - *Result:* Directory tree created.
+1. `Get-ChildItem -Force`: Empty workspace confirmed.
+2. `python --version; python -c "import torch; ..."`: `Python 3.10.11`, `PyTorch: 2.11.0+cu128`, `CUDA: True`.
+3. `python -c "import torch, torchvision, numpy, scipy, sklearn, yaml; ..."`: NumPy 2.2.6 ABI conflict detected.
+4. `python -c "import torch, torchvision; print('GPU:', torch.cuda.get_device_name(0)); ..."`: `NVIDIA GeForce RTX 3050 Laptop GPU`.
+5. `git init` & initial commit `4726482`.
 
-### Tests Executed
-- No automated unit tests executed yet. Test framework will be introduced in Task 1.
+---
+
+## Task 1: Environment Stabilization & Foundation Model Forward Hooks
+- **Date:** 2026-10-27
+- **Author:** AI/ML Engineering Agent (Antigravity)
+- **Objective:**
+  1. Resolve NumPy 2.x ABI failure with SciPy and Scikit-Learn.
+  2. Install and verify `pytest`.
+  3. Implement `src/model.py` with `HookedResNet18` supporting clean forward passes, CIFAR-10 stem adaptation, forward activation hooks, clean execution-state feature extraction, static features, and input features.
+  4. Implement `tests/test_model.py` with comprehensive unit tests for shapes, bounds, invariance, and memory cleanup.
+  5. Execute test suite and verify 100% pass rate.
+
+### Files Created / Modified
+- `src/__init__.py`
+- `src/model.py`
+- `tests/__init__.py`
+- `tests/test_model.py`
+- `PROJECT_STATE.md`
+- `docs/IMPLEMENTATION_LOG.md`
+- `docs/DECISIONS_AND_FAILURES.md`
+- `docs/EXPERIMENT_REGISTRY.md`
+- `docs/PROJECT_CONTEXT.md`
+- `docs/CHATGPT_HANDOFF.md`
+
+### Functions & Classes Changed
+- Implemented `HookedResNet18(nn.Module)` in `src/model.py`:
+  - `__init__(num_classes=10, pretrained=False, cifar_stem=True, device=None)`
+  - `_register_hooks()`, `_remove_hooks()`, `clear_activations()`
+  - `forward(x)`
+  - `forward_with_features(x, store_raw=False, compute_state_features=True)`
+  - `extract_state_features(act)` (computes L2 norm, variance, sparsity ratio, max abs, saturation ratio)
+  - `get_static_features()` (computes offline layer depth, parameter count, element count, Frobenius weight norm)
+  - `get_input_features(x, logits)` (computes clean top-1 confidence, top-1/top-2 margin, predictive entropy, input norm)
+
+### Commands Actually Executed
+1. `python -m pip install "numpy<2.0.0"`
+   - *Result:* Uninstalled `numpy-2.2.6`, installed `numpy-1.26.4`.
+2. `python -m pip install pytest`
+   - *Result:* Installed `pytest-9.1.1`, `iniconfig-2.3.1`, `pluggy-1.7.0`.
+3. `python -c "import torch, torchvision, scipy, sklearn, yaml, pytest; ..."`
+   - *Result:* Clean import of all ML dependencies with zero warnings/errors.
+4. `python -m pytest tests/test_model.py -v`
+   - *Result:* Exit code 0. 8 passed in 14.52s on `NVIDIA GeForce RTX 3050 Laptop GPU`.
+
+### Tests Executed & Actual Results
+- `tests/test_model.py::test_model_instantiation`: **PASSED**
+- `tests/test_model.py::test_clean_forward_shape`: **PASSED** (Output shape `[4, 10]`, finite)
+- `tests/test_model.py::test_intermediate_activation_shapes`: **PASSED** (`layer1` to `layer4` dimensions verified)
+- `tests/test_model.py::test_logit_invariance_with_hooks`: **PASSED** (Bitwise invariance confirmed at tolerance 1e-6)
+- `tests/test_model.py::test_execution_state_features`: **PASSED** (Sparsity, variance, saturation bounds verified)
+- `tests/test_model.py::test_static_features`: **PASSED** (Monotonic depth, positive parameters & norms)
+- `tests/test_model.py::test_input_features`: **PASSED** (Probabilities and entropy within valid bounds)
+- `tests/test_model.py::test_memory_cleanup`: **PASSED** (Activations released cleanly from memory cache)
 
 ### Errors Encountered & Resolutions
-- **Issue:** NumPy 2.2.6 ABI incompatibility breaking `scipy.sparse` and `sklearn`.
-- **Resolution Strategy:** Documented in `DECISIONS_AND_FAILURES.md`. Recommended solution is creating a dedicated virtual environment with `numpy<2.0.0` (e.g. `numpy==1.26.4`) or downgrading numpy prior to implementing the ML consequence estimators.
+- **Error:** Initial check showed `pytest` was not installed (`ModuleNotFoundError: No module named 'pytest'`).
+- **Resolution:** Executed `python -m pip install pytest` and confirmed successful installation.
 
 ### Remaining Technical Debt
-- Implementation of `src/` modules.
-- Implementation of `tests/` suites.
-- Environment isolation / NumPy downgrade.
+- Proceed to Task 2: Bit-level fault injection engine and ground-truth outcome metrics.

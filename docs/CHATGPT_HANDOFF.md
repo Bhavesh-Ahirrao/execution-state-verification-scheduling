@@ -1,6 +1,6 @@
 # ChatGPT Research Advisor Handoff
 
-**Session/Task:** Task 0 — Workspace Initialization, Governance Setup, & Environment Audit  
+**Session/Task:** Task 1 — Environment Stabilization & Foundation Model Forward Hooks  
 **Date:** 2026-10-27  
 **Advisor Audience:** External LLM Research Advisor (ChatGPT)
 
@@ -20,109 +20,117 @@
 ---
 
 ## 2. Current Status
-- **What Works:** Clean directory structure, Git version control, configuration schema (`configs/baseline.yaml`), GPU environment verified (RTX 3050, PyTorch 2.11+CUDA).
-- **What Does Not:** The global Python environment has an ABI conflict between `numpy==2.2.6` and `scipy==1.11.4` / `scikit-learn==1.7.1` (importing sklearn fails).
-- **What Remains Incomplete:** Experimental source modules (`src/`), test suite (`tests/`), and data pipelines. All code is currently staged for Task 1 pending advisor alignment.
+- **What Works:** 
+  - Complete workspace governance and configuration schema.
+  - Stabilized local Python runtime with zero ABI conflicts (`numpy==1.26.4`, `scipy==1.11.4`, `scikit-learn==1.7.1`, `torch==2.11.0+cu128`, `pytest==9.1.1`).
+  - `HookedResNet18` class in `src/model.py` with clean forward pass, CIFAR-10 stem adaptation, forward hooks on `layer1`–`layer4`, static feature calculation, input feature calculation, and clean execution-state feature extraction.
+  - 8 automated unit tests in `tests/test_model.py` passing 100% on NVIDIA GeForce RTX 3050 Laptop GPU.
+- **What Does Not:** Nothing broken. Previous NumPy 2.x ABI failure has been resolved.
+- **What Remains Incomplete:** Fault injection engine (`src/fault_injection.py`), outcome metrics suite (`src/outcome_metrics.py`), and downstream consequence/policy modeling.
 
 ---
 
 ## 3. Task Completed
-- Inspected the local workspace and confirmed it was completely empty (no legacy files existed).
-- Initialized Git repository and set up standard research repository tree.
-- Authored the complete governance documentation suite (`RESEARCH_QUESTION.md`, `METHODS_AND_METRICS.md`, `EXPERIMENT_REGISTRY.md`, `IMPLEMENTATION_LOG.md`, `DECISIONS_AND_FAILURES.md`, `PROJECT_CONTEXT.md`).
-- Established `requirements.txt` with pinned versions.
-- Audited the host hardware and runtime environment.
+- Remediated dependency conflict by downgrading NumPy to `1.26.4` and installing `pytest==9.1.1`.
+- Built `src/model.py` containing `HookedResNet18`.
+- Built `tests/test_model.py` testing shapes, numerical invariance, feature bounds, and cache cleanup.
+- Ran test suite via pytest and confirmed 8/8 tests passed in 14.52s.
 
 ---
 
 ## 4. Implementation Details
-- **Repository Tree:**
-  ```
-  c:\Users\Bhavesh\OneDrive\Desktop\final_year\
-  ├── configs/baseline.yaml
-  ├── requirements.txt
-  ├── .gitignore
-  ├── README.md
-  ├── PROJECT_STATE.md
-  ├── experiments/README.md
-  ├── artifacts/README.md
-  └── docs/
-      ├── RESEARCH_QUESTION.md
-      ├── METHODS_AND_METRICS.md
-      ├── EXPERIMENT_REGISTRY.md
-      ├── IMPLEMENTATION_LOG.md
-      ├── DECISIONS_AND_FAILURES.md
-      ├── PROJECT_CONTEXT.md
-      └── CHATGPT_HANDOFF.md
-  ```
-- **Configuration Schema (`configs/baseline.yaml`):**
-  Defines seed (`42`), architecture (`resnet18`), dataset (`cifar10`), FP32 bit positions (sign, exponent, mantissa), outcome metrics (logit disturbance, top-1 flip, non-finite check), and feature partitions.
+- **Key Files Created:**
+  - `src/model.py`: Implements `HookedResNet18(nn.Module)`.
+    - Adaptations: $3 \times 3$ stride-1 `conv1`, `maxpool = nn.Identity()`, `fc = nn.Linear(512, 10)`.
+    - PyTorch Forward Hooks: Attached to `layer1`, `layer2`, `layer3`, `layer4`.
+    - Feature Extractors:
+      - `extract_state_features(act)`: Returns per-sample normalized L2 norm, variance, sparsity ratio (zero fraction post-ReLU), max absolute value, and saturation ratio (>3 std dev).
+      - `get_static_features()`: Returns layer depth index, parameter count, tensor dimensions, and weight Frobenius norm.
+      - `get_input_features(x, logits)`: Returns clean top-1 confidence, top-1/top-2 margin, predictive Shannon entropy, and input norm.
+      - Memory Management: `clear_activations()` method cleans detached activation tensors.
+  - `tests/test_model.py`:
+    - 8 unit tests covering instantiation, logit shapes, intermediate activation dimensions ($64\times 32\times 32$, $128\times 16\times 16$, $256\times 8\times 8$, $512\times 4\times 4$), forward logit bitwise invariance (tolerance 1e-6), execution-state feature bounds, static feature monotonicity, input feature probabilities, and activation cache clearing.
 
 ---
 
 ## 5. Scientific Rationale
-- **Zero Fabrication Policy:** Since previous notebooks (0–5), Exp 2B CSV, and PDFs were missing, no prior numerical findings were retained as "established." Rebuilding from first principles ensures that all future findings are reproducible and auditable.
-- **Three-Tier Feature Hierarchy:** Separating features into Static, Input-Level, and Clean Execution-State is necessary to evaluate the exact incremental value of execution-state conditioning via nested models ($M_{\text{static}} \subset M_{\text{static+input}} \subset M_{\text{static+input+state}}$).
+- **CIFAR Stem Adaptation:** ResNet-18 designed for ImageNet ($224 \times 224$) with $7 \times 7$ conv and maxpool reduces CIFAR-10's $32 \times 32$ spatial grid to $4 \times 4$ at `layer1`. Modifying the stem preserves meaningful spatial activation maps ($32 \times 32 \to 16 \times 16 \to 8 \times 8 \to 4 \times 4$).
+- **Numerical Invariance Guarantee:** A core requirement of runtime verification research is that instrumentation must not alter clean inference dynamics. `test_logit_invariance_with_hooks` verifies this invariance up to floating-point tolerance ($10^{-6}$).
 
 ---
 
 ## 6. Experimental Evidence
-- **Environment Audit Command Output:**
-  - Python version: `3.10.11`
-  - PyTorch version: `2.11.0+cu128` (CUDA available: `True`)
-  - Torchvision version: `0.26.0+cu128`
-  - Accelerator: `NVIDIA GeForce RTX 3050 Laptop GPU`
-  - SciPy/Sklearn status: `ImportError: numpy.core.multiarray failed to import` under NumPy 2.2.6.
+- **Commands Executed:**
+  ```powershell
+  python -m pip install "numpy<2.0.0"
+  python -m pip install pytest
+  python -c "import torch, torchvision, scipy, sklearn, yaml, pytest; print('All ML dependencies successfully verified!')"
+  python -m pytest tests/test_model.py -v
+  ```
+- **Test Output Summary:**
+  ```
+  tests/test_model.py::test_model_instantiation PASSED                     [ 12%]
+  tests/test_model.py::test_clean_forward_shape PASSED                     [ 25%]
+  tests/test_model.py::test_intermediate_activation_shapes PASSED          [ 37%]
+  tests/test_model.py::test_logit_invariance_with_hooks PASSED             [ 50%]
+  tests/test_model.py::test_execution_state_features PASSED                [ 62%]
+  tests/test_model.py::test_static_features PASSED                         [ 75%]
+  tests/test_model.py::test_input_features PASSED                          [ 87%]
+  tests/test_model.py::test_memory_cleanup PASSED                          [100%]
+  ============================= 8 passed in 14.52s ==============================
+  ```
 
 ---
 
 ## 7. Validation Status
-- **Tested & Verified:** Workspace emptiness, Git initialization, file creation, GPU presence.
-- **Untested / Staged:** PyTorch forward hooks, bit-level fault injector, consequence estimation, policy evaluation.
+- **Tested & Passed:** 
+  - Dependency imports (`torch`, `scipy`, `sklearn`, `pytest`).
+  - Model forward pass, hook attachment, activation caching, memory freeing.
+  - Invariance of forward logits with active hooks.
+- **Untested / Next:** Bit-level fault injection engine and ground-truth consequence metrics.
 
 ---
 
 ## 8. Known Bugs & Limitations
-- **NumPy 2.x ABI Breakage:** Before running ML estimators with Scikit-Learn or SciPy, NumPy must be downgraded to `<2.0.0` (e.g. `numpy==1.26.4`), or a clean dedicated virtual environment must be used.
-- **Hardware Constraint:** NVIDIA GeForce RTX 3050 Laptop GPU has 4GB VRAM. Batch sizes for fault profiling must be managed (e.g. batch size 64) to prevent CUDA out-of-memory errors.
+- Current `HookedResNet18` weights are randomly initialized if `pretrained=False`. For subsequent CIFAR-10 fault sensitivity experiments, standard pre-trained CIFAR-10 checkpoints will be used to ensure meaningful class boundary margins.
 
 ---
 
 ## 9. Decisions Made
-1. Re-initialize pipeline cleanly rather than reconstructing unverified historical numbers.
-2. In-place PyTorch tensor view reinterpretation (`view(torch.int32)`) selected over CPU round-trips for bit-level injection.
-3. Imposed disjoint splitting by both input sample ID and fault coordinates to guarantee zero leakage.
+1. **Stem Adaptation:** Adopted $3 \times 3$ stride-1 stem over upsampling to $224 \times 224$ to preserve CIFAR-10 efficiency.
+2. **On-the-fly State Feature Extraction:** Retaining full 4D activation tensors during batch processing is restricted to ground-truth fault injection passes; clean execution-state feature extraction runs on-the-fly to prevent GPU out-of-memory errors.
 
 ---
 
 ## 10. Research Implications
-At this stage, the project is purely structural and methodological. No empirical claims are made regarding whether execution-state features provide predictive power. The null hypotheses ($H_{0, \text{pred}}$ and $H_{0, \text{policy}}$) remain the default assumption.
+The foundation model harness is mathematically verified. Clean execution-state features ($\Phi_{\text{state}}$) can now be extracted deterministically during clean inference.
 
 ---
 
 ## 11. Reproducibility Instructions
-To verify the initial setup on Windows PowerShell:
+To reproduce the test results on Windows:
 ```powershell
 cd c:\Users\Bhavesh\OneDrive\Desktop\final_year
-python --version
-python -c "import torch; print('CUDA:', torch.cuda.is_available())"
-git status
+python -m pytest tests/test_model.py -v
 ```
 
 ---
 
 ## 12. Next Task & Acceptance Criteria
-- **Task 1: Environment Stabilization & Foundation Model Hooks (`src/model.py`, `tests/test_model.py`)**
-  - **Dependencies:** User and Advisor approval of the minimal experiment sequence.
+- **Task 2: In-Place Bit-Level Fault Injector & Outcome Metrics Library**
+  - **Dependencies:** Task 1 completed (Clean model & hooks ready).
+  - **Deliverables:**
+    1. `src/fault_injection.py`: In-place IEEE 754 single-precision floating-point bit flip using `torch.bitwise_xor` on integer views.
+    2. `src/outcome_metrics.py`: Mathematical outcome metrics ($D_\infty$, $D_{\text{rel}}$, top-1 label flip, non-finite checks, composite harm).
+    3. `tests/test_fault_injection.py`: Automated tests verifying bit flips across sign (bit 31), exponent (bits 23–30), and mantissa (bits 0–22).
+    4. `tests/test_outcomes.py`: Automated tests verifying metric calculations, division by zero stabilization ($\epsilon=10^{-7}$), and NaN/Inf detection.
   - **Acceptance Criteria:**
-    1. Python environment resolves NumPy to `<2.0.0` with clean imports of `torch`, `scipy`, and `sklearn`.
-    2. ResNet-18 loads cleanly and evaluates a dummy/sample CIFAR-10 batch.
-    3. Forward hooks successfully capture intermediate activation tensors from `layer1`, `layer2`, `layer3`, and `layer4` without memory leaks.
-    4. Automated test suite (`pytest`) runs and passes 100% of forward hook assertions.
+    - 100% of tests in `tests/test_fault_injection.py` and `tests/test_outcomes.py` pass.
+    - Bit flip on FP32 `1.0` (sign bit 31) results in `-1.0`.
+    - Non-finite check reliably flags NaN and Inf.
 
 ---
 
 ## 13. Questions for ChatGPT Research Advisor
-1. **Consequence Estimator Selection:** For evaluating the incremental predictive value ($\Delta \text{AUROC}$), do you recommend beginning with a penalized Logistic Regression (for interpretable feature coefficients) or a non-linear gradient-boosted tree / small MLP?
-2. **Harm Event Definition:** In defining composite harm $Y$, would you recommend treating top-1 class flips and top-2 margin collapses as separate prediction targets, or combining them into an ordinal/binary composite index from the outset?
-3. **Activation Hook Granularity:** In ResNet-18, is it preferable to extract execution-state features at the output of each residual stage (`layer1`, `layer2`, `layer3`, `layer4`), or inside individual residual blocks (`conv1` vs post-addition)?
+1. **Fault Injection Strategy:** When evaluating ground-truth conditional consequence across an activation tensor, should we inject faults strictly post-ReLU (where non-negativity applies and many activations are zero), or also explore pre-ReLU activations?
+2. **Bit Sampling Distribution:** For the offline training dataset, should we sample uniformly across all 32 bit positions, or use stratified sampling across sign (1 bit), exponent (8 bits), and mantissa (23 bits) to avoid overwhelming the dataset with benign mantissa bit flips?

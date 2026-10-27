@@ -11,9 +11,9 @@
   - *Clean Inference:* Standard forward pass without injected faults.
   - *Controlled Corruption:* Ground-truth FP32 bit-flip in an intermediate activation tensor.
   - *Fault Consequence:* Divergence in logits or discrete prediction label between clean and corrupted runs.
-  - *Static Features:* Architecture-level metrics (layer depth, parameter count, tensor dimensions).
-  - *Input Features:* Clean prediction confidence, margin, input norm.
-  - *Execution-State Features:* Intermediate activation statistics (L2 norm, variance, sparsity, max abs) extracted during the clean pass *before* verification.
+  - *Static Features:* Architecture-level metrics (layer depth, parameter count, tensor dimensions, weight norm).
+  - *Input Features:* Clean prediction confidence, margin, entropy, input norm.
+  - *Execution-State Features:* Intermediate activation statistics (L2 norm, variance, sparsity, max abs, saturation ratio) extracted during the clean pass *before* verification.
   - *Verification Policy ($\pi$):* Scheduling mechanism allocating verification budget across layers.
   - *Residual Harm ($R$):* Proportion of unmitigated harmful faults allowed under policy $\pi$.
   - *Verification Cost ($V$):* Total verification budget consumed.
@@ -21,7 +21,8 @@
 ---
 
 ## 2. Experimental Design & Architecture
-- **Model:** ResNet-18 (PyTorch).
+- **Model:** ResNet-18 adapted for CIFAR-10 ($3 \times 3$ stride 1 conv stem, identity maxpool, 10-class linear head).
+- **Hooks Implemented:** PyTorch forward hooks on `layer1`, `layer2`, `layer3`, `layer4`.
 - **Dataset:** CIFAR-10 ($32 \times 32$ images, 10 classes).
 - **Hardware:** NVIDIA GeForce RTX 3050 Laptop GPU (CUDA active).
 - **Baselines for Comparison:**
@@ -34,14 +35,15 @@
 ---
 
 ## 3. Established vs. Unverified Status
-- **Established in Workspace:**
-  - Clean repository setup, baseline config schema, and governance framework.
-  - GPU execution capability confirmed on Windows host.
+- **Established & Verified in Workspace:**
+  - Python runtime stabilized with `numpy==1.26.4`, `scipy==1.11.4`, `scikit-learn==1.7.1`, and `pytest==9.1.1`.
+  - `HookedResNet18` implemented in `src/model.py` and validated with 8 unit tests in `tests/test_model.py` (all passed).
+  - Tensor shapes, finiteness, probability bounds, and memory clearing verified on RTX 3050 GPU.
 - **Unverified Historical Claims:**
   - Any sensitivity percentages or layer vulnerability rankings from past conversations are treated as unverified historical observations until regenerated.
 
 ---
 
 ## 4. Current Limitations & Active Decisions
-- **NumPy 2.x Incompatibility:** Scikit-learn and SciPy currently broken in the global Python environment due to NumPy 2.2.6; must be pinned to `<2.0.0`.
+- **Stem Choice:** ResNet-18 stem adapted to $3 \times 3$ conv with stride 1 to avoid over-downsampling $32 \times 32$ CIFAR-10 inputs.
 - **Offline vs. Online:** Ground-truth fault injection is strictly an offline training/evaluation mechanism. No faults are injected during inference-time scheduling.

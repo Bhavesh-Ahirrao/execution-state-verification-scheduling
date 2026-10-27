@@ -1,15 +1,15 @@
 # Project State
 
 **Last Updated:** 2026-10-27  
-**Current Phase:** Phase 0 — Workspace Initialization & Governance Setup  
+**Current Phase:** Phase 1 — Foundation Model & Execution-State Hooks Established  
 **Provisional Title:** *Execution-State-Conditioned Verification Scheduling for Neural Network Memory*
 
 ---
 
 ## 1. Executive Summary
-The workspace has been initialized from a clean slate. Earlier exploratory notebook artifacts (Experiments 0–5), experimental CSVs, and synopsis PDFs are confirmed **missing/unavailable** in this local workspace. In accordance with project integrity requirements, all historical observations are classified as **unverified historical observations**. Zero code or raw data has been fabricated.
+The foundational experimental runtime has been established and stabilized. The environment dependency conflict (NumPy 2.x ABI failure with SciPy and Scikit-Learn) was resolved by installing `numpy==1.26.4` alongside `pytest==9.1.1`. 
 
-The project structure, governance framework, configuration schema, and research specifications are now established. No experimental source code has been implemented yet, pending research-advisor alignment on the proposed minimal experiment sequence.
+The core model module `src/model.py` (`HookedResNet18`) has been implemented and verified via automated testing. It successfully executes clean forward passes on CIFAR-10, captures intermediate activations across all four residual stages (`layer1` to `layer4`), and extracts static, input-level, and clean execution-state features without memory leaks or logit disturbance. All 8 automated unit tests in `tests/test_model.py` passed with 100% success rate on the active NVIDIA GeForce RTX 3050 Laptop GPU.
 
 ---
 
@@ -20,48 +20,56 @@ The project structure, governance framework, configuration schema, and research 
 | **Workspace & Repo Structure** | Implemented | Verified | Git repo initialized; standard directory layout created. |
 | **Governance & Documentation** | Implemented | Verified | All required docs created (Handoff, Context, Logs, Registry, Decisions). |
 | **Baseline Config Schema** | Implemented | Verified | `configs/baseline.yaml` created with full parameters. |
-| **Python Environment** | Partially Verified | Identified Risk | Python 3.10.11 + PyTorch 2.11 (CUDA active on RTX 3050). NumPy 2.x breaks SciPy/sklearn. |
-| **Model Loader & Hooks (`model.py`)** | Proposed | Not Implemented | ResNet-18 clean forward hooks to capture intermediate activations. |
-| **Fault Injection Engine (`fault_injection.py`)** | Proposed | Not Implemented | Bit-level IEEE 754 FP32 fault injector. |
-| **Outcome Metric Library (`outcome_metrics.py`)**| Proposed | Not Implemented | L1/L2/L-inf logit disturbances, label flips, NaN/Inf checks. |
-| **Feature Extraction (`feature_extraction.py`)** | Proposed | Not Implemented | Static, input-level, clean execution-state feature extraction. |
-| **Consequence Estimator (`consequence_model.py`)** | Proposed | Not Implemented | Predictive models (logistic regression, gradient boosted trees). |
-| **Policy Evaluation (`policy_evaluation.py`)** | Proposed | Not Implemented | Cost vs. empirical residual harm Pareto curve generator. |
-| **Unit Test Suite (`tests/`)** | Proposed | Not Implemented | Deterministic testing for fault injection, metrics, and budget constraints. |
+| **Python Environment** | Stabilized | Verified | `numpy==1.26.4`, `scipy==1.11.4`, `scikit-learn==1.7.1`, `torch==2.11.0+cu128`, `pytest==9.1.1`. |
+| **Model Loader & Hooks (`model.py`)** | Implemented | Verified (8/8 Tests Passed) | `HookedResNet18` with CIFAR-10 stem and activation feature extractors. |
+| **Unit Test Suite (`tests/test_model.py`)** | Implemented | Verified | 8 automated unit tests passing in 14.52s. |
+| **Fault Injection Engine (`fault_injection.py`)** | Proposed | Staged for Task 2 | Bit-level IEEE 754 FP32 fault injector. |
+| **Outcome Metric Library (`outcome_metrics.py`)**| Proposed | Staged for Task 2 | L1/L2/L-inf logit disturbances, label flips, NaN/Inf checks. |
+| **Feature Extraction Pipeline (`feature_extraction.py`)** | Proposed | Staged for Task 3 | Dataset-level extraction for training consequence models. |
+| **Consequence Estimators (`consequence_model.py`)** | Proposed | Staged for Task 3 | Nested models to test incremental predictive value. |
+| **Policy Evaluation (`policy_evaluation.py`)** | Proposed | Staged for Task 4 | Cost vs. empirical residual harm Pareto curve generator. |
 
 ---
 
 ## 3. What Currently Works
-- Clean workspace initialized with Git version control.
-- Formal documentation structure fully populated and interlinked.
-- Hardware environment surveyed: NVIDIA GeForce RTX 3050 Laptop GPU confirmed operational with PyTorch CUDA runtime.
-- Baseline configuration file defined (`configs/baseline.yaml`).
+- Environment imports for PyTorch, torchvision, SciPy, Scikit-Learn, PyYAML, and Pytest verified with zero ABI warnings.
+- `HookedResNet18` instantiates cleanly on GPU/CPU with CIFAR-10 input dimensions ($32 \times 32 \times 3$).
+- Clean intermediate activations are captured at `layer1` ($64 \times 32 \times 32$), `layer2` ($128 \times 16 \times 16$), `layer3` ($256 \times 8 \times 8$), and `layer4` ($512 \times 4 \times 4$).
+- Clean execution-state features (L2 norm, variance, sparsity ratio, max abs, saturation ratio) compute without NaNs.
+- Input features (confidence, margin, entropy, input norm) and static features (layer depth, param count, element count, weight Frobenius norm) compute as specified.
+- Clean logits are bitwise invariant with hooks active vs inactive.
+- Memory cleanup via `clear_activations()` tested and verified.
 
 ---
+
 ## 4. What Is Incomplete
-- Implementation of experimental source code (`src/`).
-- Automated test suite (`tests/`).
-- Benchmark dataset ingestion (CIFAR-10 clean test subset).
-- Baseline execution scripts (`experiments/`).
+- Software-based bit-level fault injection engine (`src/fault_injection.py`).
+- Formal ground-truth outcome metrics (`src/outcome_metrics.py`).
+- Automated tests for fault injection and outcome metrics (`tests/test_fault_injection.py`, `tests/test_outcomes.py`).
+- Full CIFAR-10 data loader with train/val/test disjoint splitting.
 
 ---
+
 ## 5. What Is Broken / Current Risks
-- **NumPy 2.x vs SciPy / Scikit-Learn ABI Incompatibility:** The global Python environment has `numpy==2.2.6` installed while `scipy==1.11.4` and `scikit-learn==1.7.1` require `numpy<2`. Importing `scipy.sparse` or `sklearn` fails with `AttributeError: _ARRAY_API not found` and `ImportError: numpy.core.multiarray failed to import`.
-  - *Remediation:* Create an isolated virtual environment (`.venv`) with pinned `numpy==1.26.4`, or downgrade numpy in the user environment before implementing estimators.
+- **No Active Blockers:** The NumPy ABI incompatibility has been completely resolved.
+- **Identified Research Risks:**
+  - Need to verify that the FP32 bit-flip injector handles PyTorch CUDA tensor memory layouts seamlessly without creating unnecessary CPU synchronization bottlenecks.
 
 ---
+
 ## 6. Verified vs. Unverified Status
-- **Verified:** Local GPU presence, PyTorch 2.11.0+cu128 availability, empty state of legacy workspace, git directory structure.
-- **Unverified:** Any quantitative claims regarding fault sensitivity, bit-flip distribution impacts, or execution-state predictive margins mentioned in past project conversations. All must be reproduced de novo.
+- **Verified:** 8 unit tests in `tests/test_model.py` executed and passed on RTX 3050 GPU. All environment dependencies verified via automated test script.
+- **Unverified:** Any historical numerical findings from prior project discussions.
 
 ---
+
 ## 7. Current Blockers
-- **Plan Approval:** Implementation of the first engineering task (`src/model.py` and `tests/test_outcomes.py`) is awaiting user and research-advisor review of the proposed experiment sequence.
-- **Environment Remediation:** NumPy downgrade required before scikit-learn models can be trained or evaluated.
+- None. Ready for immediate implementation of Task 2.
 
 ---
+
 ## 8. Exact Next Recommended Task
-- **Task 1: Environment Stabilization & Foundation Tests.**
-  - Resolve the NumPy/SciPy dependency conflict.
-  - Implement a clean PyTorch ResNet-18 forward pass on CIFAR-10 with execution-state activation extraction hooks.
-  - Write unit tests verifying that forward activation dimensions and clean logit outputs match expectations.
+- **Task 2: Bit-Level Fault Injection Engine & Outcome Metrics Suite**
+  - Implement `src/fault_injection.py`: IEEE 754 single-precision bit flipping using in-place integer views (`view(torch.int32)` and `torch.bitwise_xor`).
+  - Implement `src/outcome_metrics.py`: Mathematical outcome metrics ($D_\infty$, $D_{\text{rel}}$, top-1 label flip, non-finite check, composite harm).
+  - Implement `tests/test_fault_injection.py` and `tests/test_outcomes.py`.

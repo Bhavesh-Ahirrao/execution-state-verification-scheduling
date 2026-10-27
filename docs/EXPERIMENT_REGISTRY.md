@@ -6,7 +6,7 @@ This registry serves as the immutable record of all completed, in-progress, and 
 
 ## 1. Registry Format & Logging Standard
 Every experiment must record:
-1. **Experiment ID:** Unique string identifier (e.g., `EXP_001_CLEAN_BASELINE`).
+1. **Experiment ID:** Unique string identifier.
 2. **Date:** Execution timestamp.
 3. **Research Question / Hypothesis:** Explicit hypothesis being tested.
 4. **Configuration:** Random seed, model architecture, dataset split, target layers.
@@ -28,16 +28,17 @@ Every experiment must record:
 
 ## 3. Experiment Register
 
-### `EXP_001_CLEAN_BASELINE` (Planned)
-- **Status:** `Proposed`
+### `EXP_001_CLEAN_BASELINE`
+- **Status:** `In-Progress` (Model harness implemented and unit tests 100% passing; dataset runner queued)
 - **Objective:** Establish baseline clean inference accuracy on CIFAR-10 with ResNet-18; verify execution-state tensor hook extraction without performance or memory leakage.
 - **Config:** `configs/baseline.yaml`
-- **Dependencies:** Model wrapper and PyTorch forward hooks.
-- **Artifacts:** `artifacts/summaries/exp_001_clean_baseline.json`
+- **Dependencies:** Model wrapper and PyTorch forward hooks (`src/model.py` - Complete).
+- **Unit Test Verification:** `tests/test_model.py` (8/8 passed).
+- **Artifacts:** `artifacts/summaries/exp_001_clean_baseline.json` (Staged).
 
 ### `EXP_002_FAULT_INJECTION_PROFILING` (Planned)
-- **Status:** `Proposed`
-- **Objective:** Controlled FP32 bit-flip injection across ResNet-18 activation layers (layer1 to layer4). Measure empirical distribution of logit disturbances, label flips, and non-finite outputs across sign, exponent, and mantissa bits.
+- **Status:** `Proposed` (Staged for Task 2)
+- **Objective:** Controlled FP32 bit-flip injection across ResNet-18 activation layers (`layer1` to `layer4`). Measure empirical distribution of logit disturbances, label flips, and non-finite outputs across sign, exponent, and mantissa bits.
 - **Config:** `configs/baseline.yaml`
 - **Dependencies:** `EXP_001` completion, bit-flip injector validation.
 - **Artifacts:** `artifacts/raw/exp_002_fault_data.parquet`, `artifacts/summaries/exp_002_summary.json`
