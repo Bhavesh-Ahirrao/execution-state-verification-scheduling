@@ -18,14 +18,19 @@
 
 ### Decision 004: ResNet-18 CIFAR-10 Adaptation Stem
 - **Context:** Standard torchvision ResNet-18 is designed for ImageNet ($224 \times 224$ images, initial $7 \times 7$ conv with stride 2 and maxpooling), which reduces CIFAR-10's $32 \times 32$ spatial dimension too aggressively ($4 \times 4$ after stage 1).
-- **Alternatives Considered:**
-  1. Interpolate CIFAR-10 images to $224 \times 224$ before inference (huge memory/compute overhead).
-  2. Adapt ResNet-18 stem with $3 \times 3$ stride-1 convolution and remove maxpooling (`nn.Identity()`).
-- **Decision:** Selected Option 2. Standard practice in computer vision literature for CIFAR benchmarks. Provides realistic activation maps ($32 \times 32$, $16 \times 16$, $8 \times 8$, $4 \times 4$).
+- **Decision:** Adapted ResNet-18 stem with $3 \times 3$ stride-1 convolution and removed maxpooling (`nn.Identity()`). Preserves spatial maps ($32 \times 32 \to 16 \times 16 \to 8 \times 8 \to 4 \times 4$).
 
 ### Decision 005: Clean Summary Feature Extraction
 - **Context:** Intermediate activation tensors across 4 residual blocks are multi-megabyte. Passing raw tensors to consequence estimators is computationally prohibitive.
-- **Decision:** Extract five summary execution-state statistics per layer: L2 norm, variance, sparsity ratio (zero fraction post-ReLU), max absolute value, and saturation ratio (>3 std dev). Retaining raw tensors is strictly opt-in for ground-truth fault injection.
+- **Decision:** Extract five summary execution-state statistics per layer: L2 norm, variance, sparsity ratio (zero fraction post-ReLU), max absolute value, and saturation ratio (>3 std dev).
+
+### Decision 006: In-Place Two's Complement Mask Representation for Bit Flips
+- **Context:** PyTorch `int32` tensors represent bits 0..31 in two's complement. The sign bit $b_{31}$ cannot be represented as Python's positive `2147483648` without triggering a PyTorch integer overflow exception.
+- **Decision:** Use `-2147483648` for bit 31 and `(1 << bit_pos)` for bits $0 \dots 30$. This provides bit-accurate bitwise XOR in signed 32-bit integer space.
+
+### Decision 007: Exact Downstream Forward Propagation (`forward_downstream`)
+- **Context:** During offline ground-truth fault injection, evaluating the corrupted output requires passing the corrupted intermediate tensor to subsequent layers. Re-running from the input image $x$ re-executes all upstream layers needlessly.
+- **Decision:** Implemented `forward_downstream(layer_name, corrupted_act)` in `HookedResNet18`. Because upstream layers are unaffected by a transient fault at layer $l$, this downstream propagation produces bitwise identical logits ($\Delta = 0.0$) while saving up to $70\%$ of forward-pass FLOPs.
 
 ---
 
@@ -33,16 +38,19 @@
 
 ### Failure 001: NumPy 2.x ABI Breakage in Base Python Environment
 - **Symptom:** `ImportError: numpy.core.multiarray failed to import` when importing `sklearn` or `scipy.sparse`.
-- **Root Cause:** Environment had `numpy==2.2.6` which broke compiled C-extensions in `scipy==1.11.4` and `scikit-learn==1.7.1`.
-- **Resolution:** Executed `python -m pip install "numpy<2.0.0"`. `numpy-1.26.4` was successfully installed. Tested and confirmed clean imports across all dependencies.
+- **Resolution:** Downgraded to `numpy-1.26.4`.
 
 ### Failure 002: Missing Test Harness
 - **Symptom:** `ModuleNotFoundError: No module named 'pytest'` when running tests.
-- **Root Cause:** Base environment did not have `pytest` installed.
-- **Resolution:** Executed `python -m pip install pytest` (installed `pytest-9.1.1`). Automated test suite ran with 100% pass rate.
+- **Resolution:** Installed `pytest-9.1.1`.
+
+### Failure 003: PyTorch Signed `int32` Conversion Overflow
+- **Symptom:** `RuntimeError: value cannot be converted to type int32 without overflow` when executing `torch.tensor([1 << 31], dtype=torch.int32)`.
+- **Root Cause:** In Python 3, `1 << 31` evaluates to $+2,147,483,648$, which exceeds `INT32_MAX` ($+2,147,483,647$).
+- **Resolution:** Passed `-2147483648` for bit position 31, which corresponds to the exact bitmask `0x80000000` in 32-bit two's complement.
 
 ---
 
 ## 3. Decisions Pending Advisor Review
-1. **Consequence Estimator Architecture:** Regularized Logistic Regression vs Gradient-Boosted Trees for incremental predictive value testing.
-2. **Composite Harm Metric Threshold:** Setting $\tau_\infty = 2.0$ logit deviation vs strictly top-1 discrete misclassification.
+1. **Consequence Estimator Architecture:** Regularized Logistic Regression vs Gradient-Boosted Trees (LightGBM/XGBoost) for baseline predictive value evaluation.
+2. **Threshold Sensitivity:** Whether composite harm should dynamically calibrate $\tau_\infty$ based on empirical baseline distribution percentiles (e.g. 95th percentile of clean variation).

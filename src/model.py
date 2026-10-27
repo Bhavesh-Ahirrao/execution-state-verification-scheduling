@@ -132,6 +132,39 @@ class HookedResNet18(nn.Module):
 
         return logits, state_features, raw_acts
 
+    def forward_downstream(self, layer_name: str, act: torch.Tensor) -> torch.Tensor:
+        """Executes downstream forward pass starting from a specific residual layer's output.
+
+        This provides mathematically exact downstream propagation for ground-truth fault injection
+        without redundant re-execution of upstream layers.
+
+        Args:
+            layer_name (str): The stage where the activation was captured ('layer1', 'layer2', 'layer3', 'layer4').
+            act (torch.Tensor): Intermediate activation tensor [B, C, H, W] (potentially corrupted).
+
+        Returns:
+            torch.Tensor: Downstream output logits [B, num_classes].
+        """
+        out = act
+        if layer_name == "layer1":
+            out = self.backbone.layer2(out)
+            out = self.backbone.layer3(out)
+            out = self.backbone.layer4(out)
+        elif layer_name == "layer2":
+            out = self.backbone.layer3(out)
+            out = self.backbone.layer4(out)
+        elif layer_name == "layer3":
+            out = self.backbone.layer4(out)
+        elif layer_name == "layer4":
+            pass
+        else:
+            raise ValueError(f"Unsupported layer_name for downstream forward: {layer_name}")
+
+        out = self.backbone.avgpool(out)
+        out = torch.flatten(out, 1)
+        logits = self.backbone.fc(out)
+        return logits
+
     @staticmethod
     def extract_state_features(act: torch.Tensor) -> Dict[str, torch.Tensor]:
         """Extracts clean execution-state summary features per sample from an activation tensor.

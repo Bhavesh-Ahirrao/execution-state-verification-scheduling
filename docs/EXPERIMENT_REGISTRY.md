@@ -29,18 +29,19 @@ Every experiment must record:
 ## 3. Experiment Register
 
 ### `EXP_001_CLEAN_BASELINE`
-- **Status:** `In-Progress` (Model harness implemented and unit tests 100% passing; dataset runner queued)
+- **Status:** `In-Progress` (Model and downstream harness verified; dataset runner queued)
 - **Objective:** Establish baseline clean inference accuracy on CIFAR-10 with ResNet-18; verify execution-state tensor hook extraction without performance or memory leakage.
 - **Config:** `configs/baseline.yaml`
 - **Dependencies:** Model wrapper and PyTorch forward hooks (`src/model.py` - Complete).
 - **Unit Test Verification:** `tests/test_model.py` (8/8 passed).
 - **Artifacts:** `artifacts/summaries/exp_001_clean_baseline.json` (Staged).
 
-### `EXP_002_FAULT_INJECTION_PROFILING` (Planned)
-- **Status:** `Proposed` (Staged for Task 2)
+### `EXP_002_FAULT_INJECTION_PROFILING`
+- **Status:** `Ready for Execution` (Injector and outcome metrics verified with 11 unit tests)
 - **Objective:** Controlled FP32 bit-flip injection across ResNet-18 activation layers (`layer1` to `layer4`). Measure empirical distribution of logit disturbances, label flips, and non-finite outputs across sign, exponent, and mantissa bits.
 - **Config:** `configs/baseline.yaml`
-- **Dependencies:** `EXP_001` completion, bit-flip injector validation.
+- **Dependencies:** `src/fault_injection.py` (Verified), `src/outcome_metrics.py` (Verified).
+- **Unit Test Verification:** `tests/test_fault_injection.py` (6/6 passed), `tests/test_outcomes.py` (5/5 passed).
 - **Artifacts:** `artifacts/raw/exp_002_fault_data.parquet`, `artifacts/summaries/exp_002_summary.json`
 
 ### `EXP_003_FEATURE_INCREMENTAL_VALUE` (Planned)
