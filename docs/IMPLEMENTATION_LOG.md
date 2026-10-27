@@ -129,3 +129,28 @@ This log provides an audit trail of every engineering task, command execution, t
 
 ### Errors Encountered & Resolutions
 - None. Execution clean and deterministic.
+
+---
+
+## Task 10: Top-Level Execution Entrypoints & Automated Verification Run
+- **Date:** 2026-10-27
+- **Author:** AI/ML Engineering Agent (Antigravity)
+- **Objective:**
+  1. Create convenient root-level entrypoints `main.py` and `run.py` supporting one-command project execution, automated regression test runs, end-to-end 2,000-injection pipeline execution, and ASCII summary dashboard visualization.
+  2. Resolve Windows terminal character encoding (`cp1252`) compatibility by replacing Unicode box characters with clean ASCII symbols (`+`, `-`, `|`).
+  3. Execute `python main.py --num-samples 500 --injections-per-sample 4` verifying end-to-end pipeline execution and dashboard display on NVIDIA RTX 3050 Laptop GPU.
+
+### Files Created / Modified
+- `main.py`: Top-level CLI entrypoint with hardware diagnostic, test invocation, pipeline orchestrator, and ASCII dashboard.
+- `run.py`: Convenient shortcut alias to `main.py`.
+
+### Commands Actually Executed
+1. `python main.py --num-samples 500 --injections-per-sample 4`
+   - *Result:* Exit code 0. Passed 32/32 unit tests in 33.85s, executed 2,000-injection benchmark in ~40s, and printed console summary dashboard.
+
+### Tests Executed & Actual Results
+- 32/32 automated unit and integration tests passed in 33.85s.
+
+### Errors Encountered & Resolutions
+- *Error:* `UnicodeEncodeError: 'charmap' codec can't encode characters` under Windows `cp1252` encoding when printing Unicode box drawing characters.
+- *Resolution:* Replaced Unicode box glyphs with standard ASCII delimiters (`+`, `-`, `|`).

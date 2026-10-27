@@ -1,6 +1,6 @@
 # ChatGPT Research Advisor Handoff
 
-**Session/Task:** Task 9 — Full Project Pipeline Execution & Automated Verification  
+**Session/Task:** Task 10 — Top-Level Execution Entrypoints & Automated Verification Run  
 **Date:** 2026-10-27  
 **Advisor Audience:** External LLM Research Advisor (ChatGPT)
 
@@ -22,6 +22,7 @@
 ## 2. Current Status
 - **What Works:** 
   - Complete research pipeline built, automated, empirically tested, and documented:
+    - `main.py` / `run.py`: Top-level CLI entrypoints executing tests, pipeline, and printing ASCII dashboard.
     - `src/model.py`: `HookedResNet18` with CIFAR-10 stem and `forward_downstream()` support.
     - `src/fault_injection.py`: Hardware-accurate IEEE 754 bit-flip engine operating in-place on GPU/CPU.
     - `src/outcome_metrics.py`: Standardized outcome metrics ($D_\infty$, $D_{\text{rel}}$, label change, non-finite checks, composite harm $Y$).
@@ -33,21 +34,20 @@
   - **Comprehensive Thesis Manuscript:** [`docs/RESEARCH_REPORT.md`](RESEARCH_REPORT.md).
   - **Defense Slide Deck & Viva Guide:** [`docs/DEFENSE_SLIDES.md`](DEFENSE_SLIDES.md).
   - **Machine-Readable Artifacts:** All metrics in `artifacts/summaries/` and plots in `artifacts/plots/`.
-  - **Automated Tests:** **32/32 tests passing 100% via `pytest`** in 32.42s on NVIDIA GeForce RTX 3050 Laptop GPU.
+  - **Automated Tests:** **32/32 tests passing 100% via `pytest`** in 33.85s on NVIDIA GeForce RTX 3050 Laptop GPU.
 - **What Does Not:** Nothing broken. Zero failing tests.
 - **What Remains Incomplete:** Final oral examination defense.
 
 ---
 
 ## 3. Task Completed
-- Executed the full automated test suite (`python -m pytest tests/ -v`), confirming all 32 unit and integration tests across 6 test suites pass with 100% reliability.
-- Executed the complete end-to-end experimental pipeline (`python experiments/run_experiment.py --num-samples 500 --injections-per-sample 4 --use-synthetic`) on the active NVIDIA GeForce RTX 3050 Laptop GPU.
-- Validated all five research stages:
-  1. Clean inference baseline evaluation (`EXP_001`).
-  2. Controlled FP32 bit-flip fault profiling across 2,000 injections (`EXP_002`).
-  3. Disjoint dataset partitioning by sample ID into Train (1,400), Val (300), and Test (300).
-  4. Nested consequence estimator training and bootstrap hypothesis testing (`EXP_003`).
-  5. 5-policy verification scheduling and Pareto frontier generation (`EXP_004`).
+- Created root-level execution entrypoints `main.py` and `run.py` to allow running the complete project with a single command (`python main.py` or `python run.py`).
+- Integrated hardware diagnostic check (detecting NVIDIA GeForce RTX 3050 Laptop GPU, CUDA 12.8 active).
+- Incorporated automated regression test suite execution (`pytest tests/`) prior to experimental execution.
+- Executed the full 2,000-injection pipeline (`python main.py --num-samples 500 --injections-per-sample 4`) verifying all 5 stages in ~70s total runtime.
+- Built a terminal-based ASCII research summary dashboard displaying clean baseline metrics, bit-type vulnerability, layer sensitivity, consequence model AUROC/AUPRC/Brier metrics, and 5-policy verification cost comparisons.
+- Resolved Windows `cp1252` encoding compatibility by replacing Unicode box characters with clean standard ASCII symbols (`+`, `-`, `|`).
+- Synchronized all governance documentation (`PROJECT_STATE.md`, `IMPLEMENTATION_LOG.md`, `DECISIONS_AND_FAILURES.md`, `EXPERIMENT_REGISTRY.md`).
 - Serialized updated summary artifacts to `artifacts/summaries/` and rendered publication-quality plot to `artifacts/plots/exp_004_pareto_curve.png`.
 - Synchronized all tracking documents (`PROJECT_STATE.md`, `EXPERIMENT_REGISTRY.md`, `IMPLEMENTATION_LOG.md`).
 

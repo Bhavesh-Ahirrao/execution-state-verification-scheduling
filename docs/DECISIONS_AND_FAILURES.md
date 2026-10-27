@@ -48,6 +48,10 @@
 - **Context:** Official CIFAR-10 servers (CS Toronto) throttle download speeds (~70 kB/s, >40 min for 170 MB), which introduces network brittleness during offline experimentation.
 - **Decision:** Provided `--use-synthetic` fallback in `run_experiment.py`. If real CIFAR-10 archive is not locally present, generates spatially smoothed natural-statistic tensors of exact $32 \times 32 \times 3$ dimensions using fixed random seeds, allowing reproducible, offline execution.
 
+### Decision 015: Top-Level Unified CLI Entrypoints (`main.py`, `run.py`)
+- **Context:** External reviewers and developers require a clean, one-command entrypoint to execute the test suite, full experimental pipeline, and view a consolidated console dashboard without remembering subfolder script paths.
+- **Decision:** Implemented `main.py` (and alias `run.py`) at the repository root. Orchestrates environment diagnostics, pytest regression suites, experiment pipelines, and terminal ASCII dashboard visualization.
+
 ---
 
 ## 2. Technical Failures & Resolutions Log
@@ -64,6 +68,10 @@
 ### Failure 004: Torchvision Remote CIFAR-10 Download Throttling
 - **Symptom:** Downloading CIFAR-10 from torchvision hung with estimated completion time of 45+ minutes.
 - **Resolution:** Built local dataset loader with `--use-synthetic` fallback and local file support.
+
+### Failure 005: Windows `cp1252` Charmap Unicode Box-Drawing Error in CLI Dashboard
+- **Symptom:** Printing Unicode table border glyphs (`┌`, `─`, `┬`, `┐`) raised `UnicodeEncodeError: 'charmap' codec can't encode characters` in Windows PowerShell under the default `cp1252` encoding.
+- **Resolution:** Replaced Unicode box characters with cross-platform standard ASCII characters (`+`, `-`, `|`), ensuring flawless terminal rendering across all Windows codepages.
 
 ---
 
