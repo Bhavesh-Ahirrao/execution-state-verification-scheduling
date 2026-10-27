@@ -29,31 +29,32 @@ Every experiment must record:
 ## 3. Experiment Register
 
 ### `EXP_001_CLEAN_BASELINE`
-- **Status:** `In-Progress` (Model and downstream harness verified; dataset runner queued)
+- **Status:** `In-Progress` (Harness verified; dataset runner queued)
 - **Objective:** Establish baseline clean inference accuracy on CIFAR-10 with ResNet-18; verify execution-state tensor hook extraction without performance or memory leakage.
 - **Config:** `configs/baseline.yaml`
-- **Dependencies:** Model wrapper and PyTorch forward hooks (`src/model.py` - Complete).
+- **Dependencies:** `src/model.py` (Complete).
 - **Unit Test Verification:** `tests/test_model.py` (8/8 passed).
 - **Artifacts:** `artifacts/summaries/exp_001_clean_baseline.json` (Staged).
 
 ### `EXP_002_FAULT_INJECTION_PROFILING`
-- **Status:** `Ready for Execution` (Injector and outcome metrics verified with 11 unit tests)
+- **Status:** `Ready for Execution`
 - **Objective:** Controlled FP32 bit-flip injection across ResNet-18 activation layers (`layer1` to `layer4`). Measure empirical distribution of logit disturbances, label flips, and non-finite outputs across sign, exponent, and mantissa bits.
 - **Config:** `configs/baseline.yaml`
 - **Dependencies:** `src/fault_injection.py` (Verified), `src/outcome_metrics.py` (Verified).
 - **Unit Test Verification:** `tests/test_fault_injection.py` (6/6 passed), `tests/test_outcomes.py` (5/5 passed).
 - **Artifacts:** `artifacts/raw/exp_002_fault_data.parquet`, `artifacts/summaries/exp_002_summary.json`
 
-### `EXP_003_FEATURE_INCREMENTAL_VALUE` (Planned)
-- **Status:** `Proposed`
-- **Objective:** Train consequence estimators under Static, Static+Input, and Static+Input+State feature sets. Evaluate AUROC, AUPRC, and DeLong test on $\Delta \text{AUROC}$.
+### `EXP_003_FEATURE_INCREMENTAL_VALUE`
+- **Status:** `Ready for Execution` (Estimator pipeline and hypothesis tests implemented and verified)
+- **Objective:** Train consequence estimators under Static, Static+Input, and Static+Input+State feature sets. Evaluate AUROC, AUPRC, Brier score, and bootstrap test on $\Delta \text{AUROC}$.
 - **Config:** `configs/baseline.yaml`
-- **Dependencies:** `EXP_002` dataset generation.
+- **Dependencies:** `src/feature_extraction.py` (Verified), `src/consequence_model.py` (Verified).
+- **Unit Test Verification:** `tests/test_consequence_model.py` (6/6 passed).
 - **Artifacts:** `artifacts/summaries/exp_003_feature_value.json`
 
 ### `EXP_004_POLICY_VERIFICATION_BUDGET` (Planned)
-- **Status:** `Proposed`
+- **Status:** `Proposed` (Staged for Task 4)
 - **Objective:** Evaluate verification cost curves under empirical residual harm constraints $\gamma \in [0.01, 0.20]$. Compare proposed execution-state policy against static, input-level, and uniform baselines.
 - **Config:** `configs/baseline.yaml`
-- **Dependencies:** `EXP_003` trained estimators.
+- **Dependencies:** `EXP_003` estimators and `src/policy_evaluation.py`.
 - **Artifacts:** `artifacts/summaries/exp_004_policy_results.json`, `artifacts/plots/exp_004_pareto_curves.png`

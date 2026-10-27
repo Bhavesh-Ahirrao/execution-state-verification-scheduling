@@ -1,16 +1,16 @@
 # Project State
 
 **Last Updated:** 2026-10-27  
-**Current Phase:** Phase 2 — Bit-Level Fault Injector & Outcome Metrics Library Implemented  
+**Current Phase:** Phase 3 — Feature Extraction Pipeline & Consequence Estimators Implemented  
 **Provisional Title:** *Execution-State-Conditioned Verification Scheduling for Neural Network Memory*
 
 ---
 
 ## 1. Executive Summary
-The experimental pipeline foundation is now fully established with 19/19 passing automated unit tests.
-- `src/fault_injection.py` provides hardware-accurate, in-place IEEE 754 single-precision floating-point bit flips (`torch.bitwise_xor` on integer views) supporting sign, exponent, and mantissa bits on CPU and CUDA.
-- `src/outcome_metrics.py` implements standardized mathematical divergence metrics ($D_\infty$, $D_{\text{rel}}$, top-1 label change, non-finite checks, and composite harm $Y$).
-- `src/model.py` was enhanced with `forward_downstream()` allowing mathematically exact downstream propagation from intermediate layers without redundant upstream recomputation.
+The machine learning pipeline for evaluating conditional fault consequence is now implemented and verified with 25/25 passing automated unit tests across the repository.
+- `src/feature_extraction.py` provides `FeatureRecordBuilder` and `split_dataset_disjoint()`, enabling conversion of clean forward passes and offline fault injections into structured tabular datasets with guaranteed 0% input-identity overlap between train, validation, and test splits.
+- `src/consequence_model.py` provides `ConsequenceEstimator` with scikit-learn preprocessing pipelines, class-weighted Logistic Regression and HistGradientBoostingClassifier, evaluation metrics (AUROC, AUPRC, Brier score), and bootstrap confidence intervals / p-values for $\Delta\text{AUROC}$.
+- Full nested model evaluation comparing Model A (Static), Model B (Static + Input), and Model C (Static + Input + Execution-State) is fully automated and verified via unit tests.
 
 ---
 
@@ -25,49 +25,49 @@ The experimental pipeline foundation is now fully established with 19/19 passing
 | **Model Loader & Hooks (`model.py`)** | Implemented | Verified (8 Tests Passed) | `HookedResNet18` with CIFAR-10 stem and downstream forward propagation. |
 | **Fault Injection Engine (`fault_injection.py`)** | Implemented | Verified (6 Tests Passed) | In-place FP32 bit-flip engine with sign, exponent, and mantissa support. |
 | **Outcome Metric Library (`outcome_metrics.py`)**| Implemented | Verified (5 Tests Passed) | $D_\infty$, $D_{\text{rel}}$, discrete label flips, NaN/Inf checks, composite harm. |
-| **Unit Test Suite (`tests/`)** | Implemented | Verified (19/19 Passed) | Automated suite executing in 12.49s on RTX 3050 GPU. |
-| **Feature Extraction (`feature_extraction.py`)** | Proposed | Staged for Task 3 | Structured feature matrix assembler ($\Phi_{\text{static}}, \Phi_{\text{input}}, \Phi_{\text{state}}$). |
-| **Consequence Estimators (`consequence_model.py`)** | Proposed | Staged for Task 3 | Nested models to test incremental predictive value. |
+| **Feature Extraction (`feature_extraction.py`)** | Implemented | Verified (2 Tests Passed) | Tabular assembler and strictly disjoint data splitter. |
+| **Consequence Estimators (`consequence_model.py`)** | Implemented | Verified (4 Tests Passed) | Nested model estimators ($M_A, M_B, M_C$), bootstrap $\Delta\text{AUROC}$ CIs. |
+| **Unit Test Suite (`tests/`)** | Implemented | Verified (25/25 Passed) | Automated suite executing in 25.79s on RTX 3050 GPU. |
 | **Policy Evaluation (`policy_evaluation.py`)** | Proposed | Staged for Task 4 | Cost vs. empirical residual harm Pareto curve generator. |
 
 ---
 
 ## 3. What Currently Works
-- In-place bit flipping on GPU/CPU float32 tensors with zero data transfer.
-- Verified exact numerical mutations: sign flip ($+1.0 \to -1.0$), exponent flip ($1.0 \to +\infty$), mantissa flip ($1.0 \to 1.5$).
-- Downstream forward execution (`forward_downstream`) verified bitwise identical to full forward passes.
-- Full outcome metric suite verified with division-by-zero protection ($\epsilon = 10^{-7}$) and non-finite detection.
-- All 19 unit tests passing deterministically via `pytest`.
+- Tabular feature extraction pairing static architecture features, clean input-level features, clean execution-state statistics, and ground-truth fault outcomes.
+- Disjoint partitioning guaranteeing zero sample identity leakage across train, val, and test splits.
+- Estimators for both linear (Logistic Regression) and non-linear (HistGradientBoosting) consequence prediction.
+- Automated hypothesis testing for incremental predictive value ($\Delta\text{AUROC}$) using 95% bootstrap confidence intervals and empirical p-values.
+- All 25 unit tests passing deterministically via `pytest`.
 
 ---
 
 ## 4. What Is Incomplete
-- Feature dataset builder (`src/feature_extraction.py`) to serialize tabular feature matrices for ML training.
-- Consequence estimators (`src/consequence_model.py`) and hypothesis test harnesses.
 - Budget-constrained verification policy evaluation (`src/policy_evaluation.py`).
+- Automated tests for policy budget constraints (`tests/test_policy_constraints.py`).
+- CIFAR-10 clean inference benchmark and real ground-truth fault profiling execution (`experiments/run_profiling.py`).
 
 ---
 
 ## 5. What Is Broken / Current Risks
-- **No Active Bugs:** All 19 tests pass.
+- **No Active Bugs:** All 25 tests pass.
 - **Identified Research Risks:**
-  - Need to verify CIFAR-10 pre-trained checkpoint availability or train a lightweight clean baseline to ensure clean accuracy is high before collecting ground-truth fault consequence data.
+  - Need to verify that the empirical positive rate for composite harm $Y$ under real CIFAR-10 data is sufficient to avoid degenerate ROC curves (addressed via stratified bit sampling and class-weight balancing).
 
 ---
 
 ## 6. Verified vs. Unverified Status
-- **Verified:** 19 automated unit tests across `test_model.py`, `test_fault_injection.py`, and `test_outcomes.py`.
+- **Verified:** 25 automated unit tests across `test_model.py`, `test_fault_injection.py`, `test_outcomes.py`, and `test_consequence_model.py`.
 - **Unverified:** Any historical numerical findings from prior project discussions.
 
 ---
 
 ## 7. Current Blockers
-- None.
+- None. Ready for Task 4.
 
 ---
 
 ## 8. Exact Next Recommended Task
-- **Task 3: Feature Extraction Pipeline & Consequence Estimators**
-  - Implement `src/feature_extraction.py`: Tabular dataset builder packaging static, input-level, and clean execution-state features with ground-truth fault outcomes.
-  - Implement `src/consequence_model.py`: Estimators for predicting fault consequence under nested feature sets ($M_{\text{static}}$, $M_{\text{static+input}}$, $M_{\text{static+input+state}}$).
-  - Implement `tests/test_consequence_model.py`.
+- **Task 4: Budget-Constrained Verification Policy & Evaluation Frontier**
+  - Implement `src/policy_evaluation.py`: Verification scheduling algorithms under fixed empirical residual-harm constraints $\gamma \in [0.01, 0.20]$.
+  - Implement baselines: Uniform Random, Static Vulnerability, Input Vulnerability, Static+Input Combined, and Proposed Execution-State-Conditioned policy.
+  - Implement `tests/test_policy_constraints.py`: Unit tests verifying that policies strictly adhere to residual-harm constraints and compute Pareto cost curves.

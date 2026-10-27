@@ -24,19 +24,25 @@ This log provides an audit trail of every engineering task, command execution, t
 ## Task 2: Bit-Level Fault Injector & Outcome Metrics Library
 - **Date:** 2026-10-27
 - **Author:** AI/ML Engineering Agent (Antigravity)
+- **Objective:** Hardware-accurate FP32 bit-flip injector, outcome metrics ($D_\infty, D_{\text{rel}}$, label change, non-finite checks, composite harm $Y$), `forward_downstream` in `HookedResNet18`.
+- **Commands Executed:** Mask overflow verification, in-place device verification, `pytest tests/ -v`.
+- **Result:** 19/19 tests passed in 12.49s. Git commit `6709347`.
+
+---
+
+## Task 3: Feature Extraction Pipeline & Consequence Estimators
+- **Date:** 2026-10-27
+- **Author:** AI/ML Engineering Agent (Antigravity)
 - **Objective:**
-  1. Implement hardware-accurate IEEE 754 FP32 bit-flip injection engine operating in-place on PyTorch tensors without device-to-host transfers.
-  2. Implement standardized mathematical outcome metrics ($D_\infty$, $D_{\text{rel}}$, top-1 label change, non-finite checks, and composite harm $Y$).
-  3. Augment `HookedResNet18` with `forward_downstream` for exact downstream logit computation from intermediate activations.
-  4. Implement automated test suites `tests/test_fault_injection.py` and `tests/test_outcomes.py`.
-  5. Run full test suite and confirm 100% pass rate.
+  1. Implement `src/feature_extraction.py`: Tabular dataset builder (`FeatureRecordBuilder`) and strict disjoint dataset splitter (`split_dataset_disjoint`) guaranteeing 0% sample identity leakage.
+  2. Implement `src/consequence_model.py`: Nested consequence estimators ($M_{\text{static}}, M_{\text{static+input}}, M_{\text{static+input+state}}$), preprocessing pipelines with `StandardScaler` and class-weighted Logistic Regression / HistGradientBoostingClassifier, evaluation metrics (AUROC, AUPRC, Brier score), and bootstrap confidence intervals / p-values for $\Delta\text{AUROC}$.
+  3. Implement `tests/test_consequence_model.py` with 6 unit tests covering feature assembly, disjointness, model fitting, metric evaluation, bootstrap CIs, and full tier comparison.
+  4. Run complete test suite and confirm 100% pass rate.
 
 ### Files Created / Modified
-- `src/model.py` (Added `forward_downstream` method)
-- `src/fault_injection.py` (New: Bit-level IEEE 754 injection engine)
-- `src/outcome_metrics.py` (New: Divergence metrics & composite harm detector)
-- `tests/test_fault_injection.py` (New: 6 unit tests for bit flips)
-- `tests/test_outcomes.py` (New: 5 unit tests for outcome metrics)
+- `src/feature_extraction.py` (New: Tabular feature matrix builder and disjoint partitioner)
+- `src/consequence_model.py` (New: Estimator pipelines and nested evaluation suite)
+- `tests/test_consequence_model.py` (New: 6 unit tests for ML pipeline)
 - `PROJECT_STATE.md`
 - `docs/IMPLEMENTATION_LOG.md`
 - `docs/DECISIONS_AND_FAILURES.md`
@@ -45,45 +51,35 @@ This log provides an audit trail of every engineering task, command execution, t
 - `docs/CHATGPT_HANDOFF.md`
 
 ### Functions & Classes Changed
-- `src/model.py`:
-  - `forward_downstream(layer_name, act)`: Executes downstream computation (`layer2..fc`, `layer3..fc`, `layer4..fc`, or `avgpool..fc`) from intermediate activation tensor.
-- `src/fault_injection.py`:
-  - `BitType(str, Enum)`: `SIGN`, `EXPONENT`, `MANTISSA`.
-  - `get_bit_type(bit_pos)`: Categorizes bit position $[0, 31]$.
-  - `FaultCoordinate(dataclass)`: Specifies layer, batch index, channel, height, width, bit position, and bit type.
-  - `inject_single_bit_flip(tensor, sample_idx, c, h, w, bit_pos)`: In-place bit flip via `tensor.view(torch.int32)` and `torch.bitwise_xor`.
-  - `FaultInjector`: Manages stratified and uniform fault sampling and application.
-- `src/outcome_metrics.py`:
-  - `max_absolute_logit_disturbance(y_clean, y_corrupt)`: $D_\infty = \max_k |y_k - \tilde{y}_k|$.
-  - `relative_output_disturbance(y_clean, y_corrupt, epsilon=1e-7)`: $D_{\text{rel}} = \|y - \tilde{y}\|_2 / (\|y\|_2 + \epsilon)$.
-  - `prediction_label_change(y_clean, y_corrupt)`: Top-1 misclassification indicator.
-  - `detect_non_finite(tensor)`: Detects NaN and $\pm\infty$.
-  - `compute_fault_outcomes(y_clean, y_corrupt, tau_inf=2.0, tau_rel=0.2)`: Computes composite harm indicator $Y$.
+- `src/feature_extraction.py`:
+  - `STATIC_FEATURE_NAMES`, `INPUT_FEATURE_NAMES`, `STATE_FEATURE_NAMES`, `FAULT_FEATURE_NAMES`.
+  - `FeatureRecordBuilder`: Accumulates records and exports clean pandas DataFrame.
+  - `split_dataset_disjoint(df, train_ratio, val_ratio, test_ratio, seed)`: Disjoint partitioning by unique `sample_id`.
+- `src/consequence_model.py`:
+  - `FEATURE_TIERS`: Defines column subsets for `static`, `static_plus_input`, and `static_plus_input_plus_state`.
+  - `EvaluationMetrics(dataclass)`: AUROC, AUPRC, Brier score, sample count, positive rate.
+  - `ConsequenceEstimator`: Scaler + Classifier pipeline supporting Logistic Regression and HistGradientBoosting.
+  - `evaluate_predictions(y_true, y_pred_proba)`: Calculates classification and calibration metrics.
+  - `bootstrap_delta_auc(y_true, proba_base, proba_extended, n_bootstraps, seed)`: Computes $\Delta\text{AUROC}$ with 95% bootstrap CI and empirical one-sided p-value.
+  - `compare_nested_tiers(train_df, test_df, model_type, ...)`: Full evaluation across nested feature sets.
 
 ### Commands Actually Executed
-1. `python -c "import torch; ..."` (Tested PyTorch bitwise mask conversion for signed 32-bit integers).
-2. `python -c "import torch; ..."` (Verified in-place mutation on CPU and CUDA).
-3. `python -c "import torch; ..."` (Verified downstream forward equivalence: difference = 0.0).
-4. `python -m pytest tests/ -v`
-   - *Result:* Exit code 0. 19 passed in 12.49s on NVIDIA GeForce RTX 3050 Laptop GPU.
+1. `python -m pytest tests/ -v`
+   - *Result:* Exit code 0. 25 passed in 25.79s on NVIDIA GeForce RTX 3050 Laptop GPU.
 
 ### Tests Executed & Actual Results
-- `tests/test_fault_injection.py::test_bit_type_categorization`: **PASSED**
-- `tests/test_fault_injection.py::test_sign_bit_flip`: **PASSED** ($+1.0 \to -1.0$, $-5.5 \to +5.5$)
-- `tests/test_fault_injection.py::test_exponent_bit_flip`: **PASSED** ($1.0 \to +\infty$ via bit 30 flip)
-- `tests/test_fault_injection.py::test_mantissa_bit_flip`: **PASSED** ($1.0 \to 1.5$ via bit 22 flip)
-- `tests/test_fault_injection.py::test_selective_spatial_corruption`: **PASSED** (Only targeted element modified)
-- `tests/test_fault_injection.py::test_injector_sampling_and_immutability`: **PASSED** (Stratified sampling and out-of-place clone safety verified)
+- `tests/test_consequence_model.py::test_feature_record_builder`: **PASSED**
+- `tests/test_consequence_model.py::test_split_dataset_disjoint`: **PASSED** (0% sample overlap verified)
+- `tests/test_consequence_model.py::test_consequence_estimator_fitting`: **PASSED** (LR and GB fitted, valid probabilities)
+- `tests/test_consequence_model.py::test_evaluate_predictions`: **PASSED** (AUROC, AUPRC, Brier score bounded)
+- `tests/test_consequence_model.py::test_bootstrap_delta_auc`: **PASSED** (Positive delta detected, valid CI)
+- `tests/test_consequence_model.py::test_compare_nested_tiers`: **PASSED** (All 3 tiers evaluated, deltas and CIs generated)
+- `tests/test_fault_injection.py` (6 tests): **PASSED**
 - `tests/test_model.py` (8 tests): **PASSED**
-- `tests/test_outcomes.py::test_max_absolute_logit_disturbance`: **PASSED**
-- `tests/test_outcomes.py::test_relative_output_disturbance`: **PASSED** ($\epsilon$-stabilization verified)
-- `tests/test_outcomes.py::test_prediction_label_change`: **PASSED**
-- `tests/test_outcomes.py::test_detect_non_finite`: **PASSED** (NaN, $+ \infty$, $- \infty$ detected)
-- `tests/test_outcomes.py::test_composite_harmful_event`: **PASSED** (All composite harm triggers verified)
+- `tests/test_outcomes.py` (5 tests): **PASSED**
 
 ### Errors Encountered & Resolutions
-- **Issue:** Converting `1 << 31` to PyTorch `torch.int32` caused `RuntimeError: value cannot be converted to type int32 without overflow` due to Python's arbitrary-precision integer handling.
-- **Resolution:** Replaced with standard two's complement 32-bit signed integer value: `-2147483648 if bit_pos == 31 else (1 << bit_pos)`.
+- None. All components executed cleanly on the stabilized environment.
 
 ### Remaining Technical Debt
-- Task 3: Assemble feature extraction dataset and implement consequence estimator models.
+- Task 4: Implement verification policy evaluation under fixed empirical residual-harm constraints $\gamma$.
