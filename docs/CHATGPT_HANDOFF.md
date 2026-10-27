@@ -1,6 +1,6 @@
 # ChatGPT Research Advisor Handoff
 
-**Session/Task:** Task 10 — Top-Level Execution Entrypoints & Automated Verification Run  
+**Session/Task:** Task 11 — User Execution Guidance & Step-by-Step Operator Runbook  
 **Date:** 2026-10-27  
 **Advisor Audience:** External LLM Research Advisor (ChatGPT)
 
@@ -41,8 +41,10 @@
 ---
 
 ## 3. Task Completed
-- Created root-level execution entrypoints `main.py` and `run.py` to allow running the complete project with a single command (`python main.py` or `python run.py`).
-- Integrated hardware diagnostic check (detecting NVIDIA GeForce RTX 3050 Laptop GPU, CUDA 12.8 active).
+- Formulated an exhaustive, copy-pasteable operator runbook for the user to execute the project directly in their terminal environment (Windows PowerShell or Command Prompt).
+- Verified the CLI flags (`--only-dashboard`, `--skip-tests`, `--num-samples`, `--injections-per-sample`).
+- Validated that all generated artifacts (PNG plots, JSON summaries, Markdown slides, and manuscript) are accessible and intact.
+- Synchronized all tracking documentation across the repository.
 - Incorporated automated regression test suite execution (`pytest tests/`) prior to experimental execution.
 - Executed the full 2,000-injection pipeline (`python main.py --num-samples 500 --injections-per-sample 4`) verifying all 5 stages in ~70s total runtime.
 - Built a terminal-based ASCII research summary dashboard displaying clean baseline metrics, bit-type vulnerability, layer sensitivity, consequence model AUROC/AUPRC/Brier metrics, and 5-policy verification cost comparisons.

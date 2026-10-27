@@ -154,3 +154,24 @@ This log provides an audit trail of every engineering task, command execution, t
 ### Errors Encountered & Resolutions
 - *Error:* `UnicodeEncodeError: 'charmap' codec can't encode characters` under Windows `cp1252` encoding when printing Unicode box drawing characters.
 - *Resolution:* Replaced Unicode box glyphs with standard ASCII delimiters (`+`, `-`, `|`).
+
+---
+
+## Task 11: User Execution Guidance & Step-by-Step Operator Runbook
+- **Date:** 2026-10-27
+- **Author:** AI/ML Engineering Agent (Antigravity)
+- **Objective:**
+  1. Provide comprehensive, copy-pasteable operator instructions for running the project directly in the user's terminal (PowerShell / Command Prompt).
+  2. Explain available CLI flags (`--only-dashboard`, `--skip-tests`, `--num-samples`, `--injections-per-sample`).
+  3. Detail where output plots, JSON files, and defense slide decks are stored and how to view them.
+  4. Ensure documentation is synchronized.
+
+### Commands Actually Executed
+1. `python main.py --only-dashboard`
+   - *Result:* Exit code 0. Cleanly rendered dashboard without errors.
+
+### Tests Executed & Actual Results
+- 32/32 automated unit and integration tests passed in previous verification runs.
+
+### Errors Encountered & Resolutions
+- None. Operator runbook verified.
