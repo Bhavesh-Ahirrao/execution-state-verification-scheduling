@@ -5,248 +5,248 @@
       "policy_name": "uniform_random",
       "target_gamma": 0.01,
       "test_residual_harm": 0.0,
-      "test_verification_cost": 1.0,
+      "test_verification_cost": 0.9966666666666667,
       "calibrated_threshold": NaN,
       "constraint_satisfied": true
     },
     {
       "policy_name": "static_layer_priority",
       "target_gamma": 0.01,
-      "test_residual_harm": 0.42857142857142855,
-      "test_verification_cost": 0.475,
+      "test_residual_harm": 0.3076923076923077,
+      "test_verification_cost": 0.49333333333333335,
       "calibrated_threshold": NaN,
       "constraint_satisfied": false
     },
     {
       "policy_name": "input_margin_priority",
       "target_gamma": 0.01,
-      "test_residual_harm": 0.42857142857142855,
-      "test_verification_cost": 0.7,
-      "calibrated_threshold": 0.02059921622276306,
+      "test_residual_harm": 0.38461538461538464,
+      "test_verification_cost": 0.7866666666666666,
+      "calibrated_threshold": 0.12960152328014374,
       "constraint_satisfied": false
     },
     {
       "policy_name": "static_plus_input",
       "target_gamma": 0.01,
-      "test_residual_harm": 0.2857142857142857,
-      "test_verification_cost": 0.06666666666666667,
-      "calibrated_threshold": 0.8663186997083927,
+      "test_residual_harm": 0.6153846153846154,
+      "test_verification_cost": 0.023333333333333334,
+      "calibrated_threshold": 0.9097149094087023,
       "constraint_satisfied": false
     },
     {
       "policy_name": "state_conditioned_proposed",
       "target_gamma": 0.01,
-      "test_residual_harm": 0.42857142857142855,
-      "test_verification_cost": 0.05,
-      "calibrated_threshold": 0.874016024414039,
+      "test_residual_harm": 0.23076923076923078,
+      "test_verification_cost": 0.08333333333333333,
+      "calibrated_threshold": 0.828232839340968,
       "constraint_satisfied": false
     },
     {
       "policy_name": "uniform_random",
       "target_gamma": 0.05,
       "test_residual_harm": 0.0,
-      "test_verification_cost": 0.95,
+      "test_verification_cost": 0.96,
       "calibrated_threshold": NaN,
       "constraint_satisfied": true
     },
     {
       "policy_name": "static_layer_priority",
       "target_gamma": 0.05,
-      "test_residual_harm": 0.42857142857142855,
-      "test_verification_cost": 0.475,
+      "test_residual_harm": 0.3076923076923077,
+      "test_verification_cost": 0.49333333333333335,
       "calibrated_threshold": NaN,
       "constraint_satisfied": false
     },
     {
       "policy_name": "input_margin_priority",
       "target_gamma": 0.05,
-      "test_residual_harm": 0.42857142857142855,
-      "test_verification_cost": 0.7,
-      "calibrated_threshold": 0.02059921622276306,
+      "test_residual_harm": 0.38461538461538464,
+      "test_verification_cost": 0.7866666666666666,
+      "calibrated_threshold": 0.12960152328014374,
       "constraint_satisfied": false
     },
     {
       "policy_name": "static_plus_input",
       "target_gamma": 0.05,
-      "test_residual_harm": 0.2857142857142857,
-      "test_verification_cost": 0.06666666666666667,
-      "calibrated_threshold": 0.8663186997083927,
+      "test_residual_harm": 0.6153846153846154,
+      "test_verification_cost": 0.023333333333333334,
+      "calibrated_threshold": 0.9097149094087023,
       "constraint_satisfied": false
     },
     {
       "policy_name": "state_conditioned_proposed",
       "target_gamma": 0.05,
-      "test_residual_harm": 0.42857142857142855,
-      "test_verification_cost": 0.05,
-      "calibrated_threshold": 0.874016024414039,
+      "test_residual_harm": 0.23076923076923078,
+      "test_verification_cost": 0.08333333333333333,
+      "calibrated_threshold": 0.828232839340968,
       "constraint_satisfied": false
     },
     {
       "policy_name": "uniform_random",
       "target_gamma": 0.1,
       "test_residual_harm": 0.0,
-      "test_verification_cost": 0.925,
+      "test_verification_cost": 0.9033333333333333,
       "calibrated_threshold": NaN,
       "constraint_satisfied": true
     },
     {
       "policy_name": "static_layer_priority",
       "target_gamma": 0.1,
-      "test_residual_harm": 0.42857142857142855,
-      "test_verification_cost": 0.475,
+      "test_residual_harm": 0.3076923076923077,
+      "test_verification_cost": 0.49333333333333335,
       "calibrated_threshold": NaN,
       "constraint_satisfied": false
     },
     {
       "policy_name": "input_margin_priority",
       "target_gamma": 0.1,
-      "test_residual_harm": 0.42857142857142855,
-      "test_verification_cost": 0.7,
-      "calibrated_threshold": 0.02059921622276306,
+      "test_residual_harm": 0.38461538461538464,
+      "test_verification_cost": 0.7866666666666666,
+      "calibrated_threshold": 0.12960152328014374,
       "constraint_satisfied": false
     },
     {
       "policy_name": "static_plus_input",
       "target_gamma": 0.1,
-      "test_residual_harm": 0.2857142857142857,
-      "test_verification_cost": 0.06666666666666667,
-      "calibrated_threshold": 0.8663186997083927,
+      "test_residual_harm": 0.6153846153846154,
+      "test_verification_cost": 0.023333333333333334,
+      "calibrated_threshold": 0.9097149094087023,
       "constraint_satisfied": false
     },
     {
       "policy_name": "state_conditioned_proposed",
       "target_gamma": 0.1,
-      "test_residual_harm": 0.42857142857142855,
-      "test_verification_cost": 0.05,
-      "calibrated_threshold": 0.874016024414039,
+      "test_residual_harm": 0.23076923076923078,
+      "test_verification_cost": 0.08333333333333333,
+      "calibrated_threshold": 0.828232839340968,
       "constraint_satisfied": false
     },
     {
       "policy_name": "uniform_random",
       "target_gamma": 0.15,
-      "test_residual_harm": 0.5714285714285714,
-      "test_verification_cost": 0.8333333333333334,
+      "test_residual_harm": 0.07692307692307693,
+      "test_verification_cost": 0.83,
       "calibrated_threshold": NaN,
-      "constraint_satisfied": false
+      "constraint_satisfied": true
     },
     {
       "policy_name": "static_layer_priority",
       "target_gamma": 0.15,
-      "test_residual_harm": 0.42857142857142855,
-      "test_verification_cost": 0.475,
+      "test_residual_harm": 0.3076923076923077,
+      "test_verification_cost": 0.49333333333333335,
       "calibrated_threshold": NaN,
       "constraint_satisfied": false
     },
     {
       "policy_name": "input_margin_priority",
       "target_gamma": 0.15,
-      "test_residual_harm": 0.42857142857142855,
-      "test_verification_cost": 0.7,
-      "calibrated_threshold": 0.02059921622276306,
+      "test_residual_harm": 0.38461538461538464,
+      "test_verification_cost": 0.7866666666666666,
+      "calibrated_threshold": 0.12960152328014374,
       "constraint_satisfied": false
     },
     {
       "policy_name": "static_plus_input",
       "target_gamma": 0.15,
-      "test_residual_harm": 0.2857142857142857,
-      "test_verification_cost": 0.06666666666666667,
-      "calibrated_threshold": 0.8663186997083927,
+      "test_residual_harm": 0.6153846153846154,
+      "test_verification_cost": 0.023333333333333334,
+      "calibrated_threshold": 0.9097149094087023,
       "constraint_satisfied": false
     },
     {
       "policy_name": "state_conditioned_proposed",
       "target_gamma": 0.15,
-      "test_residual_harm": 0.42857142857142855,
-      "test_verification_cost": 0.05,
-      "calibrated_threshold": 0.874016024414039,
+      "test_residual_harm": 0.23076923076923078,
+      "test_verification_cost": 0.08333333333333333,
+      "calibrated_threshold": 0.828232839340968,
       "constraint_satisfied": false
     },
     {
       "policy_name": "uniform_random",
       "target_gamma": 0.2,
-      "test_residual_harm": 0.14285714285714285,
-      "test_verification_cost": 0.825,
+      "test_residual_harm": 0.15384615384615385,
+      "test_verification_cost": 0.7766666666666666,
       "calibrated_threshold": NaN,
       "constraint_satisfied": true
     },
     {
       "policy_name": "static_layer_priority",
       "target_gamma": 0.2,
-      "test_residual_harm": 0.42857142857142855,
-      "test_verification_cost": 0.475,
+      "test_residual_harm": 0.3076923076923077,
+      "test_verification_cost": 0.49333333333333335,
       "calibrated_threshold": NaN,
       "constraint_satisfied": false
     },
     {
       "policy_name": "input_margin_priority",
       "target_gamma": 0.2,
-      "test_residual_harm": 0.42857142857142855,
-      "test_verification_cost": 0.7,
-      "calibrated_threshold": 0.02059921622276306,
+      "test_residual_harm": 0.38461538461538464,
+      "test_verification_cost": 0.7866666666666666,
+      "calibrated_threshold": 0.12960152328014374,
       "constraint_satisfied": false
     },
     {
       "policy_name": "static_plus_input",
       "target_gamma": 0.2,
-      "test_residual_harm": 0.2857142857142857,
-      "test_verification_cost": 0.06666666666666667,
-      "calibrated_threshold": 0.8663186997083927,
+      "test_residual_harm": 0.6153846153846154,
+      "test_verification_cost": 0.023333333333333334,
+      "calibrated_threshold": 0.9097149094087023,
       "constraint_satisfied": false
     },
     {
       "policy_name": "state_conditioned_proposed",
       "target_gamma": 0.2,
-      "test_residual_harm": 0.42857142857142855,
-      "test_verification_cost": 0.05,
-      "calibrated_threshold": 0.874016024414039,
+      "test_residual_harm": 0.23076923076923078,
+      "test_verification_cost": 0.08333333333333333,
+      "calibrated_threshold": 0.828232839340968,
       "constraint_satisfied": false
     }
   ],
   "cost_savings": [
     {
       "target_gamma": 0.01,
-      "baseline_cost": 0.06666666666666667,
-      "proposed_cost": 0.05,
-      "absolute_cost_reduction": 0.016666666666666663,
-      "relative_cost_reduction_pct": 24.99999625000056,
-      "baseline_test_harm": 0.2857142857142857,
-      "proposed_test_harm": 0.42857142857142855
+      "baseline_cost": 0.023333333333333334,
+      "proposed_cost": 0.08333333333333333,
+      "absolute_cost_reduction": -0.06,
+      "relative_cost_reduction_pct": -257.1427469388227,
+      "baseline_test_harm": 0.6153846153846154,
+      "proposed_test_harm": 0.23076923076923078
     },
     {
       "target_gamma": 0.05,
-      "baseline_cost": 0.06666666666666667,
-      "proposed_cost": 0.05,
-      "absolute_cost_reduction": 0.016666666666666663,
-      "relative_cost_reduction_pct": 24.99999625000056,
-      "baseline_test_harm": 0.2857142857142857,
-      "proposed_test_harm": 0.42857142857142855
+      "baseline_cost": 0.023333333333333334,
+      "proposed_cost": 0.08333333333333333,
+      "absolute_cost_reduction": -0.06,
+      "relative_cost_reduction_pct": -257.1427469388227,
+      "baseline_test_harm": 0.6153846153846154,
+      "proposed_test_harm": 0.23076923076923078
     },
     {
       "target_gamma": 0.1,
-      "baseline_cost": 0.06666666666666667,
-      "proposed_cost": 0.05,
-      "absolute_cost_reduction": 0.016666666666666663,
-      "relative_cost_reduction_pct": 24.99999625000056,
-      "baseline_test_harm": 0.2857142857142857,
-      "proposed_test_harm": 0.42857142857142855
+      "baseline_cost": 0.023333333333333334,
+      "proposed_cost": 0.08333333333333333,
+      "absolute_cost_reduction": -0.06,
+      "relative_cost_reduction_pct": -257.1427469388227,
+      "baseline_test_harm": 0.6153846153846154,
+      "proposed_test_harm": 0.23076923076923078
     },
     {
       "target_gamma": 0.15,
-      "baseline_cost": 0.06666666666666667,
-      "proposed_cost": 0.05,
-      "absolute_cost_reduction": 0.016666666666666663,
-      "relative_cost_reduction_pct": 24.99999625000056,
-      "baseline_test_harm": 0.2857142857142857,
-      "proposed_test_harm": 0.42857142857142855
+      "baseline_cost": 0.023333333333333334,
+      "proposed_cost": 0.08333333333333333,
+      "absolute_cost_reduction": -0.06,
+      "relative_cost_reduction_pct": -257.1427469388227,
+      "baseline_test_harm": 0.6153846153846154,
+      "proposed_test_harm": 0.23076923076923078
     },
     {
       "target_gamma": 0.2,
-      "baseline_cost": 0.06666666666666667,
-      "proposed_cost": 0.05,
-      "absolute_cost_reduction": 0.016666666666666663,
-      "relative_cost_reduction_pct": 24.99999625000056,
-      "baseline_test_harm": 0.2857142857142857,
-      "proposed_test_harm": 0.42857142857142855
+      "baseline_cost": 0.023333333333333334,
+      "proposed_cost": 0.08333333333333333,
+      "absolute_cost_reduction": -0.06,
+      "relative_cost_reduction_pct": -257.1427469388227,
+      "baseline_test_harm": 0.6153846153846154,
+      "proposed_test_harm": 0.23076923076923078
     }
   ]
 }
