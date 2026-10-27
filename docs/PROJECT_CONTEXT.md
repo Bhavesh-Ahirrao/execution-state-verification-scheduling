@@ -43,7 +43,8 @@
 - **Established & Verified in Workspace:**
   - 32 automated unit and integration tests passing 100% via `pytest`.
   - Full end-to-end experiment pipeline executed on RTX 3050 GPU.
-  - Complete formal research report authored in [`docs/RESEARCH_REPORT.md`](docs/RESEARCH_REPORT.md).
+  - Complete formal research report authored in [`docs/RESEARCH_REPORT.md`](RESEARCH_REPORT.md).
+  - Complete defense slide presentation and viva guide in [`docs/DEFENSE_SLIDES.md`](DEFENSE_SLIDES.md).
   - Real machine-readable artifact files stored in `artifacts/summaries/` and `artifacts/plots/`.
 - **Unverified Historical Claims:**
   - Past conversation claims are archived and superseded by reproducible measurements in this repository.
@@ -51,4 +52,5 @@
 ---
 
 ## 4. Current Limitations & Active Decisions
-- **Class Imbalance:** Overall harmful fault occurrence is naturally rare ($2.38\%$), which makes AUPRC and Pareto curves more informative than AUROC alone.
+- **Class Imbalance:** Overall harmful fault occurrence is naturally rare ($2.38\%$), which makes AUPRC and Pareto curves more clinically relevant than AUROC alone.
+- **Viva Defense Preparedness:** Complete question-and-answer script available for panel presentation.
