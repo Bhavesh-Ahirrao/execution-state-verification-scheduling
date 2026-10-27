@@ -142,10 +142,19 @@ def main():
     parser.add_argument("--use-synthetic", action="store_true", default=True, help="Use synthetic CIFAR-10 data simulation.")
     parser.add_argument("--skip-tests", action="store_true", help="Skip running pytest unit test suite.")
     parser.add_argument("--only-dashboard", action="store_true", help="Only display results dashboard from existing artifacts.")
+    parser.add_argument("--web", action="store_true", help="Open the interactive web-based showcase demo in default browser.")
     args, unknown = parser.parse_known_args()
 
     print_banner()
     check_environment()
+
+    if args.web:
+        import webbrowser
+        web_file = REPO_ROOT / "dashboard.html"
+        print(f"[+] Opening Interactive Web Showcase in your default browser:")
+        print(f"    {web_file.resolve()}\n")
+        webbrowser.open(f"file:///{web_file.resolve().as_posix()}")
+        return
 
     if not args.only_dashboard:
         if not args.skip_tests:

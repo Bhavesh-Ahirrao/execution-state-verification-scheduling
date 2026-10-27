@@ -1,6 +1,6 @@
 # ChatGPT Research Advisor Handoff
 
-**Session/Task:** Task 11 — User Execution Guidance & Step-by-Step Operator Runbook  
+**Session/Task:** Task 12 — Interactive Web Showcase Demo & Dashboard Interface  
 **Date:** 2026-10-27  
 **Advisor Audience:** External LLM Research Advisor (ChatGPT)
 
@@ -22,7 +22,8 @@
 ## 2. Current Status
 - **What Works:** 
   - Complete research pipeline built, automated, empirically tested, and documented:
-    - `main.py` / `run.py`: Top-level CLI entrypoints executing tests, pipeline, and printing ASCII dashboard.
+    - `dashboard.html`: Interactive web-based graphical demonstration interface and research dashboard.
+    - `main.py` / `run.py`: Top-level CLI entrypoints with `--web`, `--only-dashboard`, and automated test execution.
     - `src/model.py`: `HookedResNet18` with CIFAR-10 stem and `forward_downstream()` support.
     - `src/fault_injection.py`: Hardware-accurate IEEE 754 bit-flip engine operating in-place on GPU/CPU.
     - `src/outcome_metrics.py`: Standardized outcome metrics ($D_\infty$, $D_{\text{rel}}$, label change, non-finite checks, composite harm $Y$).
@@ -41,13 +42,15 @@
 ---
 
 ## 3. Task Completed
-- Formulated an exhaustive, copy-pasteable operator runbook for the user to execute the project directly in their terminal environment (Windows PowerShell or Command Prompt).
-- Verified the CLI flags (`--only-dashboard`, `--skip-tests`, `--num-samples`, `--injections-per-sample`).
-- Validated that all generated artifacts (PNG plots, JSON summaries, Markdown slides, and manuscript) are accessible and intact.
-- Synchronized all tracking documentation across the repository.
-- Incorporated automated regression test suite execution (`pytest tests/`) prior to experimental execution.
-- Executed the full 2,000-injection pipeline (`python main.py --num-samples 500 --injections-per-sample 4`) verifying all 5 stages in ~70s total runtime.
-- Built a terminal-based ASCII research summary dashboard displaying clean baseline metrics, bit-type vulnerability, layer sensitivity, consequence model AUROC/AUPRC/Brier metrics, and 5-policy verification cost comparisons.
+- Created a standalone, presentation-grade interactive web showcase application in `dashboard.html` specifically tailored for demonstrations to academic supervisors, examiners, and teammates.
+- Implemented five interactive modules within the web interface:
+  1. **Interactive IEEE 754 Bit-Flip Simulator:** Visualizes all 32 bits (Sign, Exponent, Mantissa) with clickable flipping, real-time activation mutation, and dynamic memory verification scheduling actions.
+  2. **Verification Policy & Pareto Explorer:** Dynamic residual harm constraint ($\gamma$) slider and real-time Pareto curve rendering on HTML5 canvas.
+  3. **Empirical Benchmarks Dashboard:** Displays all quantitative findings from 2,000 injections, including nested model AUROC/AUPRC scores and depth vulnerability gradients.
+  4. **Edge AI Energy & Cost Savings Calculator:** Interactive inputs for inference volume, computing FLOPs and DRAM verification power savings versus DMR and static layer protection.
+  5. **Examiner Defense & Viva Q&A Guide:** Embedded quick-reference defense arguments directly on the web page.
+- Added `--web` flag to `main.py` enabling one-click opening in the default browser (`python main.py --web`).
+- Updated `README.md`, `PROJECT_STATE.md`, and `docs/IMPLEMENTATION_LOG.md`.
 - Resolved Windows `cp1252` encoding compatibility by replacing Unicode box characters with clean standard ASCII symbols (`+`, `-`, `|`).
 - Synchronized all governance documentation (`PROJECT_STATE.md`, `IMPLEMENTATION_LOG.md`, `DECISIONS_AND_FAILURES.md`, `EXPERIMENT_REGISTRY.md`).
 - Serialized updated summary artifacts to `artifacts/summaries/` and rendered publication-quality plot to `artifacts/plots/exp_004_pareto_curve.png`.

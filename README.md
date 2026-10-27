@@ -57,6 +57,9 @@ Execution-State-Conditioned-Memory-Verification/
 ├── README.md                           # Project introduction & high-level specification
 ├── PROJECT_STATE.md                    # Live operational status, what works, what is untested
 ├── requirements.txt                    # Pinned and compatible project dependencies
+├── main.py                             # Root execution entrypoint & CLI dashboard runner
+├── run.py                              # Convenient short alias
+├── dashboard.html                      # Interactive Web-based showcase demo & dashboard
 ├── configs/
 │   └── baseline.yaml                   # Central configuration schema for data, models, & faults
 ├── src/                                # Core experimental source modules (proposed)
@@ -99,7 +102,30 @@ NumPy must be pinned to `<2.0.0` (recommended: `1.26.4`) to maintain ABI compati
 
 ---
 
-## 6. Research Governance & Documentation Policy
+## 6. How to Run the Project & Showcase Demo
+
+### Option A: Open the Interactive Web-Based Demo (For Teachers & Teammates)
+To open the graphical, interactive browser-based demonstration dashboard:
+```powershell
+python main.py --web
+```
+*(Or simply double-click `dashboard.html` in your file explorer to open it in Chrome / Edge!)*
+
+### Option B: Execute the End-to-End Pipeline via Terminal
+```powershell
+# Run the complete project (tests + 2,000 GPU injections + ASCII dashboard)
+python main.py
+
+# Or quickly view the results summary dashboard without re-running:
+python main.py --only-dashboard
+
+# Run the 32-test regression suite:
+python -m pytest tests/ -v
+```
+
+---
+
+## 7. Research Governance & Documentation Policy
 Every single engineering change or experimental run requires updating:
 1. `PROJECT_STATE.md` (live state)
 2. `docs/IMPLEMENTATION_LOG.md` (task audit)
