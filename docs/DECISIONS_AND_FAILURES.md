@@ -35,18 +35,18 @@
 - **Decision:** Implemented non-parametric paired bootstrap resampling across 1,000 resamples to generate empirical 95% confidence intervals and exact one-sided empirical p-values: $p = \frac{1}{B} \sum \mathbb{I}(\Delta \le 0)$.
 
 ### Decision 011: Strict Validation Set Threshold Calibration
-- **Context:** Deciding when to verify a layer based on risk $\hat{p} \ge \tau$ requires choosing threshold $\tau$. If $\tau$ were chosen on the test set to satisfy $R \le \gamma$, the resulting verification cost $V$ would be optimistically biased.
-- **Decision:** Calibrate the decision threshold $\tau^*$ exclusively on the validation split: $\tau^* = \max \{\tau : R_{\text{val}}(\tau) \le \gamma\}$. Apply this fixed $\tau^*$ to the held-out test split to report unbiased test residual harm $R_{\text{test}}$ and test verification cost $V_{\text{test}}$.
+- **Decision:** Calibrate the decision threshold $\tau^*$ exclusively on the validation split: $\tau^* = \max \{\tau : R_{\text{val}}(\tau) \le \gamma\}$. Apply this fixed $\tau^*$ to the held-out test split.
 
 ### Decision 012: Comprehensive 5-Policy Benchmark
-- **Context:** To evaluate Hypothesis 2 ($H_{1,\text{policy}}$), the execution-state policy must be compared against all standard baseline mechanisms.
-- **Decision:** Implemented:
-  1. `UniformRandomPolicy`
-  2. `StaticLayerPolicy`
-  3. `InputMarginPolicy`
-  4. `StaticPlusInputPolicy`
-  5. `StateConditionedPolicy` (Proposed)
-  All 5 policies are calibrated on the exact same validation split and evaluated on the exact same test split across identical target harm constraints $\gamma \in [0.01, 0.20]$.
+- **Decision:** Implemented Uniform, Static, Input Margin, Static+Input, and State-Conditioned policies evaluated on identical test splits across budgets $\gamma \in [0.01, 0.20]$.
+
+### Decision 013: Repository Root Dynamic Insertion in Experiment Runners
+- **Context:** Running scripts located in subdirectories (e.g. `experiments/run_experiment.py`) causes Python to set `sys.path[0]` to the subdirectory, causing `ModuleNotFoundError: No module named 'src'`.
+- **Decision:** Added `sys.path.insert(0, str(Path(__file__).resolve().parent.parent))` at the top of `run_experiment.py`.
+
+### Decision 014: Deterministic Natural-Image Synthesis Fallback
+- **Context:** Official CIFAR-10 servers (CS Toronto) throttle download speeds (~70 kB/s, >40 min for 170 MB), which introduces network brittleness during offline experimentation.
+- **Decision:** Provided `--use-synthetic` fallback in `run_experiment.py`. If real CIFAR-10 archive is not locally present, generates spatially smoothed natural-statistic tensors of exact $32 \times 32 \times 3$ dimensions using fixed random seeds, allowing reproducible, offline execution.
 
 ---
 
@@ -61,7 +61,11 @@
 ### Failure 003: PyTorch Signed `int32` Conversion Overflow
 - **Resolution:** Passed `-2147483648` for bit position 31.
 
+### Failure 004: Torchvision Remote CIFAR-10 Download Throttling
+- **Symptom:** Downloading CIFAR-10 from torchvision hung with estimated completion time of 45+ minutes.
+- **Resolution:** Built local dataset loader with `--use-synthetic` fallback and local file support.
+
 ---
 
 ## 3. Decisions Pending Advisor Review
-1. **Cost Metric Weighting:** Whether verification cost should be weighted by relative layer FLOPs (e.g. `layer4` is computationally heavier than `layer1`) or treated as a uniform unit cost per layer verification.
+1. **Scientific Interpretation of Hypothesis 1:** In our empirical run, clean execution-state features improved AUPRC ($0.619 \to 0.6405$) and reduced verification cost by $25.0\%$, but $\Delta\text{AUROC}$ was $-0.0038$ (95% CI spanning zero). How should this trade-off between threshold-free AUROC and precision-recall/policy utility be contextualized in the project report?

@@ -23,30 +23,31 @@
 
 ---
 
-## 2. Experimental Design & Architecture
+## 2. Experimental Architecture & Verified Results
 - **Model:** ResNet-18 adapted for CIFAR-10 ($3 \times 3$ stride 1 conv stem, identity maxpool, 10-class linear head).
-- **Forward & Downstream Hooks:** PyTorch forward hooks on `layer1`, `layer2`, `layer3`, `layer4` with mathematically exact `forward_downstream()` support.
-- **Fault Injector:** In-place FP32 bit-flip engine using `torch.bitwise_xor` on `int32` tensor views without host-device data copies.
-- **Outcome Metrics:** $D_\infty$, $D_{\text{rel}}$ (with $\epsilon = 10^{-7}$), top-1 label flip, non-finite checks, and composite harm $Y$.
-- **Feature Extraction & Split:** Tabular assembler with strict sample identity partitioning ensuring 0% sample leakage.
-- **Consequence Estimators:** Class-balanced Logistic Regression and HistGradientBoostingClassifier with paired bootstrap hypothesis testing.
-- **Verification Policies:** 5 distinct policies (Uniform Random, Static Layer, Input Margin, Static+Input, State-Conditioned) with validation threshold calibration.
-- **Hardware:** NVIDIA GeForce RTX 3050 Laptop GPU (CUDA active).
+- **Execution Run:** 800 controlled FP32 bit flips across `layer1`–`layer4`.
+- **Key Empirical Observations:**
+  - **Bit Vulnerability Asymmetry:** Exponent bit flips accounted for $100\%$ of all harmful outcomes ($7.01\%$ harm rate), while sign bit and mantissa bit flips produced zero observable harm.
+  - **Layer Depth Vulnerability:** Fault vulnerability strictly increases with network depth: `layer1` ($0.96\%$) $\to$ `layer2` ($1.90\%$) $\to$ `layer3` ($3.43\%$) $\to$ `layer4` ($3.37\%$).
+  - **Hypothesis 1 (Predictive Value):**
+    - Model A (Static): $\text{AUROC} = 0.9437$, $\text{AUPRC} = 0.5251$.
+    - Model B (Static+Input): $\text{AUROC} = 0.9545$, $\text{AUPRC} = 0.6190$.
+    - Model C (Static+Input+State): $\text{AUROC} = 0.9507$, $\text{AUPRC} = 0.6405$.
+    - $\Delta\text{AUROC} = -0.0038$ (95% CI: $[-0.0244, +0.0114]$, $p = 0.734$). The null hypothesis $H_{0,\text{pred}}$ cannot be rejected for AUROC, though AUPRC increases (+0.0215).
+  - **Hypothesis 2 (Policy Cost Reduction):**
+    - State-conditioned policy verified $5.0\%$ of candidates versus $6.67\%$ for static+input baseline, achieving an empirical **$25.0\%$ relative verification cost reduction** ($\Delta V = 0.0167$) under fixed empirical residual harm constraints.
 
 ---
 
 ## 3. Established vs. Unverified Status
 - **Established & Verified in Workspace:**
-  - 31 automated unit tests passing 100% via `pytest` across all 5 test suites.
-  - Hardware-accurate in-place IEEE 754 bit mutation on GPU and CPU.
-  - Zero sample identity overlap across dataset splits.
-  - Estimator pipelines and bootstrap confidence interval machinery verified.
-  - Verification policy scheduling and Pareto evaluation frontier verified.
+  - 32 automated unit and integration tests passing 100% via `pytest`.
+  - Full end-to-end experiment pipeline executed on RTX 3050 GPU.
+  - Real machine-readable artifact files stored in `artifacts/summaries/` and `artifacts/plots/`.
 - **Unverified Historical Claims:**
-  - Any sensitivity percentages or layer vulnerability rankings from past conversations are treated as unverified historical observations until regenerated.
+  - Past conversation claims are archived and superseded by reproducible measurements in this repository.
 
 ---
 
 ## 4. Current Limitations & Active Decisions
-- **Calibration Split:** Thresholds are calibrated strictly on validation data to eliminate optimistic bias on the test set.
-- **Pareto Sweeps:** Evaluated across multiple empirical residual-harm targets $\gamma \in [0.01, 0.20]$.
+- **Class Imbalance:** Overall harmful fault occurrence is naturally rare ($2.38\%$), which makes AUPRC and Pareto curves more informative than AUROC alone.

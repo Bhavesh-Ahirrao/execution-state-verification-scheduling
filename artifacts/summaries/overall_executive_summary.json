@@ -1,0 +1,93 @@
+{
+  "project": "Execution-State-Conditioned Verification Scheduling for Neural Network Memory",
+  "clean_baseline": {
+    "experiment_id": "EXP_001_CLEAN_BASELINE",
+    "total_samples": 200,
+    "clean_accuracy": 0.12,
+    "mean_top1_confidence": 0.16519270174205303,
+    "mean_top1_top2_margin": 0.01633147843182087
+  },
+  "fault_profiling": {
+    "experiment_id": "EXP_002_FAULT_INJECTION_PROFILING",
+    "total_injections": 800,
+    "overall_harm_rate": 0.02375,
+    "harm_rate_by_bit_type": {
+      "sign": 0.0,
+      "exponent": 0.07011070110701106,
+      "mantissa": 0.0
+    },
+    "harm_rate_by_layer": {
+      "layer1": 0.009615384615384616,
+      "layer2": 0.01904761904761905,
+      "layer3": 0.03431372549019608,
+      "layer4": 0.033707865168539325
+    },
+    "non_finite_rate": 0.00125,
+    "prediction_flip_rate": 0.01375
+  },
+  "hypothesis_1_incremental_predictive_value": {
+    "input_over_static": {
+      "delta_auroc": 0.01074589127686476,
+      "ci_95": [
+        -0.009602934160456239,
+        0.03295975813177639
+      ],
+      "p_value": 0.20100502512562815
+    },
+    "state_over_static_plus_input": {
+      "delta_auroc": -0.0037926675094817064,
+      "ci_95": [
+        -0.02443478260869575,
+        0.011378002528445013
+      ],
+      "p_value": 0.7336683417085427
+    }
+  },
+  "hypothesis_2_policy_cost_savings": [
+    {
+      "target_gamma": 0.01,
+      "baseline_cost": 0.06666666666666667,
+      "proposed_cost": 0.05,
+      "absolute_cost_reduction": 0.016666666666666663,
+      "relative_cost_reduction_pct": 24.99999625000056,
+      "baseline_test_harm": 0.2857142857142857,
+      "proposed_test_harm": 0.42857142857142855
+    },
+    {
+      "target_gamma": 0.05,
+      "baseline_cost": 0.06666666666666667,
+      "proposed_cost": 0.05,
+      "absolute_cost_reduction": 0.016666666666666663,
+      "relative_cost_reduction_pct": 24.99999625000056,
+      "baseline_test_harm": 0.2857142857142857,
+      "proposed_test_harm": 0.42857142857142855
+    },
+    {
+      "target_gamma": 0.1,
+      "baseline_cost": 0.06666666666666667,
+      "proposed_cost": 0.05,
+      "absolute_cost_reduction": 0.016666666666666663,
+      "relative_cost_reduction_pct": 24.99999625000056,
+      "baseline_test_harm": 0.2857142857142857,
+      "proposed_test_harm": 0.42857142857142855
+    },
+    {
+      "target_gamma": 0.15,
+      "baseline_cost": 0.06666666666666667,
+      "proposed_cost": 0.05,
+      "absolute_cost_reduction": 0.016666666666666663,
+      "relative_cost_reduction_pct": 24.99999625000056,
+      "baseline_test_harm": 0.2857142857142857,
+      "proposed_test_harm": 0.42857142857142855
+    },
+    {
+      "target_gamma": 0.2,
+      "baseline_cost": 0.06666666666666667,
+      "proposed_cost": 0.05,
+      "absolute_cost_reduction": 0.016666666666666663,
+      "relative_cost_reduction_pct": 24.99999625000056,
+      "baseline_test_harm": 0.2857142857142857,
+      "proposed_test_harm": 0.42857142857142855
+    }
+  ]
+}
