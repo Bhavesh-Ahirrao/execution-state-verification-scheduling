@@ -1,0 +1,77 @@
+# Baseline Configuration Schema for Execution-State-Conditioned Verification
+project:
+  name: "Execution-State-Conditioned Verification Scheduling for Neural Network Memory"
+  provisional_title: true
+  version: "0.1.0"
+  random_seed: 42
+
+system:
+  device: "cuda" # cuda or cpu (NVIDIA GeForce RTX 3050 Laptop GPU detected)
+  num_workers: 2
+  deterministic: true
+
+model:
+  architecture: "resnet18"
+  pretrained: true
+  num_classes: 10
+  checkpoint_path: null # Default to torchvision pre-trained or standard CIFAR-10 adapted weights
+
+dataset:
+  name: "cifar10"
+  data_dir: "./data"
+  batch_size: 64
+  split:
+    train_ratio: 0.8
+    val_ratio: 0.1
+    test_ratio: 0.1
+  leakage_prevention:
+    split_by_input_identity: true
+    split_by_fault_identity: true
+
+fault_model:
+  target_tensor_type: "activation" # activation or weight
+  floating_point_format: "ieee754_single" # FP32 (1 sign, 8 exponent, 23 mantissa)
+  bit_positions:
+    sign: [31]
+    exponent: [23, 24, 25, 26, 27, 28, 29, 30]
+    mantissa: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]
+  fault_persistence: "transient" # single-pass transient injection per sample
+  sampling_strategy: "uniform_random_tensor_element"
+  injections_per_sample: 1
+
+outcome_metrics:
+  # Denominator stabilization epsilon
+  epsilon: 1.0e-7
+  # Primary outcome thresholds
+  harmful_event_criteria:
+    prediction_change: true # top-1 class flip
+    max_logit_disturbance_threshold: 2.0
+    relative_output_disturbance_threshold: 0.2
+    detect_non_finite: true # NaN or Inf in logits/activations
+
+features:
+  static:
+    - "layer_depth_index"
+    - "layer_parameter_count"
+    - "layer_tensor_dimension_product"
+    - "weight_frobenius_norm"
+  input_level:
+    - "clean_top1_confidence"
+    - "clean_top1_top2_margin"
+    - "clean_predictive_entropy"
+    - "input_frobenius_norm"
+  execution_state:
+    - "clean_activation_l2_norm"
+    - "clean_activation_variance"
+    - "clean_activation_sparsity_ratio"
+    - "clean_activation_max_abs"
+    - "clean_activation_saturation_ratio"
+
+policies:
+  residual_harm_budgets: [0.01, 0.05, 0.10, 0.20] # Fixed empirical residual-harm constraints (gamma)
+  baselines:
+    - "uniform_random"
+    - "static_layer_priority"
+    - "input_margin_priority"
+    - "static_plus_input_combined"
+    - "execution_state_conditioned_proposed"

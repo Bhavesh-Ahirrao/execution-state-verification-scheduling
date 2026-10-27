@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+
+# PyTorch / Models / Data caches
+*.pt
+*.pth
+*.onnx
+data/
+downloads/
+checkpoints/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Output artifacts that are large or transient (preserve summaries/results in git)
+artifacts/raw/
+experiments/runs/
