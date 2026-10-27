@@ -1,6 +1,6 @@
 # ChatGPT Research Advisor Handoff
 
-**Session/Task:** Task 12 — Interactive Web Showcase Demo & Dashboard Interface  
+**Session/Task:** Task 13 — Local Web Server Deployment (Port 8000) & Browser Dispatch  
 **Date:** 2026-10-27  
 **Advisor Audience:** External LLM Research Advisor (ChatGPT)
 
@@ -22,6 +22,7 @@
 ## 2. Current Status
 - **What Works:** 
   - Complete research pipeline built, automated, empirically tested, and documented:
+    - **Live Local HTTP Server:** Running on `http://localhost:8000/` serving `index.html` and `dashboard.html`.
     - `dashboard.html`: Interactive web-based graphical demonstration interface and research dashboard.
     - `main.py` / `run.py`: Top-level CLI entrypoints with `--web`, `--only-dashboard`, and automated test execution.
     - `src/model.py`: `HookedResNet18` with CIFAR-10 stem and `forward_downstream()` support.
@@ -42,12 +43,11 @@
 ---
 
 ## 3. Task Completed
-- Created a standalone, presentation-grade interactive web showcase application in `dashboard.html` specifically tailored for demonstrations to academic supervisors, examiners, and teammates.
-- Implemented five interactive modules within the web interface:
-  1. **Interactive IEEE 754 Bit-Flip Simulator:** Visualizes all 32 bits (Sign, Exponent, Mantissa) with clickable flipping, real-time activation mutation, and dynamic memory verification scheduling actions.
-  2. **Verification Policy & Pareto Explorer:** Dynamic residual harm constraint ($\gamma$) slider and real-time Pareto curve rendering on HTML5 canvas.
-  3. **Empirical Benchmarks Dashboard:** Displays all quantitative findings from 2,000 injections, including nested model AUROC/AUPRC scores and depth vulnerability gradients.
-  4. **Edge AI Energy & Cost Savings Calculator:** Interactive inputs for inference volume, computing FLOPs and DRAM verification power savings versus DMR and static layer protection.
+- Launched a live HTTP server daemon on port 8000 (`python -m http.server 8000`) serving `http://localhost:8000`.
+- Verified HTTP status code 200 via `Invoke-WebRequest`.
+- Triggered Windows `Start-Process "http://localhost:8000"` to open the web dashboard in the user's primary desktop browser.
+- Created `index.html` in the workspace root to serve as the default web route.
+- Synchronized all governance documentation across the repository.
   5. **Examiner Defense & Viva Q&A Guide:** Embedded quick-reference defense arguments directly on the web page.
 - Added `--web` flag to `main.py` enabling one-click opening in the default browser (`python main.py --web`).
 - Updated `README.md`, `PROJECT_STATE.md`, and `docs/IMPLEMENTATION_LOG.md`.
