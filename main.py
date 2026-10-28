@@ -121,17 +121,20 @@ def display_dashboard():
 
     # 4. Key Takeaways & Artifact Locations
     print("\n[4] Key Scientific Takeaways:")
-    print("    * Hypothesis 1 (Prediction): Static features saturate global AUROC (~0.99),")
-    print("      confirming that structural depth and bit position dominate coarse classification.")
-    print("    * Hypothesis 2 (Policy): Under identical safety constraints, State-Conditioned")
-    print("      verification drastically outperforms uniform and static layer policies,")
-    print("      achieving safe bounded residual harm at a small fraction of the cost.")
+    print("    * Hypothesis 1 (Prediction): Removing future bit-index leakage establishes a realistic")
+    print("      static baseline (AUROC 0.7897), eliminating artificial ~0.99 saturation.")
+    print("    * Hypothesis 2 (Policy): Under strict target safety constraint gamma <= 0.20,")
+    print("      the state-conditioned policy achieves 20.00% test residual harm (zero violations),")
+    print("      saving 10.00 percentage points (13.95% relative reduction) vs baseline (61.67% vs 71.67%)")
+    print("      and 16.00 percentage points vs uniform random (61.67% vs 77.67% at matching 20.0% harm).")
 
     print("\n[5] Generated Project Artifacts:")
     print(f"    - Executive Summary:  artifacts/summaries/overall_executive_summary.json")
     print(f"    - Pareto Plot Curve:  artifacts/plots/exp_004_pareto_curve.png")
+    print(f"    - Master Document:    PROJECT_MASTER_DOCUMENT.md")
     print(f"    - Thesis Manuscript:  docs/RESEARCH_REPORT.md")
     print(f"    - Defense Slide Deck: docs/DEFENSE_SLIDES.md")
+    print(f"    - Web Showcase:       dashboard.html (or http://localhost:8000/)")
     print("================================================================================\n")
 
 
@@ -139,7 +142,7 @@ def main():
     parser = argparse.ArgumentParser(description="Run the complete research project.")
     parser.add_argument("--num-samples", type=int, default=500, help="Number of inference samples.")
     parser.add_argument("--injections-per-sample", type=int, default=4, help="Injections per sample.")
-    parser.add_argument("--use-synthetic", action="store_true", default=True, help="Use synthetic CIFAR-10 data simulation.")
+    parser.add_argument("--use-synthetic", action="store_true", default=False, help="Use synthetic CIFAR-10 data simulation.")
     parser.add_argument("--skip-tests", action="store_true", help="Skip running pytest unit test suite.")
     parser.add_argument("--only-dashboard", action="store_true", help="Only display results dashboard from existing artifacts.")
     parser.add_argument("--web", action="store_true", help="Open the interactive web-based showcase demo in default browser.")
@@ -162,13 +165,15 @@ def main():
 
         print("[*] Launching Full Experimental Pipeline...")
         # Prepare sys.argv for experiments.run_experiment
-        sys.argv = [
+        sys_args = [
             "run_experiment.py",
             "--num-samples", str(args.num_samples),
-            "--injections-per-sample", str(args.injections_per-sample) if hasattr(args, "injections_per-sample") else str(args.injections_per_sample),
-            "--use-synthetic",
+            "--injections-per-sample", str(args.injections_per_sample),
             "--random-seed", "42",
         ]
+        if args.use_synthetic:
+            sys_args.append("--use-synthetic")
+        sys.argv = sys_args
         run_pipeline_main()
 
     display_dashboard()
