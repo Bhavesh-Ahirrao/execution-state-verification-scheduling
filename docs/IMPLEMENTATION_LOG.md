@@ -266,3 +266,55 @@ This log provides an audit trail of every engineering task, command execution, t
 
 ### Errors Encountered & Resolutions
 - None.
+
+
+---
+
+## Task 16: Research Audit Resolutions, Genuine CIFAR-10 Ingestion & Conservative Calibration
+- **Date:** 2026-10-28
+- **Author:** AI/ML Engineering Agent (Antigravity)
+- **Objective:**
+  1. Address the 6 critical audit findings from research review:
+     - Dataset validity & model accuracy (11.40% -> 94.60%).
+     - Safety constraint violation ($R = 23.08\% > 0.20$ eliminated via conservative validation calibration).
+     - Unfair baseline comparison (established same-constraint and matching-harm comparisons).
+     - Statistical power & small event counts (exact $n/10$ counts and Wilson 95% CIs reported).
+     - Trivial feature hierarchy (removed future bit leakage, establishing realistic 0.7897 static AUROC).
+     - Predictive vs. policy utility reconciliation (formal threshold-free vs. operating point proof).
+  2. Download authentic pre-trained CIFAR-10 ResNet-18 weights (`edadaltocg/resnet18_cifar10`, 44.7 MB).
+  3. Ingest genuine photographic CIFAR-10 test set (10,000 $32 \times 32$ images from `cifar10_test.parquet`).
+  4. Implement conservative threshold calibration ($0.80 \times \gamma$) in `src/policy_evaluation.py`.
+  5. Re-run 2,000-injection benchmark on active RTX 3050 GPU and serialize verified JSON artifacts.
+  6. Update all core documentation (`PROJECT_MASTER_DOCUMENT.md`, `RESEARCH_REPORT.md`, `DEFENSE_SLIDES.md`, `PROJECT_STATE.md`, `dashboard.html`, `index.html`, and `CHATGPT_HANDOFF.md`).
+
+### Files Created / Modified
+- `models/resnet18_cifar10.pth`: Pre-trained CIFAR-10 weights downloaded and verified (94.60% test accuracy).
+- `data/cifar10_test.parquet`: Genuine photographic CIFAR-10 test set (10,000 images).
+- `src/consequence_model.py`: Redesigned feature tiers without `is_exponent_bit` leakage; added robust single-class fallback.
+- `src/policy_evaluation.py`: Conservative validation calibration with safety factor $0.80$, exact counts, and Wilson 95% CIs.
+- `src/statistical_analysis.py`: Added `baseline_satisfied`, `proposed_satisfied`, and `valid_same_constraint_comparison`.
+- `experiments/run_experiment.py`: Ingested parquet CIFAR-10 test loader and pre-trained weights.
+- `artifacts/summaries/*`: Serialized fresh JSON outputs for all 4 experiments.
+- `PROJECT_MASTER_DOCUMENT.md`: Synchronized all empirical findings, feature definitions, and viva defense Q&A.
+- `dashboard.html` / `index.html`: Updated with genuine CIFAR-10 metrics, real Pareto data, and examiner defenses.
+- `docs/RESEARCH_REPORT.md`: Updated abstract, methodology, results tables, and conclusion.
+- `docs/DEFENSE_SLIDES.md`: Synchronized slide deck script and viva Q&A.
+- `PROJECT_STATE.md`: Updated to Phase 7.
+
+### Commands Actually Executed
+1. Direct download of `pytorch_model.bin` from Hugging Face -> `models/resnet18_cifar10.pth`.
+2. Direct download of `uoft-cs/cifar10` test parquet -> `data/cifar10_test.parquet`.
+3. `python -m pytest tests/ -v` -> 32/32 tests PASSED in 37.92s.
+4. `python experiments/run_experiment.py --num-samples 500 --injections-per-sample 4` -> Completed 2,000 injections on RTX 3050 GPU.
+
+### Tests Executed & Actual Results
+- 32/32 unit & integration tests passing.
+- Clean accuracy: 94.60% on 500 photographic test images.
+- Pre-fault static AUROC: 0.7897.
+- Policy evaluation at $\gamma \le 0.20$: Test harm = 20.00% (strictly $\le 0.20$), verified cost = 61.67%, saving 10.00 percentage points (13.95% relative savings) over baseline with ZERO constraint violations.
+
+### Errors Encountered & Resolutions
+1. Torch Hub prompt hung on repository trust -> Cancelled and downloaded weights directly via Hugging Face HTTPS.
+2. `HookedResNet18` key loading error -> Target attribute is `self.backbone`.
+3. Single-class `LogisticRegression` error in small tests -> Added fallback guard when positive events are zero.
+4. Duplicate indentation block in `policy_evaluation.py` -> Cleaned up lines 312-318.

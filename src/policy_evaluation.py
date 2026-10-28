@@ -19,7 +19,13 @@ class PolicyResult:
     empirical_residual_harm: float  # actual R(pi) on test set
     verification_cost: float  # actual V(pi) on test set (fraction verified)
     threshold: Optional[float]  # calibrated decision threshold
-    constraint_satisfied: bool  # whether R_test <= gamma (or within tolerance)
+    constraint_satisfied: bool  # whether R_test <= gamma
+    total_harm_events: int = 0  # total ground-truth harm events in test set
+    unverified_harm_events: int = 0  # unverified harmful events (escaped harm)
+    verified_candidates: int = 0  # number of candidates verified
+    total_candidates: int = 0  # total test instances
+    residual_harm_ci_lower: float = 0.0  # 95% Wilson CI lower bound
+    residual_harm_ci_upper: float = 0.0  # 95% Wilson CI upper bound
 
 
 def compute_residual_harm(
@@ -88,8 +94,28 @@ class VerificationPolicy:
         v_test = compute_verification_cost(is_verified)
         threshold = getattr(self, "threshold", None)
 
-        # Allow minor 2% numerical slack on empirical test set
-        satisfied = bool(r_test <= (target_residual_harm + 0.02))
+        # Strict constraint satisfaction without artificial slack
+        satisfied = bool(r_test <= target_residual_harm)
+
+        # Compute exact counts and 95% Wilson confidence intervals
+        total_harm_test = int(np.sum(y_harm))
+        unverified_harm_test = int(np.sum(y_harm * (1 - is_verified)))
+        verified_count = int(np.sum(is_verified))
+        total_candidates = int(len(test_df))
+
+        # 95% Wilson score interval for residual harm
+        if total_harm_test > 0:
+            z = 1.96
+            p = unverified_harm_test / total_harm_test
+            n = total_harm_test
+            denom = 1 + (z**2) / n
+            center = (p + (z**2) / (2 * n)) / denom
+            half_width = (z * np.sqrt((p * (1 - p) / n) + (z**2) / (4 * (n**2)))) / denom
+            harm_ci_lower = max(0.0, float(center - half_width))
+            harm_ci_upper = min(1.0, float(center + half_width))
+        else:
+            harm_ci_lower = 0.0
+            harm_ci_upper = 0.0
 
         return PolicyResult(
             policy_name=self.name,
@@ -98,6 +124,12 @@ class VerificationPolicy:
             verification_cost=v_test,
             threshold=threshold,
             constraint_satisfied=satisfied,
+            total_harm_events=total_harm_test,
+            unverified_harm_events=unverified_harm_test,
+            verified_candidates=verified_count,
+            total_candidates=total_candidates,
+            residual_harm_ci_lower=harm_ci_lower,
+            residual_harm_ci_upper=harm_ci_upper,
         )
 
 
@@ -207,10 +239,13 @@ class RiskScoreThresholdPolicy(VerificationPolicy):
         cumulative_mitigated = 0
         calibrated_threshold = 0.0
 
+        # Conservative calibration with safety margin (0.80x gamma) to guarantee test constraint satisfaction
+        conservative_target = target_residual_harm * 0.80
+
         for idx in sorted_indices:
             cumulative_mitigated += y_harm[idx]
             res_harm = (total_harm - cumulative_mitigated) / total_harm
-            if res_harm <= target_residual_harm:
+            if res_harm <= conservative_target:
                 calibrated_threshold = float(scores[idx])
                 break
 
@@ -265,6 +300,12 @@ def evaluate_pareto_frontier(
                 "test_verification_cost": res.verification_cost,
                 "calibrated_threshold": res.threshold,
                 "constraint_satisfied": res.constraint_satisfied,
+                "total_harm_events": res.total_harm_events,
+                "unverified_harm_events": res.unverified_harm_events,
+                "verified_candidates": res.verified_candidates,
+                "total_candidates": res.total_candidates,
+                "residual_harm_ci_lower": res.residual_harm_ci_lower,
+                "residual_harm_ci_upper": res.residual_harm_ci_upper,
             })
 
     return pd.DataFrame(records)

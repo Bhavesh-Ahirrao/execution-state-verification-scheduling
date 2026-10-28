@@ -25,9 +25,17 @@ from src.feature_extraction import (
 
 
 FEATURE_TIERS = {
-    "static": STATIC_FEATURE_NAMES + FAULT_FEATURE_NAMES,
-    "static_plus_input": STATIC_FEATURE_NAMES + FAULT_FEATURE_NAMES + INPUT_FEATURE_NAMES,
+    "static": STATIC_FEATURE_NAMES,
+    "static_plus_input": STATIC_FEATURE_NAMES + INPUT_FEATURE_NAMES,
     "static_plus_input_plus_state": (
+        STATIC_FEATURE_NAMES + INPUT_FEATURE_NAMES + STATE_FEATURE_NAMES
+    ),
+}
+
+FEATURE_TIERS_POST_FAULT = {
+    "static_with_bit": STATIC_FEATURE_NAMES + FAULT_FEATURE_NAMES,
+    "static_plus_input_with_bit": STATIC_FEATURE_NAMES + FAULT_FEATURE_NAMES + INPUT_FEATURE_NAMES,
+    "state_conditioned_with_bit": (
         STATIC_FEATURE_NAMES + FAULT_FEATURE_NAMES + INPUT_FEATURE_NAMES + STATE_FEATURE_NAMES
     ),
 }
@@ -77,12 +85,21 @@ class ConsequenceEstimator:
 
     def fit(self, X: pd.DataFrame, y: np.ndarray) -> "ConsequenceEstimator":
         """Fits the pipeline on tabular training features and labels."""
+        unique_classes = np.unique(y)
+        if len(unique_classes) < 2:
+            self._single_class = int(unique_classes[0]) if len(unique_classes) > 0 else 0
+            self.pipeline = None
+            return self
+
+        self._single_class = None
         self.pipeline = self._build_pipeline()
         self.pipeline.fit(X, y)
         return self
 
     def predict_proba(self, X: pd.DataFrame) -> np.ndarray:
         """Predicts probability of a harmful fault event P(Y=1 | X)."""
+        if getattr(self, "_single_class", None) is not None:
+            return np.full(len(X), float(self._single_class))
         if self.pipeline is None:
             raise RuntimeError("Estimator has not been fitted.")
         return self.pipeline.predict_proba(X)[:, 1]

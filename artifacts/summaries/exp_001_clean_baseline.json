@@ -1,7 +1,7 @@
 {
   "experiment_id": "EXP_001_CLEAN_BASELINE",
   "total_samples": 500,
-  "clean_accuracy": 0.114,
-  "mean_top1_confidence": 0.2533442542850971,
-  "mean_top1_top2_margin": 0.12006734627485276
+  "clean_accuracy": 0.946,
+  "mean_top1_confidence": 0.9828011192083359,
+  "mean_top1_top2_margin": 0.9694049572348594
 }

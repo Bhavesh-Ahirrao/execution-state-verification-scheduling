@@ -55,6 +55,14 @@ class HookedResNet18(nn.Module):
         in_features = self.backbone.fc.in_features
         self.backbone.fc = nn.Linear(in_features, num_classes)
 
+        # Load pre-trained CIFAR-10 weights if requested or available
+        if pretrained and self.cifar_stem:
+            import os
+            ckpt_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), "models", "resnet18_cifar10.pth")
+            if os.path.exists(ckpt_path):
+                sd = torch.load(ckpt_path, map_location=self.device)
+                self.backbone.load_state_dict(sd)
+
         self.to(self.device)
 
         # Storage for hooked activations

@@ -57,6 +57,23 @@ def get_dataset(
     torch.manual_seed(seed)
     np_rng = np.random.default_rng(seed)
 
+    if not use_synthetic and os.path.exists(os.path.join(data_dir, "cifar10_test.parquet")):
+        import io
+        from PIL import Image
+        df = pd.read_parquet(os.path.join(data_dir, "cifar10_test.parquet"))
+        transform = transforms.Compose([
+            transforms.ToTensor(),
+            transforms.Normalize((0.4914, 0.4822, 0.4465), (0.2023, 0.1994, 0.2010)),
+        ])
+        indices = np_rng.choice(len(df), size=min(num_samples, len(df)), replace=False)
+        subset_images = []
+        subset_labels = []
+        for idx in indices:
+            im = Image.open(io.BytesIO(df["img"].iloc[idx]["bytes"])).convert("RGB")
+            subset_images.append(transform(im))
+            subset_labels.append(df["label"].iloc[idx])
+        return TensorDataset(torch.stack(subset_images), torch.tensor(subset_labels, dtype=torch.long))
+
     if not use_synthetic and os.path.exists(os.path.join(data_dir, "cifar-10-batches-py")):
         transform = transforms.Compose([
             transforms.ToTensor(),
@@ -292,7 +309,7 @@ def main():
         seed=args.random_seed,
     )
     loader = DataLoader(dataset, batch_size=args.batch_size, shuffle=False)
-    model = HookedResNet18(num_classes=10, pretrained=False, cifar_stem=True, device=device)
+    model = HookedResNet18(num_classes=10, pretrained=True, cifar_stem=True, device=device)
     injector = FaultInjector(seed=args.random_seed)
 
     # 2. Stage 1: Clean Baseline Evaluation (EXP_001)

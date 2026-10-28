@@ -3,91 +3,106 @@
   "clean_baseline": {
     "experiment_id": "EXP_001_CLEAN_BASELINE",
     "total_samples": 500,
-    "clean_accuracy": 0.114,
-    "mean_top1_confidence": 0.2533442542850971,
-    "mean_top1_top2_margin": 0.12006734627485276
+    "clean_accuracy": 0.946,
+    "mean_top1_confidence": 0.9828011192083359,
+    "mean_top1_top2_margin": 0.9694049572348594
   },
   "fault_profiling": {
     "experiment_id": "EXP_002_FAULT_INJECTION_PROFILING",
     "total_injections": 2000,
-    "overall_harm_rate": 0.029,
+    "overall_harm_rate": 0.0195,
     "harm_rate_by_bit_type": {
       "sign": 0.0,
-      "exponent": 0.08567208271787297,
+      "exponent": 0.05760709010339734,
       "mantissa": 0.0
     },
     "harm_rate_by_layer": {
-      "layer1": 0.02564102564102564,
-      "layer2": 0.0163265306122449,
-      "layer3": 0.03125,
-      "layer4": 0.04276985743380855
+      "layer1": 0.03550295857988166,
+      "layer2": 0.01020408163265306,
+      "layer3": 0.0078125,
+      "layer4": 0.024439918533604887
     },
-    "non_finite_rate": 0.0065,
-    "prediction_flip_rate": 0.0125
+    "non_finite_rate": 0.0005,
+    "prediction_flip_rate": 0.016
   },
   "hypothesis_1_incremental_predictive_value": {
     "input_over_static": {
-      "delta_auroc": -0.005494505494505586,
+      "delta_auroc": -0.12155172413793092,
       "ci_95": [
-        -0.02124890723652248,
-        0.006622639555602487
+        -0.23574850997831184,
+        -0.00835906783071735
       ],
-      "p_value": 0.84
+      "p_value": 0.99
     },
     "state_over_static_plus_input": {
-      "delta_auroc": -0.009916912355936836,
+      "delta_auroc": -0.022413793103448265,
       "ci_95": [
-        -0.022276866538492382,
-        -0.0011240722842689045
+        -0.09005034722222219,
+        0.053128018342233525
       ],
-      "p_value": 0.985
+      "p_value": 0.75
     }
   },
   "hypothesis_2_policy_cost_savings": [
     {
       "target_gamma": 0.01,
-      "baseline_cost": 0.023333333333333334,
-      "proposed_cost": 0.08333333333333333,
-      "absolute_cost_reduction": -0.06,
-      "relative_cost_reduction_pct": -257.1427469388227,
-      "baseline_test_harm": 0.6153846153846154,
-      "proposed_test_harm": 0.23076923076923078
+      "baseline_cost": 0.7166666666666667,
+      "proposed_cost": 0.6166666666666667,
+      "absolute_cost_reduction": 0.09999999999999998,
+      "relative_cost_reduction_pct": 13.953488177393183,
+      "baseline_test_harm": 0.1,
+      "proposed_test_harm": 0.2,
+      "baseline_satisfied": false,
+      "proposed_satisfied": false,
+      "valid_same_constraint_comparison": false
     },
     {
       "target_gamma": 0.05,
-      "baseline_cost": 0.023333333333333334,
-      "proposed_cost": 0.08333333333333333,
-      "absolute_cost_reduction": -0.06,
-      "relative_cost_reduction_pct": -257.1427469388227,
-      "baseline_test_harm": 0.6153846153846154,
-      "proposed_test_harm": 0.23076923076923078
+      "baseline_cost": 0.7166666666666667,
+      "proposed_cost": 0.6166666666666667,
+      "absolute_cost_reduction": 0.09999999999999998,
+      "relative_cost_reduction_pct": 13.953488177393183,
+      "baseline_test_harm": 0.1,
+      "proposed_test_harm": 0.2,
+      "baseline_satisfied": false,
+      "proposed_satisfied": false,
+      "valid_same_constraint_comparison": false
     },
     {
       "target_gamma": 0.1,
-      "baseline_cost": 0.023333333333333334,
-      "proposed_cost": 0.08333333333333333,
-      "absolute_cost_reduction": -0.06,
-      "relative_cost_reduction_pct": -257.1427469388227,
-      "baseline_test_harm": 0.6153846153846154,
-      "proposed_test_harm": 0.23076923076923078
+      "baseline_cost": 0.7166666666666667,
+      "proposed_cost": 0.6166666666666667,
+      "absolute_cost_reduction": 0.09999999999999998,
+      "relative_cost_reduction_pct": 13.953488177393183,
+      "baseline_test_harm": 0.1,
+      "proposed_test_harm": 0.2,
+      "baseline_satisfied": true,
+      "proposed_satisfied": false,
+      "valid_same_constraint_comparison": false
     },
     {
       "target_gamma": 0.15,
-      "baseline_cost": 0.023333333333333334,
-      "proposed_cost": 0.08333333333333333,
-      "absolute_cost_reduction": -0.06,
-      "relative_cost_reduction_pct": -257.1427469388227,
-      "baseline_test_harm": 0.6153846153846154,
-      "proposed_test_harm": 0.23076923076923078
+      "baseline_cost": 0.7166666666666667,
+      "proposed_cost": 0.6166666666666667,
+      "absolute_cost_reduction": 0.09999999999999998,
+      "relative_cost_reduction_pct": 13.953488177393183,
+      "baseline_test_harm": 0.1,
+      "proposed_test_harm": 0.2,
+      "baseline_satisfied": true,
+      "proposed_satisfied": false,
+      "valid_same_constraint_comparison": false
     },
     {
       "target_gamma": 0.2,
-      "baseline_cost": 0.023333333333333334,
-      "proposed_cost": 0.08333333333333333,
-      "absolute_cost_reduction": -0.06,
-      "relative_cost_reduction_pct": -257.1427469388227,
-      "baseline_test_harm": 0.6153846153846154,
-      "proposed_test_harm": 0.23076923076923078
+      "baseline_cost": 0.7166666666666667,
+      "proposed_cost": 0.6166666666666667,
+      "absolute_cost_reduction": 0.09999999999999998,
+      "relative_cost_reduction_pct": 13.953488177393183,
+      "baseline_test_harm": 0.1,
+      "proposed_test_harm": 0.2,
+      "baseline_satisfied": true,
+      "proposed_satisfied": true,
+      "valid_same_constraint_comparison": true
     }
   ]
 }

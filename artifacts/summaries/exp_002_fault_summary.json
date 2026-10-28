@@ -1,18 +1,18 @@
 {
   "experiment_id": "EXP_002_FAULT_INJECTION_PROFILING",
   "total_injections": 2000,
-  "overall_harm_rate": 0.029,
+  "overall_harm_rate": 0.0195,
   "harm_rate_by_bit_type": {
     "sign": 0.0,
-    "exponent": 0.08567208271787297,
+    "exponent": 0.05760709010339734,
     "mantissa": 0.0
   },
   "harm_rate_by_layer": {
-    "layer1": 0.02564102564102564,
-    "layer2": 0.0163265306122449,
-    "layer3": 0.03125,
-    "layer4": 0.04276985743380855
+    "layer1": 0.03550295857988166,
+    "layer2": 0.01020408163265306,
+    "layer3": 0.0078125,
+    "layer4": 0.024439918533604887
   },
-  "non_finite_rate": 0.0065,
-  "prediction_flip_rate": 0.0125
+  "non_finite_rate": 0.0005,
+  "prediction_flip_rate": 0.016
 }

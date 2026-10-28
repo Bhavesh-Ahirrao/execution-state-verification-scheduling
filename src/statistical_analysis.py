@@ -65,6 +65,8 @@ def summarize_policy_cost_savings(
         target_cost = target_row["test_verification_cost"].iloc[0]
         base_harm = base_row["test_residual_harm"].iloc[0]
         target_harm = target_row["test_residual_harm"].iloc[0]
+        base_sat = bool(base_row["constraint_satisfied"].iloc[0]) if "constraint_satisfied" in base_row else False
+        target_sat = bool(target_row["constraint_satisfied"].iloc[0]) if "constraint_satisfied" in target_row else False
 
         abs_saving = base_cost - target_cost
         rel_saving = (abs_saving / (base_cost + 1e-8)) * 100.0
@@ -77,6 +79,9 @@ def summarize_policy_cost_savings(
             "relative_cost_reduction_pct": rel_saving,
             "baseline_test_harm": base_harm,
             "proposed_test_harm": target_harm,
+            "baseline_satisfied": base_sat,
+            "proposed_satisfied": target_sat,
+            "valid_same_constraint_comparison": (base_sat and target_sat),
         })
 
     return pd.DataFrame(savings_records)
