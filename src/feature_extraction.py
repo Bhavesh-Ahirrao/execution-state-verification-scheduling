@@ -60,6 +60,7 @@ class FeatureRecordBuilder:
         fault_coord: FaultCoordinate,
         outcome: FaultOutcome,
         batch_idx: int = 0,
+        sampling_weight: float = 1.0,
     ) -> None:
         """Appends a single flattened observation to the dataset.
 
@@ -72,10 +73,12 @@ class FeatureRecordBuilder:
             fault_coord (FaultCoordinate): Injected fault parameters.
             outcome (FaultOutcome): Ground-truth outcome metrics.
             batch_idx (int): Index within the batch.
+            sampling_weight (float): Inverse propensity sampling weight for unbiased estimation.
         """
         record: Dict[str, float] = {
             "sample_id": int(sample_id),
             "layer_name": str(layer_name),
+            "sampling_weight": float(sampling_weight),
             # Fault parameters
             "bit_pos": float(fault_coord.bit_pos),
             "is_sign_bit": 1.0 if fault_coord.bit_type.value == "sign" else 0.0,

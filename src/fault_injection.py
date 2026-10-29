@@ -6,7 +6,7 @@ in-place integer bitwise views without transferring data between host and device
 
 from dataclasses import dataclass
 from enum import Enum
-from typing import Optional, Tuple
+from typing import Dict, Optional, Tuple
 import random
 import numpy as np
 import torch
@@ -36,6 +36,42 @@ def get_bit_type(bit_pos: int) -> BitType:
         return BitType.EXPONENT
     else:
         return BitType.MANTISSA
+
+
+def get_sampling_propensities(strategy: str = "stratified") -> Dict[BitType, float]:
+    """Returns sampling probabilities P_sampling(category) across bit types.
+
+    Args:
+        strategy (str): 'stratified' (1/3 each), 'exponent_enriched' (50% exp, 25% sign, 25% mantissa),
+                        or 'uniform' (natural uniform bit distribution).
+
+    Returns:
+        Dict[BitType, float]: Sampling probabilities.
+    """
+    if strategy == "stratified":
+        return {BitType.SIGN: 1.0 / 3.0, BitType.EXPONENT: 1.0 / 3.0, BitType.MANTISSA: 1.0 / 3.0}
+    elif strategy == "exponent_enriched":
+        return {BitType.SIGN: 0.25, BitType.EXPONENT: 0.50, BitType.MANTISSA: 0.25}
+    elif strategy == "uniform":
+        return {BitType.SIGN: 1.0 / 32.0, BitType.EXPONENT: 8.0 / 32.0, BitType.MANTISSA: 23.0 / 32.0}
+    else:
+        raise ValueError(f"Unknown sampling strategy: {strategy}")
+
+
+def get_natural_propensities() -> Dict[BitType, float]:
+    """Returns physical IEEE 754 bit-type probabilities under uniform random bit flip."""
+    return {BitType.SIGN: 1.0 / 32.0, BitType.EXPONENT: 8.0 / 32.0, BitType.MANTISSA: 23.0 / 32.0}
+
+
+def compute_sampling_weight(bit_type: BitType, strategy: str = "stratified") -> float:
+    """Computes survey sampling weight (inverse propensity weight) w_i = P_natural / P_sampling.
+
+    Using this weight produces completely unbiased estimators of population harm rates
+    and allows valid probability calibration even when oversampling rare critical bit types.
+    """
+    p_nat = get_natural_propensities()[bit_type]
+    p_samp = get_sampling_propensities(strategy)[bit_type]
+    return float(p_nat / p_samp)
 
 
 @dataclass(frozen=True)
@@ -132,6 +168,15 @@ class FaultInjector:
                 bit_pos = 31
             elif category == BitType.EXPONENT:
                 bit_pos = self.rng.choice(self.EXPONENT_BITS)
+            else:
+                bit_pos = self.rng.choice(self.MANTISSA_BITS)
+        elif strategy == "exponent_enriched":
+            # 50% exponent, 25% sign, 25% mantissa for heightened statistical precision
+            roll = self.rng.random()
+            if roll < 0.50:
+                bit_pos = self.rng.choice(self.EXPONENT_BITS)
+            elif roll < 0.75:
+                bit_pos = 31
             else:
                 bit_pos = self.rng.choice(self.MANTISSA_BITS)
         elif strategy == "uniform":
