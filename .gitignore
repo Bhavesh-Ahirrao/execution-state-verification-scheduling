@@ -13,7 +13,7 @@ ENV/
 *.pt
 *.pth
 *.onnx
-data/
+/data/
 downloads/
 checkpoints/
 
@@ -26,3 +26,11 @@ Thumbs.db
 # Output artifacts that are large or transient (preserve summaries/results in git)
 artifacts/raw/
 experiments/runs/
+
+# Frontend dependencies & build artifacts
+node_modules/
+frontend/dist/
+
+# Test caches & backup archives
+.pytest_cache/
+project_commit_03b911e.zip
