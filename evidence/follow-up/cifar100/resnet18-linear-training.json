@@ -1,0 +1,101 @@
+{
+  "resnet18": {
+    "sha256": "33167b18e60a1f5d83c42d6544c8fe8e88edad1664e623930c1924772ab2626c",
+    "preprocessing": "cifar100_mean_05071_04867_04408_std_02675_02565_02761",
+    "validation_accuracy": 0.244140625,
+    "initialization": "torchvision:ResNet18_Weights.IMAGENET1K_V1:center_crop_7x7_stem_to_3x3:frozen_backbone",
+    "seed": 42,
+    "epochs": 20,
+    "train_split": "cifar100:train",
+    "train_parquet_sha256": "694865d6b990e234804f01268586c41e88bcbbb75e20858432c05ad4081aca23",
+    "train_samples": 3072,
+    "validation_samples": 1024,
+    "batch_size": 48,
+    "torch": "2.15.0+cpu",
+    "linear_probe": true,
+    "history": [
+      {
+        "epoch": 1,
+        "validation_accuracy": 0.095703125
+      },
+      {
+        "epoch": 2,
+        "validation_accuracy": 0.166015625
+      },
+      {
+        "epoch": 3,
+        "validation_accuracy": 0.1865234375
+      },
+      {
+        "epoch": 4,
+        "validation_accuracy": 0.2021484375
+      },
+      {
+        "epoch": 5,
+        "validation_accuracy": 0.2216796875
+      },
+      {
+        "epoch": 6,
+        "validation_accuracy": 0.2236328125
+      },
+      {
+        "epoch": 7,
+        "validation_accuracy": 0.22265625
+      },
+      {
+        "epoch": 8,
+        "validation_accuracy": 0.22265625
+      },
+      {
+        "epoch": 9,
+        "validation_accuracy": 0.244140625
+      },
+      {
+        "epoch": 10,
+        "validation_accuracy": 0.224609375
+      },
+      {
+        "epoch": 11,
+        "validation_accuracy": 0.2314453125
+      },
+      {
+        "epoch": 12,
+        "validation_accuracy": 0.2255859375
+      },
+      {
+        "epoch": 13,
+        "validation_accuracy": 0.2294921875
+      },
+      {
+        "epoch": 14,
+        "validation_accuracy": 0.2353515625
+      },
+      {
+        "epoch": 15,
+        "validation_accuracy": 0.2265625
+      },
+      {
+        "epoch": 16,
+        "validation_accuracy": 0.2373046875
+      },
+      {
+        "epoch": 17,
+        "validation_accuracy": 0.240234375
+      },
+      {
+        "epoch": 18,
+        "validation_accuracy": 0.234375
+      },
+      {
+        "epoch": 19,
+        "validation_accuracy": 0.2275390625
+      },
+      {
+        "epoch": 20,
+        "validation_accuracy": 0.228515625
+      }
+    ],
+    "imagenet_initialization_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec",
+    "split_sha256": "3eca84f13a00e1fca4e0c89279cccfac336b9860f934429cfc9648254913e39f"
+  }
+}

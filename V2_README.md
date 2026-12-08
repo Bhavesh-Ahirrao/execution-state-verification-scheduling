@@ -4,7 +4,8 @@ V2 is an additive research implementation based on `master` at
 `0dd60d980d9b836418bd2d7eba46e77697f9855b`. The existing EXP_001–007
 evidence remains under `artifacts/`. The supplied archive's V2 evidence is
 under `evidence/`; see the [integration verification](docs/V2_INTEGRATION.md)
-for fresh runs and the [tracker](docs/V2_TRACKER.csv) for milestone status.
+for initial runs, the [follow-up report](docs/V2_FOLLOW_UP.md)
+for scaled and cross-modality results, and the [tracker](docs/V2_TRACKER.csv) for milestone status.
 
 ## Install and verify
 
@@ -24,9 +25,9 @@ Use a new output directory for each campaign.
 
 ## What was actually built
 
-- `src/v2/adapters.py`: ten built-in model adapters, custom trusted factory registry, strict checkpoint SHA-256 validation; explicit synthetic mode only for random initialization. `vit_tiny` is a small custom patch transformer, not an externally pretrained canonical ViT-Tiny.
+- `src/v2/adapters.py`: the original ten model adapters, a spectral audio adapter, optional canonical DeiT-Tiny support, a trusted factory registry, strict checkpoint SHA-256 validation; explicit synthetic mode only for random initialization. `vit_tiny` is a small custom patch transformer, not an externally pretrained canonical ViT-Tiny.
 - `src/v2/faults.py`: arbitrary-rank batch-first dense FP32 logical bit flips; clone before mutation, bit-exact XOR and sampling weights. Rank one represents a batch of scalars. Noncontiguous tensors are copied in logical order. No claims about physical addresses, aliasing outside the observed output, or actual DRAM fault rates.
-  The Python API also accepts explicit `dtype=torch.float16`, `torch.bfloat16`, or `torch.int8` for logical XOR and scoped hooks. Raw INT8 supports uniform bit sampling. The campaign CLI uses FP32.
+  The Python API also accepts explicit `dtype=torch.float16`, `torch.bfloat16`, or `torch.int8` for logical XOR and scoped hooks. Raw INT8 supports uniform bit sampling. The campaign CLI defaults to FP32 and supports FP16 or BF16 autocast with `--activation-dtype`. INT8 remains available in the tensor API.
 - `src/v2/instrumentation.py`: scoped removable forward hooks, repeated invocation identifiers and plain list/tuple/dict tensor paths. Full-forward execution is the reference; adapters must choose batch-first, non-aliased observation points. Compiled, concurrent, arbitrary dynamic graph, custom output containers and persistent faults are not certified.
 - `src/v2/datasets.py`: synthetic, local CIFAR-10 parquet or torchvision test set, preprocessed local NPZ arrays with stable identity. Original CIFAR normalization is preserved from the pinned rigorous runner: mean (.4914,.4822,.4465), std (.2023,.1994,.2010).
 - `src/v2/features.py`, `metrics.py`, `risk.py`: architecture-relative descriptors, numerical exponent summaries, classification harm, grouped four-way split, three risk estimators, calibration, empirical risk/cost scheduling, conservative fallback. Features called `pre_injection` are clean simulated observations, **not automatically available before a real fault**. Clean final logits are oracle-only. No production guarantee.
@@ -104,6 +105,23 @@ campaign and a distinct real target campaign in one CSV. Pass both IDs and
 `--dataset-transfer` to the independent evaluator. Training, calibration, and
 threshold selection use only source data. Treat a change of model or modality
 as a possible confound.
+
+## Follow-up experiments
+
+Use `experiments.benchmark_v2_modalities` with a local AG News parquet
+pair, the FSDD recordings directory, or an extracted UCR ECG archive.
+The command help lists the dataset names and flags. The trainer records
+training-only preprocessing, the held-out clean gate, and campaign
+results.
+
+Install `requirements-vit.txt` for the optional DeiT-Tiny model. Use
+`experiments.prepare_v2_imagenette` to build the pinned validation
+slice and an optional ten-class projection of its pretrained head.
+For prospective CPU replay timing, use
+`experiments.benchmark_v2_prospective`.
+
+The [demo and viva guide](docs/V2_DEMO_AND_VIVA.md) covers the React
+evidence view and interpretation of the validated results.
 
 ## Remaining roadmap
 

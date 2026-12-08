@@ -100,6 +100,22 @@ for static-only scoring and 2.91% for static-plus-state scoring on
 this CIFAR-100 pilot was already used during earlier project reporting.
 [Transfer output](../evidence/follow-up/cifar10-to-cifar100-transfer.json)
 
+## Paired CIFAR-100 benchmark
+
+The paired run reused the prior supervised MobileNet checkpoint and
+added a ResNet-18 classifier fit on frozen ImageNet features. The two
+ResNet candidates obtained 24.41% training-validation accuracy for
+the linear probe and 13.67% after one complete fine-tuning epoch. The
+linear probe was selected using only the 1,024-image validation split.
+
+On 150 additional CIFAR-100 test inputs, clean accuracy was 24.67%
+for ResNet-18 and 18.67% for MobileNet. The campaign recorded 38 and
+65 harms respectively in 600 injections per model, with all 1,200
+trusted replays matching the clean references. These are bounded
+pilot classifiers.
+[Paired campaign](../evidence/follow-up/cifar100/manifest.json) ·
+[Training manifest](../evidence/follow-up/cifar100/resnet18-linear-training.json)
+
 ## Prospective CPU replay pilot
 
 A fixed policy inspected the observed logits and requested replay for
@@ -113,7 +129,21 @@ decision-plus-replay latency was 0.137 ms for confidence and 7.091 ms
 for verify-all. This fixed confidence rule fails the 10% harm target.
 [Prospective pilot](../evidence/follow-up/prospective-confidence/summary.json)
 
+## Score uncertainty and shift screening
+
+Fifty input-group bootstrap refits estimated per-candidate score
+instability on MobileNet, with separate resampling for training and
+probability calibration. Median 90% interval width was 3.32 percentage
+points in CIFAR-10 and 3.36 in CIFAR-100. A source-only feature-distance
+screen flagged 1.90% and 2.28% of weighted rows, respectively. This
+screen barely distinguished the dataset shift, so it remains an
+exploratory diagnostic. The intervals estimate sensitivity to
+resampling the fitted data.
+[Uncertainty evidence](../evidence/follow-up/uncertainty/summary.json)
+
 ## Demo and viva
+
+[Walkthrough and viva questions](V2_DEMO_AND_VIVA.md)
 
 Build the React dashboard with `npm ci` and `npm run build` in
 `frontend/`. Run `npm run dev` and select **Enter Dashboard**, then
