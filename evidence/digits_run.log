@@ -1,0 +1,2 @@
+{'model': 'digits_mlp', 'test_accuracy': 0.9622222185134888, 'checkpoint_sha256': '246b12c12ada4d88c96aa0ff7a4a96f104304adbb96a5abb6264d99bc6df4ea8', 'epochs': 20, 'training_examples': 1347, 'heldout_examples': 450}
+{'model': 'digits_cnn', 'test_accuracy': 0.9622222185134888, 'checkpoint_sha256': 'dc82ba98563dd1260c8a4603f199e7a9834385bba6b2f5fc62c34ff23bf8c2ac', 'epochs': 20, 'training_examples': 1347, 'heldout_examples': 450}

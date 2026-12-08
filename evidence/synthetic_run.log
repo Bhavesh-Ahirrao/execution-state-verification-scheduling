@@ -1,0 +1,124 @@
+[
+  {
+    "model": "resnet18",
+    "checkpoint_hash": null,
+    "modality": "image",
+    "shape": [
+      3,
+      32,
+      32
+    ],
+    "rows": 24,
+    "harms": 2,
+    "clean_accuracy": null
+  },
+  {
+    "model": "mobilenet_v3_small",
+    "checkpoint_hash": null,
+    "modality": "image",
+    "shape": [
+      3,
+      32,
+      32
+    ],
+    "rows": 24,
+    "harms": 3,
+    "clean_accuracy": null
+  },
+  {
+    "model": "densenet121",
+    "checkpoint_hash": null,
+    "modality": "image",
+    "shape": [
+      3,
+      32,
+      32
+    ],
+    "rows": 24,
+    "harms": 1,
+    "clean_accuracy": null
+  },
+  {
+    "model": "vit_tiny",
+    "checkpoint_hash": null,
+    "modality": "image",
+    "shape": [
+      3,
+      32,
+      32
+    ],
+    "rows": 24,
+    "harms": 1,
+    "clean_accuracy": null
+  },
+  {
+    "model": "mlp",
+    "checkpoint_hash": null,
+    "modality": "tabular",
+    "shape": [
+      16
+    ],
+    "rows": 24,
+    "harms": 4,
+    "clean_accuracy": null
+  },
+  {
+    "model": "lstm",
+    "checkpoint_hash": null,
+    "modality": "time_series",
+    "shape": [
+      12,
+      16
+    ],
+    "rows": 24,
+    "harms": 1,
+    "clean_accuracy": null
+  },
+  {
+    "model": "gru",
+    "checkpoint_hash": null,
+    "modality": "time_series",
+    "shape": [
+      12,
+      16
+    ],
+    "rows": 24,
+    "harms": 1,
+    "clean_accuracy": null
+  },
+  {
+    "model": "text_lstm",
+    "checkpoint_hash": null,
+    "modality": "text",
+    "shape": [
+      12
+    ],
+    "rows": 24,
+    "harms": 1,
+    "clean_accuracy": null
+  },
+  {
+    "model": "audio_cnn",
+    "checkpoint_hash": null,
+    "modality": "audio",
+    "shape": [
+      1,
+      128
+    ],
+    "rows": 24,
+    "harms": 0,
+    "clean_accuracy": null
+  },
+  {
+    "model": "tiny_transformer",
+    "checkpoint_hash": null,
+    "modality": "sequence",
+    "shape": [
+      12,
+      16
+    ],
+    "rows": 24,
+    "harms": 1,
+    "clean_accuracy": null
+  }
+]
