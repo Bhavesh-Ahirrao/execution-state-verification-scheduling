@@ -79,6 +79,23 @@ remains the reference for exact historical reproduction.
   image. Clean accuracy was 95% and 91%. The campaigns recorded five and
   fifteen harms respectively. Independent evaluation used verify-all
   because the development calibration events were insufficient.
+- [Paired CIFAR-10 campaigns](../evidence/integration/cifar10/cross-model-independent.json)
+  used ResNet-18 and a supervised CIFAR-10 fine-tuned MobileNetV3-small.
+  They reuse the same two 100-image ranges as the ResNet-only experiments
+  and cover 1,600 injections with 113 harms and 1,600 replay matches.
+  Clean accuracy was 95% then 91% for ResNet and 63% then 49% for MobileNet.
+  The independent test recorded 63 harms over 800 injections. All 15
+  comparisons used verify-all because development calibration had too few
+  events. The [training manifest](../evidence/integration/cifar10/mobilenet-finetune-training.json)
+  records 56.54% validation accuracy, the selected checkpoint hash, and the
+  independent training-set validation partition.
+- The [CIFAR-100 MobileNet pilot](../evidence/integration/cifar100/mobile)
+  obtained 23.5% clean accuracy on 200 test images and recorded 87 harms
+  and 800 trusted replay matches across 800 injections. The
+  [training manifest](../evidence/integration/cifar100/mobilenet-finetune-training.json)
+  records 20.62% accuracy on a separate 5,000-image training validation
+  partition. The pilot used one architecture and its risk metrics are
+  within-campaign estimates.
 
 A replay match measures agreement to the clean reference when a trusted,
 fault-free replay is assumed. The sensitivity probe is an offline

@@ -9,7 +9,7 @@ V2-07,1,Verify compatibility with original ResNet-18,Done,"Pinned legacy checkpo
 V2-08,2,Integrate MobileNetV3,Done,MobileNetV3-small adapter verified by engineering tests; trained benchmark tracked in V2-11.
 V2-09,2,Integrate DenseNet-121,Done,DenseNet-121 adapter verified by engineering tests; trained benchmark tracked in V2-11.
 V2-10,2,Integrate ViT-Tiny,Partial,Custom tiny CIFAR-size transformer exercised in CPU tests; canonical trained ViT-Tiny remains pending.
-V2-11,2,Benchmark CIFAR-10 and CIFAR-100,Partial,Two real CIFAR-10 ResNet campaigns completed. CIFAR-100 loader and 100-class path have fixture coverage; trained CIFAR-100 benchmark remains pending.
+V2-11,2,Benchmark CIFAR-10 and CIFAR-100,Partial,"Paired real CIFAR-10 experiments ran 1,600 injections on two architectures and 200 disjoint test inputs across campaigns. Real CIFAR-100 MobileNet pilot ran 800 injections on 200 test images. Larger multi-architecture CIFAR-100 validation remains pending."
 V2-12,3,Develop numerical vulnerability features,Done,FP32 exponent and magnitude descriptors verified in the integrated suite.
 V2-13,3,Develop downstream sensitivity features,Done,"Offline directional finite differences, caching and fault-draw invariance verified against an analytical linear reference and pilot records. Prospective value is unverified."
 V2-14,3,Compare risk estimators,Done,Three risk estimators rerun on independent trained digits campaigns. See evidence/integration/digits.
@@ -18,8 +18,8 @@ V2-16,4,Add text classification,Partial,"Text LSTM prototype, input contract and
 V2-17,4,Add audio classification,Partial,1D audio CNN prototype and synthetic run; no real speech/audio dataset.
 V2-18,4,Add time-series classification,Partial,LSTM and GRU prototype and synthetic runs; no real time-series dataset.
 V2-19,4,Add tabular classification,Done,Real UCI Wine tabular MLP pilot with a held-out 54-input split and two disjoint 324-injection campaigns. See evidence/integration/tabular.
-V2-20,5,Leave-one-architecture-out evaluation,Done,Both trained digits architectures held out in turn on the development campaign in a fresh independent evaluator run; coverage beyond pilot remains pending.
-V2-21,5,Independent fault injection campaigns,Done,"Digits rerun verified 2,400 injections across two disjoint 100-input campaigns with independent fault seeds. Wine adds 648 injections across disjoint sets."
+V2-20,5,Leave-one-architecture-out evaluation,Done,Both trained digits architectures evaluated in turn as holdouts. CIFAR-10 paired pilot also exercised the held-out architecture paths; insufficient events triggered verify-all.
+V2-21,5,Independent fault injection campaigns,Done,"Independent digits, Wine and paired CIFAR-10 campaigns ran with distinct fault seeds and disjoint held-out inputs. See docs/V2_INTEGRATION.md for the verified counts."
 V2-22,5,Evaluate dataset and modality transfer,Partial,"Exploratory digits-to-Wine zero-shot transfer used held-out target inputs and source-only fitting. Domain, model and modality shift together; broader controlled transfer remains pending."
 V2-23,5,Validate conservative fallback,Done,Integrated tests and independent pilot outputs verify the insufficient-events verify-all fallback.
 V2-24,6,Implement actual verification and recovery,Partial,Trusted replay replacement verified in tests and pilots. Hardware or prospective verification remains pending.
