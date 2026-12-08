@@ -1,0 +1,283 @@
+{
+  "development_campaign": "V2-CIFAR10-CROSS-MODEL-PILOT",
+  "test_campaign": "V2-CIFAR10-CROSS-MODEL-INDEPENDENT",
+  "test_groups": 100,
+  "test_rows": 800,
+  "harm_events": 63,
+  "target_gamma": 0.1,
+  "synthetic": false,
+  "scores": {
+    "static:logistic": {
+      "status": "insufficient_calibration_events",
+      "policy": {
+        "residual_harm": 0.0,
+        "harm_events": 63,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "static:boosting": {
+      "status": "insufficient_calibration_events",
+      "policy": {
+        "residual_harm": 0.0,
+        "harm_events": 63,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "static:forest": {
+      "status": "insufficient_calibration_events",
+      "policy": {
+        "residual_harm": 0.0,
+        "harm_events": 63,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "state:logistic": {
+      "status": "insufficient_calibration_events",
+      "policy": {
+        "residual_harm": 0.0,
+        "harm_events": 63,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "state:boosting": {
+      "status": "insufficient_calibration_events",
+      "policy": {
+        "residual_harm": 0.0,
+        "harm_events": 63,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "state:forest": {
+      "status": "insufficient_calibration_events",
+      "policy": {
+        "residual_harm": 0.0,
+        "harm_events": 63,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "pre_injection:logistic": {
+      "status": "insufficient_calibration_events",
+      "policy": {
+        "residual_harm": 0.0,
+        "harm_events": 63,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "pre_injection:boosting": {
+      "status": "insufficient_calibration_events",
+      "policy": {
+        "residual_harm": 0.0,
+        "harm_events": 63,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "pre_injection:forest": {
+      "status": "insufficient_calibration_events",
+      "policy": {
+        "residual_harm": 0.0,
+        "harm_events": 63,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "offline_oracle:logistic": {
+      "status": "insufficient_calibration_events",
+      "policy": {
+        "residual_harm": 0.0,
+        "harm_events": 63,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "offline_oracle:boosting": {
+      "status": "insufficient_calibration_events",
+      "policy": {
+        "residual_harm": 0.0,
+        "harm_events": 63,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "offline_oracle:forest": {
+      "status": "insufficient_calibration_events",
+      "policy": {
+        "residual_harm": 0.0,
+        "harm_events": 63,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "offline_all:logistic": {
+      "status": "insufficient_calibration_events",
+      "policy": {
+        "residual_harm": 0.0,
+        "harm_events": 63,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "offline_all:boosting": {
+      "status": "insufficient_calibration_events",
+      "policy": {
+        "residual_harm": 0.0,
+        "harm_events": 63,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "offline_all:forest": {
+      "status": "insufficient_calibration_events",
+      "policy": {
+        "residual_harm": 0.0,
+        "harm_events": 63,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    }
+  },
+  "baselines": {
+    "always_verify": {
+      "residual_harm": 0.0,
+      "harm_events": 63,
+      "missed_harms": 0,
+      "verification_rate": 1.0,
+      "weighted_cost_fraction": 1.0
+    },
+    "uniform_random": {
+      "residual_harm": 0.11737089201877934,
+      "harm_events": 63,
+      "missed_harms": 7,
+      "verification_rate": 0.9,
+      "weighted_cost_fraction": 0.9183550045358331
+    }
+  },
+  "transfer_development": {
+    "mobilenet_v3_small": {
+      "target": "mobilenet_v3_small",
+      "source_models": [
+        "resnet18"
+      ],
+      "test_groups": 20,
+      "zero_shot": true,
+      "results": {
+        "static": {
+          "status": "insufficient_calibration_events",
+          "policy": {
+            "residual_harm": 0.0,
+            "harm_events": 11,
+            "missed_harms": 0,
+            "verification_rate": 1.0,
+            "weighted_cost_fraction": 1.0
+          }
+        },
+        "pre_injection": {
+          "status": "insufficient_calibration_events",
+          "policy": {
+            "residual_harm": 0.0,
+            "harm_events": 11,
+            "missed_harms": 0,
+            "verification_rate": 1.0,
+            "weighted_cost_fraction": 1.0
+          }
+        },
+        "offline_oracle": {
+          "status": "insufficient_calibration_events",
+          "policy": {
+            "residual_harm": 0.0,
+            "harm_events": 11,
+            "missed_harms": 0,
+            "verification_rate": 1.0,
+            "weighted_cost_fraction": 1.0
+          }
+        },
+        "offline_all": {
+          "status": "insufficient_calibration_events",
+          "policy": {
+            "residual_harm": 0.0,
+            "harm_events": 11,
+            "missed_harms": 0,
+            "verification_rate": 1.0,
+            "weighted_cost_fraction": 1.0
+          }
+        }
+      }
+    },
+    "resnet18": {
+      "target": "resnet18",
+      "source_models": [
+        "mobilenet_v3_small"
+      ],
+      "test_groups": 20,
+      "zero_shot": true,
+      "results": {
+        "static": {
+          "status": "insufficient_calibration_events",
+          "policy": {
+            "residual_harm": 0.0,
+            "harm_events": 4,
+            "missed_harms": 0,
+            "verification_rate": 1.0,
+            "weighted_cost_fraction": 1.0
+          }
+        },
+        "pre_injection": {
+          "status": "insufficient_calibration_events",
+          "policy": {
+            "residual_harm": 0.0,
+            "harm_events": 4,
+            "missed_harms": 0,
+            "verification_rate": 1.0,
+            "weighted_cost_fraction": 1.0
+          }
+        },
+        "offline_oracle": {
+          "status": "insufficient_calibration_events",
+          "policy": {
+            "residual_harm": 0.0,
+            "harm_events": 4,
+            "missed_harms": 0,
+            "verification_rate": 1.0,
+            "weighted_cost_fraction": 1.0
+          }
+        },
+        "offline_all": {
+          "status": "insufficient_calibration_events",
+          "policy": {
+            "residual_harm": 0.0,
+            "harm_events": 4,
+            "missed_harms": 0,
+            "verification_rate": 1.0,
+            "weighted_cost_fraction": 1.0
+          }
+        }
+      }
+    }
+  },
+  "notes": "Weighted estimates under defined sampling design; no guarantee. Bootstrap intervals describe observed clusters and can be degenerate at zero misses. No selection on test.",
+  "development_dataset": "cifar10:test",
+  "test_dataset": "cifar10:test",
+  "dataset_transfer": false
+}

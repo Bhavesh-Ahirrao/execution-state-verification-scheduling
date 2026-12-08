@@ -1,0 +1,32 @@
+ID,Phase,Task,Status,Evidence_or_blocker
+V2-01,0,Freeze and reproduce EXP_001–007,Partial,"Original files preserved. Hash-verified CPU batch-1 reruns completed EXP_001–007 at 2,000 and 4,000 injections. Original GPU configuration reproduction remains pending."
+V2-02,0,Protect original experimental artifacts,Done,Git confirms every master-tracked file and all EXP_001–007 evidence are byte-identical to the base.
+V2-03,0,Resolve configuration and statistical inconsistencies,Partial,Legacy CIFAR transform and NumPy/PyArrow compatibility verified; CPU rerun metrics are distinguished from historical GPU evidence in docs/V2_INTEGRATION.md.
+V2-04,1,Implement model and dataset adapters,Done,"All ten adapter paths exercised; strict checkpoint hashes, NPZ, CIFAR-10, and the CIFAR-100 parquet contract covered."
+V2-05,1,Implement dynamic activation discovery,Done,"Scoped hooks, nested outputs, repeated calls and cleanup verified by the integrated suite."
+V2-06,1,Implement arbitrary-rank FP32 fault injection,Done,"Exact XOR, FP32 ranks 1–5 and bit groups, noncontiguous and invalid inputs verified by the integrated suite."
+V2-07,1,Verify compatibility with original ResNet-18,Done,"Pinned legacy checkpoint and CIFAR-10 parquet: exact CPU match on 8 clean inputs, 32 activations and 96 injected-fault logit comparisons. 32 original tests passed."
+V2-08,2,Integrate MobileNetV3,Done,MobileNetV3-small adapter verified by engineering tests; trained benchmark tracked in V2-11.
+V2-09,2,Integrate DenseNet-121,Done,DenseNet-121 adapter verified by engineering tests; trained benchmark tracked in V2-11.
+V2-10,2,Integrate ViT-Tiny,Partial,Custom tiny CIFAR-size transformer exercised in CPU tests; canonical trained ViT-Tiny remains pending.
+V2-11,2,Benchmark CIFAR-10 and CIFAR-100,Partial,"Paired real CIFAR-10 experiments ran 1,600 injections on two architectures and 200 disjoint test inputs across campaigns. Real CIFAR-100 MobileNet pilot ran 800 injections on 200 test images. Larger multi-architecture CIFAR-100 validation remains pending."
+V2-12,3,Develop numerical vulnerability features,Done,FP32 exponent and magnitude descriptors verified in the integrated suite.
+V2-13,3,Develop downstream sensitivity features,Done,"Offline directional finite differences, caching and fault-draw invariance verified against an analytical linear reference and pilot records. Prospective value is unverified."
+V2-14,3,Compare risk estimators,Done,Three risk estimators rerun on independent trained digits campaigns. See evidence/integration/digits.
+V2-15,3,Implement probability calibration and uncertainty estimation,Partial,"Disjoint weighted sigmoid calibration, clustered bootstrap and conservative event-count fallback are implemented and tested. Per-prediction uncertainty and OOD validation remain pending."
+V2-16,4,Add text classification,Partial,"Text LSTM prototype, input contract and synthetic run; no trained text dataset."
+V2-17,4,Add audio classification,Partial,1D audio CNN prototype and synthetic run; no real speech/audio dataset.
+V2-18,4,Add time-series classification,Partial,LSTM and GRU prototype and synthetic runs; no real time-series dataset.
+V2-19,4,Add tabular classification,Done,Real UCI Wine tabular MLP pilot with a held-out 54-input split and two disjoint 324-injection campaigns. See evidence/integration/tabular.
+V2-20,5,Leave-one-architecture-out evaluation,Done,Both trained digits architectures evaluated in turn as holdouts. CIFAR-10 paired pilot also exercised the held-out architecture paths; insufficient events triggered verify-all.
+V2-21,5,Independent fault injection campaigns,Done,"Independent digits, Wine and paired CIFAR-10 campaigns ran with distinct fault seeds and disjoint held-out inputs. See docs/V2_INTEGRATION.md for the verified counts."
+V2-22,5,Evaluate dataset and modality transfer,Partial,"Exploratory digits-to-Wine zero-shot transfer used held-out target inputs and source-only fitting. Domain, model and modality shift together; broader controlled transfer remains pending."
+V2-23,5,Validate conservative fallback,Done,Integrated tests and independent pilot outputs verify the insufficient-events verify-all fallback.
+V2-24,6,Implement actual verification and recovery,Partial,Trusted replay replacement verified in tests and pilots. Hardware or prospective verification remains pending.
+V2-25,6,Measure inference and verification overhead,Partial,"CPU clean capture, replay, fault, feature and optional probe timings in records. CUDA and scheduler end-to-end overhead remain pending."
+V2-26,6,Implement cost-aware scheduling,Partial,Offline risk/cost threshold heuristic tested; actual deployable cost predictor and prospective validation missing.
+V2-27,6,Extend to additional numerical precisions,Partial,"Opt-in FP16, BF16 and raw INT8 XOR with scoped-hook regression coverage on CPU. Quantized and mixed-precision campaign validation remains pending."
+V2-28,7,Integrate interactive dashboard,Partial,Standalone static evidence dashboard generated; legacy React integration not done.
+V2-29,7,Complete automated test suite,Partial,"32 original and 66 V2 tests passed on CPU, including 98 passing combined. CUDA matrix remains pending."
+V2-30,7,Prepare research paper and final report,Partial,"Implementation guide, raw evidence and reproducibility manifest included; final paper requires full experiments."
+V2-31,7,Prepare project demonstration and viva,Partial,Executable smoke/pilot and evidence dashboard; final demo and viva not complete.

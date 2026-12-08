@@ -1,0 +1,32 @@
+{
+  "mobilenet_v3_small": {
+    "sha256": "9ab2845d8b479be65bedac16a05fcc9211e25e16cd64785affd494cf7fb59c3e",
+    "preprocessing": "cifar100_mean_05071_04867_04408_std_02675_02565_02761",
+    "validation_accuracy": 0.2062,
+    "initialization": "torchvision:MobileNet_V3_Small_Weights.IMAGENET1K_V1",
+    "seed": 42,
+    "epochs": 3,
+    "train_split": "cifar100:train",
+    "train_parquet_sha256": "694865d6b990e234804f01268586c41e88bcbbb75e20858432c05ad4081aca23",
+    "train_samples": 8192,
+    "validation_samples": 5000,
+    "batch_size": 64,
+    "torch": "2.15.0+cpu",
+    "history": [
+      {
+        "epoch": 1,
+        "validation_accuracy": 0.0822
+      },
+      {
+        "epoch": 2,
+        "validation_accuracy": 0.165
+      },
+      {
+        "epoch": 3,
+        "validation_accuracy": 0.2062
+      }
+    ],
+    "initialization_checkpoint_sha256": "047dcff4addef86ea5bc2eff13c9614dc11f47ab1160d0a71a25e7db994f4e1f",
+    "split_ids_sha256": "c3af21838dd648dd7fb76616f4f870bedf2b0ed1bbf7bbe50ff3c21c6530e7d3"
+  }
+}

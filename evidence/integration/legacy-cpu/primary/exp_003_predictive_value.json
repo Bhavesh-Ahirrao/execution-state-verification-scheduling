@@ -1,0 +1,45 @@
+{
+  "experiment_id": "EXP_003_FEATURE_INCREMENTAL_VALUE",
+  "model_type": "logistic_regression",
+  "tiers": {
+    "static": {
+      "auroc": 0.7375862068965517,
+      "auprc": 0.07076920719561154,
+      "brier_score": 0.231650911849607,
+      "num_samples": 300,
+      "positive_rate": 0.03333333333333333
+    },
+    "static_plus_input": {
+      "auroc": 0.6258620689655173,
+      "auprc": 0.0939769736592173,
+      "brier_score": 0.21759082472592794,
+      "num_samples": 300,
+      "positive_rate": 0.03333333333333333
+    },
+    "static_plus_input_plus_state": {
+      "auroc": 0.5627586206896551,
+      "auprc": 0.056423653338294424,
+      "brier_score": 0.21128906737437178,
+      "num_samples": 300,
+      "positive_rate": 0.03333333333333333
+    }
+  },
+  "incremental_comparison": {
+    "input_over_static": {
+      "delta_auroc": -0.11172413793103442,
+      "ci_95": [
+        -0.2539870977106184,
+        0.006322481916522704
+      ],
+      "p_value": 0.96
+    },
+    "state_over_static_plus_input": {
+      "delta_auroc": -0.06310344827586223,
+      "ci_95": [
+        -0.1386476135169515,
+        -0.003407789232531482
+      ],
+      "p_value": 0.985
+    }
+  }
+}
