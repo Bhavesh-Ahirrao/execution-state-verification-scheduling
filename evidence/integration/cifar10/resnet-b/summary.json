@@ -1,0 +1,202 @@
+{
+  "cifar10:test": {
+    "split_counts": {
+      "train": {
+        "rows": 200,
+        "harms": 10
+      },
+      "calibration": {
+        "rows": 60,
+        "harms": 2
+      },
+      "validation": {
+        "rows": 60,
+        "harms": 1
+      },
+      "test": {
+        "rows": 80,
+        "harms": 2
+      }
+    },
+    "static:logistic": {
+      "status": "insufficient_calibration_events",
+      "fallback": {
+        "residual_harm": 0.0,
+        "harm_events": 2,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "static:boosting": {
+      "status": "insufficient_calibration_events",
+      "fallback": {
+        "residual_harm": 0.0,
+        "harm_events": 2,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "static:forest": {
+      "status": "insufficient_calibration_events",
+      "fallback": {
+        "residual_harm": 0.0,
+        "harm_events": 2,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "state:logistic": {
+      "status": "insufficient_calibration_events",
+      "fallback": {
+        "residual_harm": 0.0,
+        "harm_events": 2,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "state:boosting": {
+      "status": "insufficient_calibration_events",
+      "fallback": {
+        "residual_harm": 0.0,
+        "harm_events": 2,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "state:forest": {
+      "status": "insufficient_calibration_events",
+      "fallback": {
+        "residual_harm": 0.0,
+        "harm_events": 2,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "pre_injection:logistic": {
+      "status": "insufficient_calibration_events",
+      "fallback": {
+        "residual_harm": 0.0,
+        "harm_events": 2,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "pre_injection:boosting": {
+      "status": "insufficient_calibration_events",
+      "fallback": {
+        "residual_harm": 0.0,
+        "harm_events": 2,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "pre_injection:forest": {
+      "status": "insufficient_calibration_events",
+      "fallback": {
+        "residual_harm": 0.0,
+        "harm_events": 2,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "offline_oracle:logistic": {
+      "status": "insufficient_calibration_events",
+      "fallback": {
+        "residual_harm": 0.0,
+        "harm_events": 2,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "offline_oracle:boosting": {
+      "status": "insufficient_calibration_events",
+      "fallback": {
+        "residual_harm": 0.0,
+        "harm_events": 2,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "offline_oracle:forest": {
+      "status": "insufficient_calibration_events",
+      "fallback": {
+        "residual_harm": 0.0,
+        "harm_events": 2,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "offline_all:logistic": {
+      "status": "insufficient_calibration_events",
+      "fallback": {
+        "residual_harm": 0.0,
+        "harm_events": 2,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "offline_all:boosting": {
+      "status": "insufficient_calibration_events",
+      "fallback": {
+        "residual_harm": 0.0,
+        "harm_events": 2,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "offline_all:forest": {
+      "status": "insufficient_calibration_events",
+      "fallback": {
+        "residual_harm": 0.0,
+        "harm_events": 2,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "offline_sensitivity:logistic": {
+      "status": "insufficient_calibration_events",
+      "fallback": {
+        "residual_harm": 0.0,
+        "harm_events": 2,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "offline_sensitivity:boosting": {
+      "status": "insufficient_calibration_events",
+      "fallback": {
+        "residual_harm": 0.0,
+        "harm_events": 2,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "offline_sensitivity:forest": {
+      "status": "insufficient_calibration_events",
+      "fallback": {
+        "residual_harm": 0.0,
+        "harm_events": 2,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    }
+  }
+}

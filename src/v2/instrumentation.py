@@ -30,10 +30,11 @@ def replace(x, path, y):
     raise TypeError('Unsupported structured output')
 
 
-def run(model, args, kwargs=None, *, modules=None, capture=False, fault=None, intervention=None):
+def run(model, args, kwargs=None, *, modules=None, capture=False, fault=None, intervention=None, dtype=torch.float32):
     """One eager forward with optional snapshots and one output modification.
 
     An intervention is a (Site, transform) pair for offline sensitivity probes.
+    Pass dtype explicitly to inspect or flip an additional activation precision.
 
     Supports plain tuple/list/dict outputs, batch-first tensors. Model must be in
     eval mode. Adapter is responsible for selecting valid, non-aliased sites.
@@ -62,7 +63,7 @@ def run(model, args, kwargs=None, *, modules=None, capture=False, fault=None, in
             for path,t in tensors:
                 site = Site(name,i,path)
                 if capture:
-                    try: validate(t)
+                    try: validate(t, dtype=dtype)
                     except (TypeError, ValueError): continue
                     snapshots[site] = t.detach().clone()
                 if site == target:
@@ -71,7 +72,7 @@ def run(model, args, kwargs=None, *, modules=None, capture=False, fault=None, in
                     if any(p != path and u.device==t.device and u.untyped_storage().data_ptr()==t.untyped_storage().data_ptr() for p,u in tensors):
                         raise ValueError('Aliased structured output is unsupported')
                     if fault is not None:
-                        replacement = flip(t, fault.sample, fault.element, fault.bit)
+                        replacement = flip(t, fault.sample, fault.element, fault.bit, dtype=dtype)
                     else:
                         replacement = intervention[1](t)
                     out = replace(out, path, replacement)

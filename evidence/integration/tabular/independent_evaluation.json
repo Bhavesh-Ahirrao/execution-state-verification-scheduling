@@ -1,0 +1,209 @@
+{
+  "development_campaign": "WINE-PILOT-A",
+  "test_campaign": "WINE-PILOT-B",
+  "test_groups": 27,
+  "test_rows": 324,
+  "harm_events": 32,
+  "target_gamma": 0.1,
+  "synthetic": false,
+  "scores": {
+    "static:logistic": {
+      "status": "insufficient_calibration_events",
+      "policy": {
+        "residual_harm": 0.0,
+        "harm_events": 32,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "static:boosting": {
+      "status": "insufficient_calibration_events",
+      "policy": {
+        "residual_harm": 0.0,
+        "harm_events": 32,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "static:forest": {
+      "status": "insufficient_calibration_events",
+      "policy": {
+        "residual_harm": 0.0,
+        "harm_events": 32,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "state:logistic": {
+      "status": "insufficient_calibration_events",
+      "policy": {
+        "residual_harm": 0.0,
+        "harm_events": 32,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "state:boosting": {
+      "status": "insufficient_calibration_events",
+      "policy": {
+        "residual_harm": 0.0,
+        "harm_events": 32,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "state:forest": {
+      "status": "insufficient_calibration_events",
+      "policy": {
+        "residual_harm": 0.0,
+        "harm_events": 32,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "pre_injection:logistic": {
+      "status": "insufficient_calibration_events",
+      "policy": {
+        "residual_harm": 0.0,
+        "harm_events": 32,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "pre_injection:boosting": {
+      "status": "insufficient_calibration_events",
+      "policy": {
+        "residual_harm": 0.0,
+        "harm_events": 32,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "pre_injection:forest": {
+      "status": "insufficient_calibration_events",
+      "policy": {
+        "residual_harm": 0.0,
+        "harm_events": 32,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "offline_oracle:logistic": {
+      "status": "insufficient_calibration_events",
+      "policy": {
+        "residual_harm": 0.0,
+        "harm_events": 32,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "offline_oracle:boosting": {
+      "status": "insufficient_calibration_events",
+      "policy": {
+        "residual_harm": 0.0,
+        "harm_events": 32,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "offline_oracle:forest": {
+      "status": "insufficient_calibration_events",
+      "policy": {
+        "residual_harm": 0.0,
+        "harm_events": 32,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "offline_all:logistic": {
+      "status": "insufficient_calibration_events",
+      "policy": {
+        "residual_harm": 0.0,
+        "harm_events": 32,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "offline_all:boosting": {
+      "status": "insufficient_calibration_events",
+      "policy": {
+        "residual_harm": 0.0,
+        "harm_events": 32,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "offline_all:forest": {
+      "status": "insufficient_calibration_events",
+      "policy": {
+        "residual_harm": 0.0,
+        "harm_events": 32,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "offline_sensitivity:logistic": {
+      "status": "insufficient_calibration_events",
+      "policy": {
+        "residual_harm": 0.0,
+        "harm_events": 32,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "offline_sensitivity:boosting": {
+      "status": "insufficient_calibration_events",
+      "policy": {
+        "residual_harm": 0.0,
+        "harm_events": 32,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    },
+    "offline_sensitivity:forest": {
+      "status": "insufficient_calibration_events",
+      "policy": {
+        "residual_harm": 0.0,
+        "harm_events": 32,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      }
+    }
+  },
+  "baselines": {
+    "always_verify": {
+      "residual_harm": 0.0,
+      "harm_events": 32,
+      "missed_harms": 0,
+      "verification_rate": 1.0,
+      "weighted_cost_fraction": 1.0
+    },
+    "uniform_random": {
+      "residual_harm": 0.07920792079207921,
+      "harm_events": 32,
+      "missed_harms": 2,
+      "verification_rate": 0.9104938271604939,
+      "weighted_cost_fraction": 0.9171396140749148
+    }
+  },
+  "transfer_development": {},
+  "notes": "Weighted estimates under defined sampling design; no guarantee. Bootstrap intervals describe observed clusters and can be degenerate at zero misses. No selection on test."
+}

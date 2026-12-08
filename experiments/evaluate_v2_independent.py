@@ -8,15 +8,32 @@ from src.v2.risk import RiskModel,grouped_split,calibrate_threshold,empirical,ev
 from src.v2.validation import independent_campaign_split,clustered_interval,transfer
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--records',type=Path,required=True);p.add_argument('--train-campaign',required=True);p.add_argument('--test-campaign',required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--gamma',type=float,default=.1);a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('--records',type=Path,required=True);p.add_argument('--train-campaign',required=True);p.add_argument('--test-campaign',required=True);p.add_argument('--output',type=Path,required=True);p.add_argument('--gamma',type=float,default=.1);
+    p.add_argument('--dataset-transfer', action='store_true', help='Exploratory zero-shot test on a different real dataset')
+    a=p.parse_args()
     df=pd.read_csv(a.records)
-    if df.dataset_id.nunique()!=1: raise ValueError('One dataset per external comparison')
+    if not a.dataset_transfer and df.dataset_id.nunique()!=1:
+        raise ValueError('One dataset per external comparison')
     development,test=independent_campaign_split(df,a.train_campaign,a.test_campaign)
+    source_datasets = development.dataset_id.unique()
+    target_datasets = test.dataset_id.unique()
+    if len(source_datasets) != 1 or len(target_datasets) != 1:
+        raise ValueError('Each campaign must use exactly one dataset')
+    if a.dataset_transfer:
+        if source_datasets[0] == target_datasets[0] or development.synthetic.any() or test.synthetic.any():
+            raise ValueError('Dataset transfer requires two distinct real datasets')
     tr,ca,va,_=grouped_split(development.group_id,42);train,cal,val=[development.iloc[i] for i in (tr,ca,va)]
     y=test.is_harmful.to_numpy(int);w=test.sampling_weight.to_numpy(float);rng=np.random.default_rng(42)
     summary={'development_campaign':a.train_campaign,'test_campaign':a.test_campaign,'test_groups':int(test.group_id.nunique()),'test_rows':len(test),'harm_events':int(y.sum()),'target_gamma':a.gamma,'synthetic':bool(df.synthetic.any()),'scores':{},'baselines':{},'transfer_development':{},'notes':'Weighted estimates under defined sampling design; no guarantee. Bootstrap intervals describe observed clusters and can be degenerate at zero misses. No selection on test.'}
+    summary['development_dataset'] = str(source_datasets[0])
+    summary['test_dataset'] = str(target_datasets[0])
+    summary['dataset_transfer'] = a.dataset_transfer
+    if a.dataset_transfer:
+        summary['notes'] += ' Exploratory zero-shot transfer; domain, model and modality shifts may coincide.'
     tiers = ['static', 'state', 'pre_injection', 'offline_oracle', 'offline_all']
-    if set(SENSITIVITY).issubset(df.columns):
+    if set(SENSITIVITY).issubset(df.columns) and all(
+        frame.loc[:, list(SENSITIVITY)].notna().all().all() for frame in (development, test)
+    ):
         tiers.append('offline_sensitivity')
     for t in tiers:
         for k in ('logistic','boosting','forest'):

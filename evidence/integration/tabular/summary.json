@@ -1,0 +1,79 @@
+{
+  "dataset": "UCI Wine recognition via sklearn.datasets.load_wine",
+  "torch": "2.15.0+cpu",
+  "scikit_learn": "1.9.1",
+  "training_seed": 42,
+  "fault_seeds": [
+    101,
+    202
+  ],
+  "epochs": 40,
+  "injections_per_input": 12,
+  "train_inputs": 124,
+  "test_inputs": 54,
+  "clean_test_accuracy": 0.9814814925193787,
+  "preprocessing": "uci_wine_standardized_train_only_pad_three_zeros",
+  "training_feature_mean": [
+    12.955887096774191,
+    2.2870161290322577,
+    2.3634677419354833,
+    19.66854838709677,
+    100.04032258064517,
+    2.293064516129032,
+    2.007096774193548,
+    0.36000000000000015,
+    1.605564516129031,
+    4.994274185483872,
+    0.9535967741935483,
+    2.6010483870967733,
+    748.3306451612904
+  ],
+  "training_feature_scale": [
+    0.8081041254537946,
+    1.055673596181764,
+    0.2680456279009911,
+    3.373243077597865,
+    15.172342831373006,
+    0.6245439334986188,
+    0.9512841695728553,
+    0.11730852621434064,
+    0.5765460315385323,
+    2.3714971194645758,
+    0.22905189999827544,
+    0.6828106271122314,
+    306.82459846329857
+  ],
+  "checkpoint_sha256": "307dc9a8e1cf26da34c15d03b1af00c29ec2a60181d61f3809dd0cd4ed1ceb1f",
+  "records_sha256": "cd106efa6b7439aee79305c8bb8b2cd8889b5bab62c3a90a7c8150d63538fab0",
+  "split_sha256": "bc5504a73ec2673a2149fd2ab49d432d16773dfed4aa53ecc69ea29e7dd36c9d",
+  "heldout_sha256": "789003e260902b22091ff414e1066c4bd710331f0370d98ee6f4830f0591eede",
+  "source_sha256": {
+    "src/v2/__init__.py": "ed61bac4deff20d2f813e8884c9ab4b0d32335d7a8ed8ca3945285f647e37fe9",
+    "src/v2/sensitivity.py": "cb73bea9b0aa5aff4a98d5652bb834a41f602c992dcd43b9f4a1eec0f9e7a8b9",
+    "src/v2/instrumentation.py": "c9d773caf2d9a95370a5fca8614476ec2a12f5aea60e3e9419539db4776a341d",
+    "src/v2/adapters.py": "ea4d1e25429051ab9007b8da3705eb88a0d1115ff8cd3ddbb9a211a9bafddb91",
+    "src/v2/faults.py": "0e311267acb2dbb5882433ae5a705268b52e3da49b4d86bfeaf8b3d1ef3162ed",
+    "src/v2/campaign.py": "f9294bd4131f3dbc1ff84c6eceabe2376cf9623813fcb09aa27c1089fe2fc450",
+    "src/v2/features.py": "fa5a094698d4aa22a82d7e7212f764debacff3f0a506ccba9dfa0b8286b3650f",
+    "src/v2/recovery.py": "a5ae7210e302d53770f95659cd4c75cda9f5e0aa1b4c47ec5d0a548af5da08a4",
+    "src/v2/risk.py": "3f6646b9e481683c9768131c04c8a68c53c7c7958dde59f9dc3f7a02f369458e",
+    "src/v2/metrics.py": "9a5c36b7b5b66cadb0bf4ad093fe96f3fdb6d6cc9dc3e0a3e96865d9db820942",
+    "src/v2/validation.py": "c82f22e380f02a8b6b9f91e51d6695d026bd9899a94f2c22eb05e0745b95f03c",
+    "src/v2/datasets.py": "cafccf799691a187fa1cc613ac8672c6ff1b95e56b0b6d2736f48bc207a530bd",
+    "/workspace/work/repo/experiments/benchmark_v2_wine.py": "c493bbda704f89e975ba93512bcbd95a905ed5297bcf1c5b7adcfa6041f95bf7"
+  },
+  "campaigns": {
+    "WINE-PILOT-A": {
+      "input_groups": 27,
+      "rows": 324,
+      "harms": 36,
+      "replay_matches": 324
+    },
+    "WINE-PILOT-B": {
+      "input_groups": 27,
+      "rows": 324,
+      "harms": 32,
+      "replay_matches": 324
+    }
+  }
+}

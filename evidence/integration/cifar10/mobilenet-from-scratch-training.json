@@ -1,0 +1,29 @@
+{
+  "mobilenet_v3_small": {
+    "sha256": "6025f9ad9222219bab1a918e9451f49027de71165d5462c841234b02656b9300",
+    "preprocessing": "cifar10_mean_04914_04822_04465_std_02023_01994_02010",
+    "validation_accuracy": 0.1,
+    "seed": 42,
+    "epochs": 3,
+    "train_split": "CIFAR10 official training set only",
+    "train_parquet_sha256": "8428b53a88a11ac374111006708df51469e315a22ac6d66470afd9c78d2ae883",
+    "train_samples": 4096,
+    "validation_samples": 5000,
+    "batch_size": 64,
+    "torch": "2.15.0+cpu",
+    "history": [
+      {
+        "epoch": 1,
+        "validation_accuracy": 0.1
+      },
+      {
+        "epoch": 2,
+        "validation_accuracy": 0.0942
+      },
+      {
+        "epoch": 3,
+        "validation_accuracy": 0.0942
+      }
+    ]
+  }
+}

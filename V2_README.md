@@ -26,6 +26,7 @@ Use a new output directory for each campaign.
 
 - `src/v2/adapters.py`: ten built-in model adapters, custom trusted factory registry, strict checkpoint SHA-256 validation; explicit synthetic mode only for random initialization. `vit_tiny` is a small custom patch transformer, not an externally pretrained canonical ViT-Tiny.
 - `src/v2/faults.py`: arbitrary-rank batch-first dense FP32 logical bit flips; clone before mutation, bit-exact XOR and sampling weights. Rank one represents a batch of scalars. Noncontiguous tensors are copied in logical order. No claims about physical addresses, aliasing outside the observed output, or actual DRAM fault rates.
+  The Python API also accepts explicit `dtype=torch.float16`, `torch.bfloat16`, or `torch.int8` for logical XOR and scoped hooks. Raw INT8 supports uniform bit sampling. The campaign CLI uses FP32.
 - `src/v2/instrumentation.py`: scoped removable forward hooks, repeated invocation identifiers and plain list/tuple/dict tensor paths. Full-forward execution is the reference; adapters must choose batch-first, non-aliased observation points. Compiled, concurrent, arbitrary dynamic graph, custom output containers and persistent faults are not certified.
 - `src/v2/datasets.py`: synthetic, local CIFAR-10 parquet or torchvision test set, preprocessed local NPZ arrays with stable identity. Original CIFAR normalization is preserved from the pinned rigorous runner: mean (.4914,.4822,.4465), std (.2023,.1994,.2010).
 - `src/v2/features.py`, `metrics.py`, `risk.py`: architecture-relative descriptors, numerical exponent summaries, classification harm, grouped four-way split, three risk estimators, calibration, empirical risk/cost scheduling, conservative fallback. Features called `pre_injection` are clean simulated observations, **not automatically available before a real fault**. Clean final logits are oracle-only. No production guarantee.
@@ -87,6 +88,22 @@ its checkpoint manifest. The runner checks that ID and selects a 100-class head.
 ## Additional modalities
 
 The input contract for text LSTM is fixed-length integer token IDs in [0,128), length 12; audio is FP32 [1,128]; LSTM/GRU and tiny sequence transformer are [12,16]; tabular MLP is 16 features. These are engineering prototypes, not trained domain models. The CLI can accept preprocessed `.npz` containing `x`, `y`, optional `ids` (no pickle), via `--npz`, `--dataset-id`, `--preprocessing`, and `--classes`. A trusted trained checkpoint and matching declared preprocessing are mandatory for non-synthetic runs. A custom model may be registered through the Python API; the CLI currently exposes built-in registry names only. No claim of direct PDF/audio-file/text tokenization support is made.
+
+## Tabular pilot
+
+The Wine pilot trains an MLP with preprocessing fit on the training partition.
+It profiles two disjoint subsets of the held-out inputs:
+
+```bash
+python -m experiments.benchmark_v2_wine --output artifacts_v2/WINE-PILOT
+python -m experiments.evaluate_v2_independent --records artifacts_v2/WINE-PILOT/records.csv --train-campaign WINE-PILOT-A --test-campaign WINE-PILOT-B --output artifacts_v2/WINE-PILOT/independent_evaluation.json
+```
+
+For an exploratory cross-dataset evaluation, combine records from a source
+campaign and a distinct real target campaign in one CSV. Pass both IDs and
+`--dataset-transfer` to the independent evaluator. Training, calibration, and
+threshold selection use only source data. Treat a change of model or modality
+as a possible confound.
 
 ## Remaining roadmap
 

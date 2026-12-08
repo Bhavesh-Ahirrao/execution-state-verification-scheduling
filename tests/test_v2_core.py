@@ -183,3 +183,39 @@ def test_cifar100_parquet_uses_fine_labels_and_its_own_normalization(tmp_path):
     _, _, mean, std, _ = CIFAR_SPECS['cifar100']
     assert label == 99
     torch.testing.assert_close(tensor[0, :, 0, 0], -torch.tensor(mean) / torch.tensor(std))
+
+
+@pytest.mark.parametrize(('dtype', 'storage', 'sign_bit'), [
+    (torch.float16, torch.int16, 15),
+    (torch.bfloat16, torch.int16, 15),
+    (torch.int8, torch.int8, 7),
+])
+@pytest.mark.parametrize('flip_sign', [False, True])
+def test_opt_in_precision_hook_exact_xor(dtype, storage, sign_bit, flip_sign):
+    model = nn.Sequential(nn.Identity()).eval()
+    x = torch.ones(2, 2, dtype=dtype)
+    site = Site('0', 0)
+    bit = sign_bit if flip_sign else 0
+    result, _ = run(model, (x,), fault=Fault(site, 1, 0, bit), dtype=dtype)
+    expected = x.view(storage).clone()
+    expected[1, 0] ^= -(1 << sign_bit) if flip_sign else 1
+    assert torch.equal(result.view(storage), expected)
+    assert torch.equal(x, torch.ones_like(x))
+    _, snapshots = run(model, (x,), capture=True, dtype=dtype)
+    assert torch.equal(snapshots[site], x)
+
+
+def test_precision_fault_sampling_obeys_bit_width_and_int8_contract():
+    site = Site('0', 0)
+    t = torch.zeros(1, 8, dtype=torch.int8)
+    rng = random.Random(7)
+    fault, weight = sample_fault(site, t, rng, dtype=torch.int8)
+    assert 0 <= fault.bit < 8 and weight == 1.0
+    with pytest.raises(ValueError, match='uniform'):
+        sample_fault(site, t, rng, 'exponent_enriched', dtype=torch.int8)
+    with pytest.raises(IndexError):
+        flip(t, 0, 0, 8, dtype=torch.int8)
+    for dtype in (torch.float16, torch.bfloat16):
+        fault, weight = sample_fault(site, torch.zeros(1, 3, dtype=dtype), rng,
+                                     'exponent_enriched', dtype=dtype)
+        assert 0 <= fault.bit < 16 and weight > 0

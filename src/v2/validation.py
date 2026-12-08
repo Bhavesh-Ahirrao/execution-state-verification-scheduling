@@ -33,7 +33,7 @@ def transfer(df,target,gamma=.1,seed=42,n_boot=200):
     train,cal,val,test=heldout_model_split(df,target,seed)
     y=test.is_harmful.to_numpy(int); w=test.sampling_weight.to_numpy(float); result={}
     tiers = ['static', 'pre_injection', 'offline_oracle', 'offline_all']
-    if set(SENSITIVITY).issubset(df.columns):
+    if set(SENSITIVITY).issubset(df.columns) and df.loc[:, list(SENSITIVITY)].notna().all().all():
         tiers.append('offline_sensitivity')
     for tier in tiers:
         m=RiskModel(tier).fit(train,cal)
