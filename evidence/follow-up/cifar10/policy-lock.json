@@ -1,0 +1,53 @@
+{
+  "development_sha256": "eced7c7a12a8163519fb6adf7aa223953b31abdcb35b84d4a096a5587510fa7f",
+  "development_campaign": "CIFAR10-SCALED-DEV",
+  "gamma": 0.1,
+  "split_seed": 42,
+  "partitions": {
+    "fit": {
+      "rows": 4000,
+      "inputs": 250,
+      "harms": 271,
+      "harmful_inputs": 160
+    },
+    "calibration": {
+      "rows": 1200,
+      "inputs": 75,
+      "harms": 87,
+      "harmful_inputs": 49
+    },
+    "validation": {
+      "rows": 1200,
+      "inputs": 75,
+      "harms": 75,
+      "harmful_inputs": 50
+    },
+    "reserved": {
+      "rows": 1600,
+      "inputs": 100,
+      "harms": 103,
+      "harmful_inputs": 67
+    }
+  },
+  "policies": {
+    "static": {
+      "calibrated": true,
+      "threshold": 0.017407604268749054
+    },
+    "pre_injection": {
+      "calibrated": true,
+      "threshold": 0.01982766320358032
+    }
+  },
+  "recipe_sha256": {
+    "evaluate_v2_locked.py": "4583a0d4e02581778e48b7d0b5edeca35c02ecddb17b80e43760ff3fc9c93648",
+    "risk.py": "3f6646b9e481683c9768131c04c8a68c53c7c7958dde59f9dc3f7a02f369458e",
+    "features.py": "fa5a094698d4aa22a82d7e7212f764debacff3f0a506ccba9dfa0b8286b3650f",
+    "validation.py": "068711c1f2b8893b528b17e0b8fa7e8fdb6c8ae429ff08a7296ca36a1f720ad9"
+  },
+  "versions": {
+    "numpy": "1.26.4",
+    "pandas": "3.0.6",
+    "sklearn": "1.9.1"
+  }
+}

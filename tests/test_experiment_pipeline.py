@@ -1,18 +1,13 @@
 """Automated Integration Test for End-to-End Experiment Execution Pipeline."""
 
 import json
-import shutil
 import subprocess
 import sys
-from pathlib import Path
-import pytest
 
 
-def test_end_to_end_pipeline_execution():
+def test_end_to_end_pipeline_execution(tmp_path):
     """Verifies that run_experiment.py executes start-to-finish and outputs valid artifacts."""
-    test_out_dir = Path("./artifacts_test")
-    if test_out_dir.exists():
-        shutil.rmtree(test_out_dir)
+    test_out_dir = tmp_path / "artifacts"
 
     cmd = [
         sys.executable,
@@ -50,6 +45,3 @@ def test_end_to_end_pipeline_execution():
     plot_file = test_out_dir / "plots" / "exp_004_pareto_curve.png"
     assert plot_file.exists(), "Pareto curve plot was not generated!"
     assert plot_file.stat().st_size > 0
-
-    # Clean up test artifacts directory
-    shutil.rmtree(test_out_dir)

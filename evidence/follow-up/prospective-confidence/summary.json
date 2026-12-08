@@ -1,0 +1,37 @@
+{
+  "torch": "2.15.0+cpu",
+  "checkpoint_sha256": "9f8ccb80950773b7ec1345c57f697dd2d82cb1d816d77e5d5f993b4257a8932d",
+  "source_sha256": "45f2eaf3e5f91589fb9e45acac5a69302d5250436b499861b9345d7b55fc5c3e",
+  "dataset_sha256": "841389e6f2d64f28bf17310e430aebac20ec3ba611a3c5e231dc93c645ce84de",
+  "records_sha256": "9aeda1c9a667b165879e25a151cbb28c7957ed1a63d8eab4620713adc54da51b",
+  "seed": 839,
+  "sample_offset": 1100,
+  "inputs": 100,
+  "clean_accuracy": 0.51,
+  "rows": 600,
+  "harm_events": 74,
+  "assumptions": "CPU software injection, trusted replay, observed logits available to the policy",
+  "timing": "Decision and any replay; first inference and harness fault injection excluded",
+  "policies": {
+    "verify_all": {
+      "residual_harm": 0.0,
+      "harm_events": 74,
+      "missed_harms": 0,
+      "verification_rate": 1.0,
+      "weighted_cost_fraction": 1.0,
+      "median_ms": 7.090566000000001,
+      "p95_ms": 9.357712399999999,
+      "output_harms": 0
+    },
+    "confidence": {
+      "residual_harm": 0.4380165289256198,
+      "harm_events": 74,
+      "missed_harms": 31,
+      "verification_rate": 0.405,
+      "weighted_cost_fraction": 0.4065514920350011,
+      "median_ms": 0.13665850000000002,
+      "p95_ms": 8.859827899999999,
+      "output_harms": 31
+    }
+  }
+}
