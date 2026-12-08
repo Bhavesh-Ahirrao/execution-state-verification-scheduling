@@ -1,0 +1,183 @@
+{
+  "campaign_id": "V2-SYNTHETIC-ALL",
+  "git_commit": null,
+  "torch": "2.10.0+cpu",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "device": "cpu",
+  "synthetic": true,
+  "seed": 42,
+  "arguments": {
+    "models": [
+      "resnet18",
+      "mobilenet_v3_small",
+      "densenet121",
+      "vit_tiny",
+      "mlp",
+      "lstm",
+      "gru",
+      "text_lstm",
+      "audio_cnn",
+      "tiny_transformer"
+    ],
+    "synthetic": true,
+    "checkpoints": null,
+    "data_dir": "./data",
+    "npz": null,
+    "dataset_id": null,
+    "preprocessing": null,
+    "sample_offset": 0,
+    "classes": 10,
+    "samples": 12,
+    "injections": 2,
+    "seed": 42,
+    "input_seed": 42,
+    "campaign_id": "V2-SYNTHETIC-ALL",
+    "output": "evidence/synthetic_all",
+    "device": "cpu",
+    "gamma": 0.1,
+    "recovery": true,
+    "threads": 1
+  },
+  "models": [
+    {
+      "model": "resnet18",
+      "checkpoint_hash": null,
+      "modality": "image",
+      "shape": [
+        3,
+        32,
+        32
+      ],
+      "rows": 24,
+      "harms": 2,
+      "clean_accuracy": null
+    },
+    {
+      "model": "mobilenet_v3_small",
+      "checkpoint_hash": null,
+      "modality": "image",
+      "shape": [
+        3,
+        32,
+        32
+      ],
+      "rows": 24,
+      "harms": 3,
+      "clean_accuracy": null
+    },
+    {
+      "model": "densenet121",
+      "checkpoint_hash": null,
+      "modality": "image",
+      "shape": [
+        3,
+        32,
+        32
+      ],
+      "rows": 24,
+      "harms": 1,
+      "clean_accuracy": null
+    },
+    {
+      "model": "vit_tiny",
+      "checkpoint_hash": null,
+      "modality": "image",
+      "shape": [
+        3,
+        32,
+        32
+      ],
+      "rows": 24,
+      "harms": 1,
+      "clean_accuracy": null
+    },
+    {
+      "model": "mlp",
+      "checkpoint_hash": null,
+      "modality": "tabular",
+      "shape": [
+        16
+      ],
+      "rows": 24,
+      "harms": 4,
+      "clean_accuracy": null
+    },
+    {
+      "model": "lstm",
+      "checkpoint_hash": null,
+      "modality": "time_series",
+      "shape": [
+        12,
+        16
+      ],
+      "rows": 24,
+      "harms": 1,
+      "clean_accuracy": null
+    },
+    {
+      "model": "gru",
+      "checkpoint_hash": null,
+      "modality": "time_series",
+      "shape": [
+        12,
+        16
+      ],
+      "rows": 24,
+      "harms": 1,
+      "clean_accuracy": null
+    },
+    {
+      "model": "text_lstm",
+      "checkpoint_hash": null,
+      "modality": "text",
+      "shape": [
+        12
+      ],
+      "rows": 24,
+      "harms": 1,
+      "clean_accuracy": null
+    },
+    {
+      "model": "audio_cnn",
+      "checkpoint_hash": null,
+      "modality": "audio",
+      "shape": [
+        1,
+        128
+      ],
+      "rows": 24,
+      "harms": 0,
+      "clean_accuracy": null
+    },
+    {
+      "model": "tiny_transformer",
+      "checkpoint_hash": null,
+      "modality": "sequence",
+      "shape": [
+        12,
+        16
+      ],
+      "rows": 24,
+      "harms": 1,
+      "clean_accuracy": null
+    }
+  ],
+  "npz_sha256": null,
+  "records_sha256": "2a4e35f3b27009f4b54a40ac9eade00cd62f357e09726131695efb0431e18c35",
+  "source_sha256": {
+    "src/v2/faults.py": "0e311267acb2dbb5882433ae5a705268b52e3da49b4d86bfeaf8b3d1ef3162ed",
+    "src/v2/recovery.py": "a5ae7210e302d53770f95659cd4c75cda9f5e0aa1b4c47ec5d0a548af5da08a4",
+    "src/v2/__init__.py": "ed61bac4deff20d2f813e8884c9ab4b0d32335d7a8ed8ca3945285f647e37fe9",
+    "src/v2/metrics.py": "9a5c36b7b5b66cadb0bf4ad093fe96f3fdb6d6cc9dc3e0a3e96865d9db820942",
+    "src/v2/validation.py": "bf3216fd13ba0191323f0c9c9fb16acae25fddb903c79f3e6b53ea4ae2570e5a",
+    "src/v2/features.py": "fa5a094698d4aa22a82d7e7212f764debacff3f0a506ccba9dfa0b8286b3650f",
+    "src/v2/datasets.py": "4bfabcdfa33eaf3656981e5f5d97078bd2dc798d7d511bdbf315c111a3011427",
+    "src/v2/campaign.py": "7e3627dbbdc36319770b69d318e2c2661bb1604e5386e9f742b4601a1fc35032",
+    "src/v2/instrumentation.py": "586702d9d595d5661992f8d30d53c93556b5e5ed8d9b32357a60453e49d96eba",
+    "src/v2/risk.py": "d766ff68aa0f7abc4a7cc1460208de738f5670b00dd1363e3869d7d684270937",
+    "src/v2/adapters.py": "ea4d1e25429051ab9007b8da3705eb88a0d1115ff8cd3ddbb9a211a9bafddb91",
+    "/mnt/data/v2_implementation/experiments/run_v2.py": "aa190c70290cbf705b7d07e4528c7534890fdb5ea208bb3c06acb90a96be41d6"
+  },
+  "assumptions": "Single transient FP32 logical activation fault; uniform selected site and element, exponent-enriched bit sampling; trusted replay; empirical harm only. Synthetic campaigns are engineering tests, not research evidence."
+}

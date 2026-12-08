@@ -1,0 +1,12 @@
+{
+  "resnet18": {
+    "path": "models/resnet18_cifar10.pth",
+    "sha256": "F656242526B567DBD46857276ACBCFCB4EE74A7F8A7AE5E56557B7E8FA5D914A",
+    "preprocessing": "cifar10_mean_04914_04822_04465_std_02023_01994_02010"
+  },
+  "mobilenet_v3_small": {
+    "path": "REPLACE_WITH_TRAINED_CIFAR10_CHECKPOINT",
+    "sha256": "REPLACE_WITH_ACTUAL_SHA256",
+    "preprocessing": "cifar10_mean_04914_04822_04465_std_02023_01994_02010"
+  }
+}

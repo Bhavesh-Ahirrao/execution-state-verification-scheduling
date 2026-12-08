@@ -1,0 +1,14 @@
+"""Generate a local static evidence report; does not mutate legacy frontend."""
+import argparse,html,json
+from pathlib import Path
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--pilot',type=Path,required=True);p.add_argument('--external',type=Path,required=True);p.add_argument('--output',type=Path,required=True);a=p.parse_args()
+    pilot=json.loads(a.pilot.read_text());ext=json.loads(a.external.read_text())
+    esc=lambda x:html.escape(str(x));fmt=lambda x:f'{x:.4f}' if isinstance(x,(float,int)) else 'Unavailable'
+    rows=''.join(f'<tr><td>{esc(m["model"])}</td><td>{m["test_accuracy"]:.2%}</td><td>{m["heldout_examples"]}</td></tr>' for m in pilot['classification_baselines'])
+    runs=''.join(f'<tr><td>{esc(k)}</td><td>{v["rows"]}</td><td>{v["harms"]}</td><td>{v["replay_matches"]}</td></tr>' for k,v in pilot['campaigns'].items())
+    risks=''.join(f'<tr><td>{esc(k)}</td><td>{fmt(v.get("metrics",{}).get("auroc"))}</td><td>{fmt(v.get("metrics",{}).get("brier"))}</td><td>{fmt(v["policy"].get("verification_rate"))}</td><td>{fmt(v["policy"].get("residual_harm"))}</td></tr>' for k,v in ext['scores'].items())
+    page=f'''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>V2 Evidence Dashboard</title><style>body{{font:16px system-ui;max-width:1050px;margin:40px auto;padding:0 20px;color:#172334;background:#f8fafc}}h1,h2{{color:#173b50}}p{{line-height:1.6}}table{{width:100%;border-collapse:collapse;background:white;margin-bottom:28px}}th,td{{padding:12px;text-align:left;border-bottom:1px solid #dce4ea}}th{{background:#173b50;color:white}}.note{{border-left:4px solid #b45309;padding:12px;background:#fff7ed}}</style><h1>Version 2.0 | Evidence dashboard</h1><p class="note">Local CPU engineering pilot on trained digits networks. Not a CIFAR-10 result, hardware fault-rate estimate or safety guarantee. Experimental outcomes do not establish state-feature superiority.</p><h2>Clean classification</h2><table><tr><th>Model</th><th>Test accuracy</th><th>Held-out images</th></tr>{rows}</table><h2>Independent fault campaigns</h2><table><tr><th>Campaign</th><th>Faults</th><th>Harmful</th><th>Trusted replays matched</th></tr>{runs}</table><h2>Independent test: campaign B</h2><p>Risk estimators trained and calibrated using disjoint partitions of campaign A. Residual harm and cost estimates are weighted by the specified bit sampling scheme; verification rate is unweighted. These are offline results.</p><table><tr><th>Estimator</th><th>AUROC</th><th>Brier</th><th>Verify fraction</th><th>Weighted residual harm</th></tr>{risks}</table><p>Generated from JSON evidence, not hardcoded benchmark numbers.</p></html>'''
+    with a.output.open('x',encoding='utf-8') as f:f.write(page)
+if __name__=='__main__':main()

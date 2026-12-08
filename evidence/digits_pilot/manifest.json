@@ -1,0 +1,26 @@
+{
+  "torch": "2.10.0+cpu",
+  "python": "3.13.5 (main, Jul 15 2026, 20:25:40) [GCC 14.2.0]",
+  "dataset": "sklearn digits",
+  "input_preprocessing": "pixel/16",
+  "fault_seeds": [
+    101,
+    202
+  ],
+  "training_seed": 42,
+  "records_sha256": "3e6466f63d57f4f9247abf4a57ce22ba7ff47556da83356c010d3c8e3a7a5fbc",
+  "split_sha256": "802054eb8f17601416f534090bd5c41b2497117717129cd6e07a9667a9139fba",
+  "source_sha256": {
+    "src/v2/faults.py": "0e311267acb2dbb5882433ae5a705268b52e3da49b4d86bfeaf8b3d1ef3162ed",
+    "src/v2/__init__.py": "ed61bac4deff20d2f813e8884c9ab4b0d32335d7a8ed8ca3945285f647e37fe9",
+    "src/v2/metrics.py": "9a5c36b7b5b66cadb0bf4ad093fe96f3fdb6d6cc9dc3e0a3e96865d9db820942",
+    "src/v2/validation.py": "bf3216fd13ba0191323f0c9c9fb16acae25fddb903c79f3e6b53ea4ae2570e5a",
+    "src/v2/features.py": "fa5a094698d4aa22a82d7e7212f764debacff3f0a506ccba9dfa0b8286b3650f",
+    "src/v2/datasets.py": "4bfabcdfa33eaf3656981e5f5d97078bd2dc798d7d511bdbf315c111a3011427",
+    "src/v2/campaign.py": "7e3627dbbdc36319770b69d318e2c2661bb1604e5386e9f742b4601a1fc35032",
+    "src/v2/instrumentation.py": "586702d9d595d5661992f8d30d53c93556b5e5ed8d9b32357a60453e49d96eba",
+    "src/v2/risk.py": "d766ff68aa0f7abc4a7cc1460208de738f5670b00dd1363e3869d7d684270937",
+    "src/v2/adapters.py": "ea4d1e25429051ab9007b8da3705eb88a0d1115ff8cd3ddbb9a211a9bafddb91",
+    "/mnt/data/v2_implementation/experiments/benchmark_v2_digits.py": "457e83929e97766baabce92b325060bfb6dfa12619a3b0be0f246b02c6125c0d"
+  }
+}

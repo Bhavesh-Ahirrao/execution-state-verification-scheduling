@@ -1,0 +1,296 @@
+{
+  "seeds": [
+    42,
+    101,
+    202,
+    303,
+    404
+  ],
+  "seed_records": [
+    {
+      "seed": 42,
+      "auroc_baseline": 0.58059232079675,
+      "auroc_proposed": 0.568274144935133,
+      "delta_auroc": -0.012318175861617098,
+      "gamma_evaluations": {
+        "gamma_0.05": {
+          "threshold_prop": 0.28880464421383417,
+          "cost_base": 0.9383333333333334,
+          "cost_prop": 0.92,
+          "delta_v": 0.018333333333333313,
+          "harm_base": 0.0,
+          "harm_prop": 0.07692307692307693,
+          "satisfied_base": true,
+          "satisfied_prop": false
+        },
+        "gamma_0.1": {
+          "threshold_prop": 0.31369042841512823,
+          "cost_base": 0.79,
+          "cost_prop": 0.7933333333333333,
+          "delta_v": -0.0033333333333332993,
+          "harm_base": 0.07692307692307693,
+          "harm_prop": 0.07692307692307693,
+          "satisfied_base": true,
+          "satisfied_prop": true
+        },
+        "gamma_0.15": {
+          "threshold_prop": 0.3185544565347857,
+          "cost_base": 0.7616666666666667,
+          "cost_prop": 0.7716666666666666,
+          "delta_v": -0.009999999999999898,
+          "harm_base": 0.07692307692307693,
+          "harm_prop": 0.07692307692307693,
+          "satisfied_base": true,
+          "satisfied_prop": true
+        },
+        "gamma_0.2": {
+          "threshold_prop": 0.3185544565347857,
+          "cost_base": 0.7616666666666667,
+          "cost_prop": 0.7716666666666666,
+          "delta_v": -0.009999999999999898,
+          "harm_base": 0.07692307692307693,
+          "harm_prop": 0.07692307692307693,
+          "satisfied_base": true,
+          "satisfied_prop": true
+        }
+      }
+    },
+    {
+      "seed": 101,
+      "auroc_baseline": 0.5572062686837576,
+      "auroc_proposed": 0.5280369598695533,
+      "delta_auroc": -0.02916930881420421,
+      "gamma_evaluations": {
+        "gamma_0.05": {
+          "threshold_prop": 0.35945464597792604,
+          "cost_base": 0.9433333333333334,
+          "cost_prop": 0.85,
+          "delta_v": 0.09333333333333338,
+          "harm_base": 0.0,
+          "harm_prop": 0.05263157894736842,
+          "satisfied_base": true,
+          "satisfied_prop": false
+        },
+        "gamma_0.1": {
+          "threshold_prop": 0.3634481554117559,
+          "cost_base": 0.8316666666666667,
+          "cost_prop": 0.8333333333333334,
+          "delta_v": -0.0016666666666667052,
+          "harm_base": 0.05263157894736842,
+          "harm_prop": 0.05263157894736842,
+          "satisfied_base": true,
+          "satisfied_prop": true
+        },
+        "gamma_0.15": {
+          "threshold_prop": 0.3634481554117559,
+          "cost_base": 0.8316666666666667,
+          "cost_prop": 0.8333333333333334,
+          "delta_v": -0.0016666666666667052,
+          "harm_base": 0.05263157894736842,
+          "harm_prop": 0.05263157894736842,
+          "satisfied_base": true,
+          "satisfied_prop": true
+        },
+        "gamma_0.2": {
+          "threshold_prop": 0.4739098958250017,
+          "cost_base": 0.675,
+          "cost_prop": 0.585,
+          "delta_v": 0.09000000000000008,
+          "harm_base": 0.2631578947368421,
+          "harm_prop": 0.3157894736842105,
+          "satisfied_base": false,
+          "satisfied_prop": false
+        }
+      }
+    },
+    {
+      "seed": 202,
+      "auroc_baseline": 0.5728267127230857,
+      "auroc_proposed": 0.5704416481618554,
+      "delta_auroc": -0.0023850645612303323,
+      "gamma_evaluations": {
+        "gamma_0.05": {
+          "threshold_prop": 0.31873852019198856,
+          "cost_base": 0.9583333333333334,
+          "cost_prop": 0.97,
+          "delta_v": -0.011666666666666603,
+          "harm_base": 0.0,
+          "harm_prop": 0.0,
+          "satisfied_base": true,
+          "satisfied_prop": true
+        },
+        "gamma_0.1": {
+          "threshold_prop": 0.4435517605790065,
+          "cost_base": 0.7633333333333333,
+          "cost_prop": 0.7433333333333333,
+          "delta_v": 0.020000000000000018,
+          "harm_base": 0.09523809523809523,
+          "harm_prop": 0.19047619047619047,
+          "satisfied_base": true,
+          "satisfied_prop": false
+        },
+        "gamma_0.15": {
+          "threshold_prop": 0.4647993479363838,
+          "cost_base": 0.7,
+          "cost_prop": 0.7216666666666667,
+          "delta_v": -0.021666666666666723,
+          "harm_base": 0.23809523809523808,
+          "harm_prop": 0.19047619047619047,
+          "satisfied_base": false,
+          "satisfied_prop": false
+        },
+        "gamma_0.2": {
+          "threshold_prop": 0.4647993479363838,
+          "cost_base": 0.7,
+          "cost_prop": 0.7216666666666667,
+          "delta_v": -0.021666666666666723,
+          "harm_base": 0.23809523809523808,
+          "harm_prop": 0.19047619047619047,
+          "satisfied_base": false,
+          "satisfied_prop": true
+        }
+      }
+    },
+    {
+      "seed": 303,
+      "auroc_baseline": 0.5800277820651335,
+      "auroc_proposed": 0.5982404692082112,
+      "delta_auroc": 0.018212687143077666,
+      "gamma_evaluations": {
+        "gamma_0.05": {
+          "threshold_prop": 0.40115276669270306,
+          "cost_base": 0.7466666666666667,
+          "cost_prop": 0.74,
+          "delta_v": 0.00666666666666671,
+          "harm_base": 0.0,
+          "harm_prop": 0.09090909090909091,
+          "satisfied_base": true,
+          "satisfied_prop": false
+        },
+        "gamma_0.1": {
+          "threshold_prop": 0.40257651183371673,
+          "cost_base": 0.7333333333333333,
+          "cost_prop": 0.73,
+          "delta_v": 0.0033333333333332993,
+          "harm_base": 0.0,
+          "harm_prop": 0.09090909090909091,
+          "satisfied_base": true,
+          "satisfied_prop": true
+        },
+        "gamma_0.15": {
+          "threshold_prop": 0.40257651183371673,
+          "cost_base": 0.7333333333333333,
+          "cost_prop": 0.73,
+          "delta_v": 0.0033333333333332993,
+          "harm_base": 0.0,
+          "harm_prop": 0.09090909090909091,
+          "satisfied_base": true,
+          "satisfied_prop": true
+        },
+        "gamma_0.2": {
+          "threshold_prop": 0.41201883984859283,
+          "cost_base": 0.7333333333333333,
+          "cost_prop": 0.71,
+          "delta_v": 0.023333333333333317,
+          "harm_base": 0.0,
+          "harm_prop": 0.09090909090909091,
+          "satisfied_base": true,
+          "satisfied_prop": true
+        }
+      }
+    },
+    {
+      "seed": 404,
+      "auroc_baseline": 0.5701742890839995,
+      "auroc_proposed": 0.636613812082296,
+      "delta_auroc": 0.06643952299829647,
+      "gamma_evaluations": {
+        "gamma_0.05": {
+          "threshold_prop": 0.24249196384683447,
+          "cost_base": 0.96,
+          "cost_prop": 0.9866666666666667,
+          "delta_v": -0.026666666666666727,
+          "harm_base": 0.0,
+          "harm_prop": 0.0,
+          "satisfied_base": true,
+          "satisfied_prop": true
+        },
+        "gamma_0.1": {
+          "threshold_prop": 0.31954667217307675,
+          "cost_base": 0.8616666666666667,
+          "cost_prop": 0.8816666666666667,
+          "delta_v": -0.020000000000000018,
+          "harm_base": 0.0,
+          "harm_prop": 0.0,
+          "satisfied_base": true,
+          "satisfied_prop": true
+        },
+        "gamma_0.15": {
+          "threshold_prop": 0.35272504013689715,
+          "cost_base": 0.8033333333333333,
+          "cost_prop": 0.8266666666666667,
+          "delta_v": -0.023333333333333317,
+          "harm_base": 0.07692307692307693,
+          "harm_prop": 0.0,
+          "satisfied_base": true,
+          "satisfied_prop": true
+        },
+        "gamma_0.2": {
+          "threshold_prop": 0.4186771799978473,
+          "cost_base": 0.75,
+          "cost_prop": 0.7833333333333333,
+          "delta_v": -0.033333333333333326,
+          "harm_base": 0.15384615384615385,
+          "harm_prop": 0.07692307692307693,
+          "satisfied_base": true,
+          "satisfied_prop": true
+        }
+      }
+    }
+  ],
+  "threshold_stability": {
+    "0.05": {
+      "mean": 0.3221285081846573,
+      "std": 0.054958211611941865,
+      "cv_percent": 17.06095812989695,
+      "min": 0.24249196384683447,
+      "max": 0.40115276669270306,
+      "mean_delta_v": 0.016000000000000014
+    },
+    "0.1": {
+      "mean": 0.36856270568253685,
+      "std": 0.04943681693058325,
+      "cv_percent": 13.413406952743934,
+      "min": 0.31369042841512823,
+      "max": 0.4435517605790065,
+      "mean_delta_v": -0.000333333333333341
+    },
+    "0.15": {
+      "mean": 0.3804207023707079,
+      "std": 0.049986368444072886,
+      "cv_percent": 13.13975996011562,
+      "min": 0.3185544565347857,
+      "max": 0.4647993479363838,
+      "mean_delta_v": -0.010666666666666668
+    },
+    "0.2": {
+      "mean": 0.4175919440285223,
+      "std": 0.055210346556876545,
+      "cv_percent": 13.221123162039081,
+      "min": 0.3185544565347857,
+      "max": 0.4739098958250017,
+      "mean_delta_v": 0.00966666666666669
+    }
+  },
+  "delta_auroc_summary": {
+    "mean": 0.0081559321808645,
+    "std": 0.03292898603581915,
+    "all_seeds": [
+      -0.012318175861617098,
+      -0.02916930881420421,
+      -0.0023850645612303323,
+      0.018212687143077666,
+      0.06643952299829647
+    ]
+  }
+}

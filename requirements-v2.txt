@@ -1,0 +1,5 @@
+# Install a matching torch/torchvision build for the target device first.
+-r requirements.txt
+torch>=2.1
+Pillow
+pyarrow>=19,<20  # Compatible with the legacy NumPy 1.x environment.
