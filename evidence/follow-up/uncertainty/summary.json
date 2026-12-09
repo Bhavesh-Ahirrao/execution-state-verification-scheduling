@@ -1,0 +1,28 @@
+{
+  "source_sha256": "51005786381d3e35222227e4b709723c6b58fb496ce0f39460ae7f5f36a192c7",
+  "input_sha256": {
+    "development": "eced7c7a12a8163519fb6adf7aa223953b31abdcb35b84d4a096a5587510fa7f",
+    "independent": "14f59ca600ee2e4a301922b5ddc06981300b70f5eef60a3f08b2125771ce3884",
+    "shifted": "28bed0f4b67e6ef824cab17a3bf3dfcbb767c13a331699a27614a0bd1b8dfe62"
+  },
+  "predictions_sha256": "8c3ba96e34d267ae76796b1e67faa4f1c9734b6d9d0a1e162fe925723afd5018",
+  "bootstrap_draws": 50,
+  "requested_draws": 50,
+  "distance_cutoff": 51.19340731049409,
+  "method": "90% central resampling interval with separate training and calibration input bootstraps",
+  "scope": "Exploratory score stability, not predictive coverage or a safety guarantee.",
+  "campaigns": {
+    "CIFAR10-SCALED-TEST": {
+      "rows": 2800,
+      "groups": 350,
+      "median_probability_width": 0.033163869449303635,
+      "weighted_flag_rate": 0.01903628792385485
+    },
+    "CIFAR100-PAIRED-CPU": {
+      "rows": 600,
+      "groups": 150,
+      "median_probability_width": 0.03362417281239264,
+      "weighted_flag_rate": 0.022765598650927487
+    }
+  }
+}

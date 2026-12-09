@@ -34,3 +34,8 @@ frontend/dist/
 # Test caches & backup archives
 .pytest_cache/
 project_commit_03b911e.zip
+
+# Laptop validation outputs and generated checkpoint manifest
+/artifacts_v2/
+/configs/v2/checkpoints.local.json
+/models/resnet18_cifar10.pth.lock

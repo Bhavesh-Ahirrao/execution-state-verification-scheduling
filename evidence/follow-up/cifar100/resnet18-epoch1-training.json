@@ -1,0 +1,15 @@
+{
+  "resnet18": {
+    "sha256": "88b187ae16a9ea2389104cd5c6192ab6324d678f9283ae2cf13a93fb2c2e2872",
+    "preprocessing": "cifar100_mean_05071_04867_04408_std_02675_02565_02761",
+    "validation_accuracy": 0.13671875,
+    "epochs": 1,
+    "seed": 42,
+    "training_rows": 3072,
+    "validation_rows": 1024,
+    "batch_size": 48,
+    "training_parquet_sha256": "694865d6b990e234804f01268586c41e88bcbbb75e20858432c05ad4081aca23",
+    "initialization": "torchvision:ResNet18_Weights.IMAGENET1K_V1:center_crop_7x7_stem_to_3x3",
+    "imagenet_initialization_sha256": "f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec"
+  }
+}

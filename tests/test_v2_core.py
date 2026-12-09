@@ -50,7 +50,7 @@ def test_repeated_nested_and_cleanup():
     with pytest.raises(ValueError): run(m,(x,),modules=['shared'],fault=Fault(Site('shared',4),0,0,0))
     assert not m.shared._forward_hooks
 
-@pytest.mark.parametrize('name',['resnet18','mobilenet_v3_small','densenet121','mlp','lstm','gru','text_lstm','audio_cnn','tiny_transformer','vit_tiny'])
+@pytest.mark.parametrize('name',['resnet18','mobilenet_v3_small','densenet121','mlp','lstm','gru','text_lstm','audio_cnn','audio_spectral_cnn','tiny_transformer','vit_tiny'])
 def test_model_smoke(name):
     a=build(name,synthetic=True); x=torch.zeros((1,*a.shape),dtype=torch.long if a.modality=='text' else torch.float32)
     r=profile(a,[(0,x,0)],'test','synthetic',injections=2,recovery=True)
@@ -219,3 +219,25 @@ def test_precision_fault_sampling_obeys_bit_width_and_int8_contract():
         fault, weight = sample_fault(site, torch.zeros(1, 3, dtype=dtype), rng,
                                      'exponent_enriched', dtype=dtype)
         assert 0 <= fault.bit < 16 and weight > 0
+
+
+@pytest.mark.parametrize(('dtype', 'name'), [
+    (torch.float16, 'float16'), (torch.bfloat16, 'bfloat16'),
+])
+def test_mixed_precision_campaign_faults_target_native_dtype(dtype, name):
+    adapter = build('mlp', synthetic=True)
+    sample = (0, torch.ones(1, 16), 0)
+    rows = profile(adapter, [sample], 'precision', 'synthetic', injections=4,
+                   activation_dtype=dtype, recovery=True)
+    assert len(rows) == 4
+    assert all(row['activation_dtype'] == name for row in rows)
+    assert all(0 <= row['bit_pos'] < 16 and row['recovered'] for row in rows)
+
+
+def test_deit_adapter_uses_canonical_imagenet_shape():
+    pytest.importorskip('timm')
+    adapter = build('deit_tiny_patch16_224', classes=1000, synthetic=True)
+    assert adapter.shape == (3, 224, 224)
+    result = profile(adapter, [(0, torch.zeros(1, *adapter.shape), 0)],
+                     'deit', 'synthetic', injections=1, recovery=True)
+    assert result[0]['recovered']

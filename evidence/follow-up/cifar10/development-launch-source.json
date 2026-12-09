@@ -1,0 +1,19 @@
+{
+  "git_commit": "8f94496",
+  "source_sha256": {
+    "src/v2/__init__.py": "ed61bac4deff20d2f813e8884c9ab4b0d32335d7a8ed8ca3945285f647e37fe9",
+    "src/v2/sensitivity.py": "cb73bea9b0aa5aff4a98d5652bb834a41f602c992dcd43b9f4a1eec0f9e7a8b9",
+    "src/v2/instrumentation.py": "27df920b258ae818df34c3fcc59db87bcd2bdd98983ed28d0d7d21697aefb359",
+    "src/v2/adapters.py": "ea4d1e25429051ab9007b8da3705eb88a0d1115ff8cd3ddbb9a211a9bafddb91",
+    "src/v2/faults.py": "64cf1a2e74ab062bf50a2eb5285c4a9404bcd92d3f63fc32b28005dd1d99e7b4",
+    "src/v2/campaign.py": "f9294bd4131f3dbc1ff84c6eceabe2376cf9623813fcb09aa27c1089fe2fc450",
+    "src/v2/features.py": "fa5a094698d4aa22a82d7e7212f764debacff3f0a506ccba9dfa0b8286b3650f",
+    "src/v2/recovery.py": "a5ae7210e302d53770f95659cd4c75cda9f5e0aa1b4c47ec5d0a548af5da08a4",
+    "src/v2/risk.py": "3f6646b9e481683c9768131c04c8a68c53c7c7958dde59f9dc3f7a02f369458e",
+    "src/v2/metrics.py": "9a5c36b7b5b66cadb0bf4ad093fe96f3fdb6d6cc9dc3e0a3e96865d9db820942",
+    "src/v2/validation.py": "068711c1f2b8893b528b17e0b8fa7e8fdb6c8ae429ff08a7296ca36a1f720ad9",
+    "src/v2/datasets.py": "cafccf799691a187fa1cc613ac8672c6ff1b95e56b0b6d2736f48bc207a530bd",
+    "experiments/run_v2.py": "b1aea05eabfb30fdb26495bc86bd82f1cd2c5597d4ad26e2914588ee4ea3ac33"
+  },
+  "note": "The original development manifest captured source hashes at serialization. A branch edit in a module after the development launch changed that module hash. This launch tree records the upstream files loaded by the development runner."
+}

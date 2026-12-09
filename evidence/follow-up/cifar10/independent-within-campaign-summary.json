@@ -1,0 +1,322 @@
+{
+  "cifar10:test": {
+    "split_counts": {
+      "train": {
+        "rows": 2800,
+        "harms": 194
+      },
+      "calibration": {
+        "rows": 832,
+        "harms": 50
+      },
+      "validation": {
+        "rows": 848,
+        "harms": 63
+      },
+      "test": {
+        "rows": 1120,
+        "harms": 62
+      }
+    },
+    "static:logistic": {
+      "status": "evaluated",
+      "metrics": {
+        "auroc": 0.6641910879164994,
+        "auprc": 0.039816595043352325,
+        "brier": 0.023458200779475653
+      },
+      "threshold": 0.0004655437987100362,
+      "fallback_verify_all": false,
+      "policy": {
+        "residual_harm": 0.07547169811320754,
+        "harm_events": 62,
+        "missed_harms": 4,
+        "verification_rate": 0.7839285714285714,
+        "weighted_cost_fraction": 0.5867256041168123
+      },
+      "offline_oracle": false,
+      "cost_measure": "replay_ms",
+      "timing_assumption": "offline timing, not deployable online cost prediction"
+    },
+    "static:boosting": {
+      "status": "evaluated",
+      "metrics": {
+        "auroc": 0.6504338696229504,
+        "auprc": 0.03503086502114605,
+        "brier": 0.023459092900279303
+      },
+      "threshold": 0.0005869053562257697,
+      "fallback_verify_all": false,
+      "policy": {
+        "residual_harm": 0.07547169811320754,
+        "harm_events": 62,
+        "missed_harms": 4,
+        "verification_rate": 0.75,
+        "weighted_cost_fraction": 0.5725657328851683
+      },
+      "offline_oracle": false,
+      "cost_measure": "replay_ms",
+      "timing_assumption": "offline timing, not deployable online cost prediction"
+    },
+    "static:forest": {
+      "status": "evaluated",
+      "metrics": {
+        "auroc": 0.6504338696229504,
+        "auprc": 0.03503086502114605,
+        "brier": 0.023453062891653866
+      },
+      "threshold": 0.000629125927263674,
+      "fallback_verify_all": false,
+      "policy": {
+        "residual_harm": 0.07547169811320754,
+        "harm_events": 62,
+        "missed_harms": 4,
+        "verification_rate": 0.7303571428571428,
+        "weighted_cost_fraction": 0.539321814642135
+      },
+      "offline_oracle": false,
+      "cost_measure": "replay_ms",
+      "timing_assumption": "offline timing, not deployable online cost prediction"
+    },
+    "state:logistic": {
+      "status": "evaluated",
+      "metrics": {
+        "auroc": 0.6314835054548021,
+        "auprc": 0.03257358846734556,
+        "brier": 0.02391127703349269
+      },
+      "threshold": 0.0005040643644161939,
+      "fallback_verify_all": false,
+      "policy": {
+        "residual_harm": 0.07547169811320754,
+        "harm_events": 62,
+        "missed_harms": 4,
+        "verification_rate": 0.7455357142857143,
+        "weighted_cost_fraction": 0.5746355142920299
+      },
+      "offline_oracle": false,
+      "cost_measure": "replay_ms",
+      "timing_assumption": "offline timing, not deployable online cost prediction"
+    },
+    "state:boosting": {
+      "status": "evaluated",
+      "metrics": {
+        "auroc": 0.5950115470639357,
+        "auprc": 0.0304832440797863,
+        "brier": 0.023537900371100182
+      },
+      "threshold": 0.0007359729008078957,
+      "fallback_verify_all": false,
+      "policy": {
+        "residual_harm": 0.03773584905660377,
+        "harm_events": 62,
+        "missed_harms": 2,
+        "verification_rate": 0.8142857142857143,
+        "weighted_cost_fraction": 0.646504725120233
+      },
+      "offline_oracle": false,
+      "cost_measure": "replay_ms",
+      "timing_assumption": "offline timing, not deployable online cost prediction"
+    },
+    "state:forest": {
+      "status": "evaluated",
+      "metrics": {
+        "auroc": 0.6094293853476913,
+        "auprc": 0.03434161078633974,
+        "brier": 0.02351817468784054
+      },
+      "threshold": 0.0008551484140107367,
+      "fallback_verify_all": false,
+      "policy": {
+        "residual_harm": 0.1320754716981132,
+        "harm_events": 62,
+        "missed_harms": 7,
+        "verification_rate": 0.7044642857142858,
+        "weighted_cost_fraction": 0.5063144608889597
+      },
+      "offline_oracle": false,
+      "cost_measure": "replay_ms",
+      "timing_assumption": "offline timing, not deployable online cost prediction"
+    },
+    "pre_injection:logistic": {
+      "status": "evaluated",
+      "metrics": {
+        "auroc": 0.6401162316206477,
+        "auprc": 0.03287016248400441,
+        "brier": 0.023617146550181604
+      },
+      "threshold": 0.0005054325735350838,
+      "fallback_verify_all": false,
+      "policy": {
+        "residual_harm": 0.07547169811320754,
+        "harm_events": 62,
+        "missed_harms": 4,
+        "verification_rate": 0.75,
+        "weighted_cost_fraction": 0.5919531791892867
+      },
+      "offline_oracle": false,
+      "cost_measure": "replay_ms",
+      "timing_assumption": "offline timing, not deployable online cost prediction"
+    },
+    "pre_injection:boosting": {
+      "status": "evaluated",
+      "metrics": {
+        "auroc": 0.5976600928176601,
+        "auprc": 0.03017077492364422,
+        "brier": 0.023538362271623342
+      },
+      "threshold": 0.0007298906495443277,
+      "fallback_verify_all": false,
+      "policy": {
+        "residual_harm": 0.03773584905660377,
+        "harm_events": 62,
+        "missed_harms": 2,
+        "verification_rate": 0.8133928571428571,
+        "weighted_cost_fraction": 0.648882302871498
+      },
+      "offline_oracle": false,
+      "cost_measure": "replay_ms",
+      "timing_assumption": "offline timing, not deployable online cost prediction"
+    },
+    "pre_injection:forest": {
+      "status": "evaluated",
+      "metrics": {
+        "auroc": 0.6110467463086893,
+        "auprc": 0.03489969010976213,
+        "brier": 0.02352216706234052
+      },
+      "threshold": 0.0008058926360128536,
+      "fallback_verify_all": false,
+      "policy": {
+        "residual_harm": 0.09433962264150944,
+        "harm_events": 62,
+        "missed_harms": 5,
+        "verification_rate": 0.7473214285714286,
+        "weighted_cost_fraction": 0.5590561296123432
+      },
+      "offline_oracle": false,
+      "cost_measure": "replay_ms",
+      "timing_assumption": "offline timing, not deployable online cost prediction"
+    },
+    "offline_oracle:logistic": {
+      "status": "evaluated",
+      "metrics": {
+        "auroc": 0.6847003608595339,
+        "auprc": 0.060770244519642524,
+        "brier": 0.023387034269677583
+      },
+      "threshold": 0.000423868302658962,
+      "fallback_verify_all": false,
+      "policy": {
+        "residual_harm": 0.07547169811320754,
+        "harm_events": 62,
+        "missed_harms": 4,
+        "verification_rate": 0.7651785714285714,
+        "weighted_cost_fraction": 0.5660803110626822
+      },
+      "offline_oracle": true,
+      "cost_measure": "replay_ms",
+      "timing_assumption": "offline timing, not deployable online cost prediction"
+    },
+    "offline_oracle:boosting": {
+      "status": "evaluated",
+      "metrics": {
+        "auroc": 0.5668177416722178,
+        "auprc": 0.04496406003212808,
+        "brier": 0.023583040268089345
+      },
+      "threshold": 0.00038960836506161435,
+      "fallback_verify_all": false,
+      "policy": {
+        "residual_harm": 0.018867924528301886,
+        "harm_events": 62,
+        "missed_harms": 1,
+        "verification_rate": 0.9116071428571428,
+        "weighted_cost_fraction": 0.8157790138602028
+      },
+      "offline_oracle": true,
+      "cost_measure": "replay_ms",
+      "timing_assumption": "offline timing, not deployable online cost prediction"
+    },
+    "offline_oracle:forest": {
+      "status": "evaluated",
+      "metrics": {
+        "auroc": 0.6008573171108298,
+        "auprc": 0.04315683813962412,
+        "brier": 0.02353424348916574
+      },
+      "threshold": 0.0004806600816293375,
+      "fallback_verify_all": false,
+      "policy": {
+        "residual_harm": 0.03773584905660377,
+        "harm_events": 62,
+        "missed_harms": 2,
+        "verification_rate": 0.8910714285714286,
+        "weighted_cost_fraction": 0.783748779559265
+      },
+      "offline_oracle": true,
+      "cost_measure": "replay_ms",
+      "timing_assumption": "offline timing, not deployable online cost prediction"
+    },
+    "offline_all:logistic": {
+      "status": "evaluated",
+      "metrics": {
+        "auroc": 0.6724121673188314,
+        "auprc": 0.042824563553892914,
+        "brier": 0.023774613242589854
+      },
+      "threshold": 0.00044591205252667395,
+      "fallback_verify_all": false,
+      "policy": {
+        "residual_harm": 0.07547169811320754,
+        "harm_events": 62,
+        "missed_harms": 4,
+        "verification_rate": 0.7508928571428571,
+        "weighted_cost_fraction": 0.589777434443016
+      },
+      "offline_oracle": true,
+      "cost_measure": "replay_ms",
+      "timing_assumption": "offline timing, not deployable online cost prediction"
+    },
+    "offline_all:boosting": {
+      "status": "evaluated",
+      "metrics": {
+        "auroc": 0.5765103272881273,
+        "auprc": 0.031122905548228438,
+        "brier": 0.02356576375392745
+      },
+      "threshold": 0.0006936469288131945,
+      "fallback_verify_all": false,
+      "policy": {
+        "residual_harm": 0.05660377358490566,
+        "harm_events": 62,
+        "missed_harms": 3,
+        "verification_rate": 0.8223214285714285,
+        "weighted_cost_fraction": 0.6648660408819368
+      },
+      "offline_oracle": true,
+      "cost_measure": "replay_ms",
+      "timing_assumption": "offline timing, not deployable online cost prediction"
+    },
+    "offline_all:forest": {
+      "status": "evaluated",
+      "metrics": {
+        "auroc": 0.6186708965462479,
+        "auprc": 0.03985190069490477,
+        "brier": 0.02351621784677408
+      },
+      "threshold": 0.0008151823722849768,
+      "fallback_verify_all": false,
+      "policy": {
+        "residual_harm": 0.11320754716981132,
+        "harm_events": 62,
+        "missed_harms": 6,
+        "verification_rate": 0.7482142857142857,
+        "weighted_cost_fraction": 0.5493603084683856
+      },
+      "offline_oracle": true,
+      "cost_measure": "replay_ms",
+      "timing_assumption": "offline timing, not deployable online cost prediction"
+    }
+  }
+}

@@ -1,0 +1,347 @@
+{
+  "development_campaign": "CIFAR10-SCALED-DEV",
+  "test_campaign": "V2-CIFAR100-MOBILE-PILOT",
+  "test_groups": 200,
+  "test_rows": 800,
+  "harm_events": 87,
+  "target_gamma": 0.1,
+  "synthetic": false,
+  "scores": {
+    "static:logistic": {
+      "metrics": {
+        "auroc": 0.5897931793614819,
+        "auprc": 0.062267034678722286,
+        "brier": 0.047345378776094835
+      },
+      "policy": {
+        "residual_harm": 0.15857605177993528,
+        "harm_events": 87,
+        "missed_harms": 13,
+        "verification_rate": 0.735,
+        "weighted_cost_fraction": 0.7420500403551251
+      },
+      "cluster_ci": {
+        "lower": 0.07437212823725982,
+        "upper": 0.24326777272321828,
+        "valid": 200,
+        "requested": 200
+      },
+      "fallback_verify_all": false
+    },
+    "static:boosting": {
+      "metrics": {
+        "auroc": 0.5782909256455172,
+        "auprc": 0.05944064610069852,
+        "brier": 0.04735582568279289
+      },
+      "policy": {
+        "residual_harm": 0.0,
+        "harm_events": 87,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      },
+      "cluster_ci": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid": 200,
+        "requested": 200
+      },
+      "fallback_verify_all": false
+    },
+    "static:forest": {
+      "metrics": {
+        "auroc": 0.5782909256455172,
+        "auprc": 0.05944064610069852,
+        "brier": 0.04736819783833352
+      },
+      "policy": {
+        "residual_harm": 0.0,
+        "harm_events": 87,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      },
+      "cluster_ci": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid": 200,
+        "requested": 200
+      },
+      "fallback_verify_all": false
+    },
+    "state:logistic": {
+      "metrics": {
+        "auroc": 0.5200294264158165,
+        "auprc": 0.05851701445507271,
+        "brier": 0.04745876723492019
+      },
+      "policy": {
+        "residual_harm": 0.042071197411003236,
+        "harm_events": 87,
+        "missed_harms": 4,
+        "verification_rate": 0.9675,
+        "weighted_cost_fraction": 0.9774011299435028
+      },
+      "cluster_ci": {
+        "lower": 0.0034364737274220035,
+        "upper": 0.08417508417508418,
+        "valid": 200,
+        "requested": 200
+      },
+      "fallback_verify_all": false
+    },
+    "state:boosting": {
+      "metrics": {
+        "auroc": 0.5245462053009335,
+        "auprc": 0.062397528831931406,
+        "brier": 0.047430655769003065
+      },
+      "policy": {
+        "residual_harm": 0.016181229773462782,
+        "harm_events": 87,
+        "missed_harms": 2,
+        "verification_rate": 0.98125,
+        "weighted_cost_fraction": 0.9835351089588378
+      },
+      "cluster_ci": {
+        "lower": 0.0,
+        "upper": 0.04181196503781532,
+        "valid": 200,
+        "requested": 200
+      },
+      "fallback_verify_all": false
+    },
+    "state:forest": {
+      "metrics": {
+        "auroc": 0.5477629436092665,
+        "auprc": 0.06705694564300725,
+        "brier": 0.04737674250587378
+      },
+      "policy": {
+        "residual_harm": 0.016181229773462782,
+        "harm_events": 87,
+        "missed_harms": 2,
+        "verification_rate": 0.97375,
+        "weighted_cost_fraction": 0.9709443099273608
+      },
+      "cluster_ci": {
+        "lower": 0.0,
+        "upper": 0.04159921473874963,
+        "valid": 200,
+        "requested": 200
+      },
+      "fallback_verify_all": false
+    },
+    "pre_injection:logistic": {
+      "metrics": {
+        "auroc": 0.5417105148853019,
+        "auprc": 0.05812691516160279,
+        "brier": 0.04745906112708668
+      },
+      "policy": {
+        "residual_harm": 0.02912621359223301,
+        "harm_events": 87,
+        "missed_harms": 3,
+        "verification_rate": 0.96625,
+        "weighted_cost_fraction": 0.9741727199354318
+      },
+      "cluster_ci": {
+        "lower": 0.0,
+        "upper": 0.06584608254616274,
+        "valid": 200,
+        "requested": 200
+      },
+      "fallback_verify_all": false
+    },
+    "pre_injection:boosting": {
+      "metrics": {
+        "auroc": 0.532718193684317,
+        "auprc": 0.06420782578515964,
+        "brier": 0.047414277882261595
+      },
+      "policy": {
+        "residual_harm": 0.016181229773462782,
+        "harm_events": 87,
+        "missed_harms": 2,
+        "verification_rate": 0.9725,
+        "weighted_cost_fraction": 0.9764326069410815
+      },
+      "cluster_ci": {
+        "lower": 0.0,
+        "upper": 0.04181196503781532,
+        "valid": 200,
+        "requested": 200
+      },
+      "fallback_verify_all": false
+    },
+    "pre_injection:forest": {
+      "metrics": {
+        "auroc": 0.5489939926565918,
+        "auprc": 0.06805108548264194,
+        "brier": 0.047405454295634496
+      },
+      "policy": {
+        "residual_harm": 0.025889967637540454,
+        "harm_events": 87,
+        "missed_harms": 2,
+        "verification_rate": 0.96125,
+        "weighted_cost_fraction": 0.9602905569007264
+      },
+      "cluster_ci": {
+        "lower": 0.0,
+        "upper": 0.06520141699294794,
+        "valid": 200,
+        "requested": 200
+      },
+      "fallback_verify_all": false
+    },
+    "offline_oracle:logistic": {
+      "metrics": {
+        "auroc": 0.5753645037811186,
+        "auprc": 0.07851573327851491,
+        "brier": 0.04734422285660676
+      },
+      "policy": {
+        "residual_harm": 0.05177993527508091,
+        "harm_events": 87,
+        "missed_harms": 4,
+        "verification_rate": 0.9175,
+        "weighted_cost_fraction": 0.926230831315577
+      },
+      "cluster_ci": {
+        "lower": 0.011758772673334464,
+        "upper": 0.09060957910014514,
+        "valid": 200,
+        "requested": 200
+      },
+      "fallback_verify_all": false
+    },
+    "offline_oracle:boosting": {
+      "metrics": {
+        "auroc": 0.6018125396558341,
+        "auprc": 0.07377424464326479,
+        "brier": 0.047291146454259574
+      },
+      "policy": {
+        "residual_harm": 0.06472491909385113,
+        "harm_events": 87,
+        "missed_harms": 5,
+        "verification_rate": 0.88375,
+        "weighted_cost_fraction": 0.8902340597255851
+      },
+      "cluster_ci": {
+        "lower": 0.022107247635489376,
+        "upper": 0.11181322872398387,
+        "valid": 200,
+        "requested": 200
+      },
+      "fallback_verify_all": false
+    },
+    "offline_oracle:forest": {
+      "metrics": {
+        "auroc": 0.6014590048021359,
+        "auprc": 0.07569267459709121,
+        "brier": 0.04756542146703946
+      },
+      "policy": {
+        "residual_harm": 0.025889967637540454,
+        "harm_events": 87,
+        "missed_harms": 2,
+        "verification_rate": 0.985,
+        "weighted_cost_fraction": 0.9814366424535916
+      },
+      "cluster_ci": {
+        "lower": 0.0,
+        "upper": 0.07044238726125299,
+        "valid": 200,
+        "requested": 200
+      },
+      "fallback_verify_all": false
+    },
+    "offline_all:logistic": {
+      "metrics": {
+        "auroc": 0.5412833040278782,
+        "auprc": 0.05926089920751523,
+        "brier": 0.04747617459927863
+      },
+      "policy": {
+        "residual_harm": 0.02912621359223301,
+        "harm_events": 87,
+        "missed_harms": 3,
+        "verification_rate": 0.96625,
+        "weighted_cost_fraction": 0.9736884584342211
+      },
+      "cluster_ci": {
+        "lower": 0.0,
+        "upper": 0.06584608254616274,
+        "valid": 200,
+        "requested": 200
+      },
+      "fallback_verify_all": false
+    },
+    "offline_all:boosting": {
+      "metrics": {
+        "auroc": 0.5703677312299384,
+        "auprc": 0.06621037868802285,
+        "brier": 0.047465772944827934
+      },
+      "policy": {
+        "residual_harm": 0.016181229773462782,
+        "harm_events": 87,
+        "missed_harms": 2,
+        "verification_rate": 0.975,
+        "weighted_cost_fraction": 0.9803066989507667
+      },
+      "cluster_ci": {
+        "lower": 0.0,
+        "upper": 0.051070506482091854,
+        "valid": 200,
+        "requested": 200
+      },
+      "fallback_verify_all": false
+    },
+    "offline_all:forest": {
+      "metrics": {
+        "auroc": 0.6056414925658713,
+        "auprc": 0.07582863110759629,
+        "brier": 0.0474678391985645
+      },
+      "policy": {
+        "residual_harm": 0.012944983818770227,
+        "harm_events": 87,
+        "missed_harms": 1,
+        "verification_rate": 0.975,
+        "weighted_cost_fraction": 0.97772397094431
+      },
+      "cluster_ci": {
+        "lower": 0.0,
+        "upper": 0.03967019941430764,
+        "valid": 200,
+        "requested": 200
+      },
+      "fallback_verify_all": false
+    }
+  },
+  "baselines": {
+    "always_verify": {
+      "residual_harm": 0.0,
+      "harm_events": 87,
+      "missed_harms": 0,
+      "verification_rate": 1.0,
+      "weighted_cost_fraction": 1.0
+    },
+    "uniform_random": {
+      "residual_harm": 0.08090614886731391,
+      "harm_events": 87,
+      "missed_harms": 7,
+      "verification_rate": 0.9,
+      "weighted_cost_fraction": 0.9079903147699758
+    }
+  },
+  "transfer_development": {},
+  "notes": "Weighted estimates under defined sampling design; no guarantee. Bootstrap intervals describe observed clusters and can be degenerate at zero misses. No selection on test. Exploratory zero-shot transfer; domain, model and modality shifts may coincide.",
+  "development_dataset": "cifar10:test",
+  "test_dataset": "cifar100:test",
+  "dataset_transfer": true
+}

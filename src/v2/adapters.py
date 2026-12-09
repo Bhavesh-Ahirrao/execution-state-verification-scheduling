@@ -93,6 +93,14 @@ def build(name,classes=10,checkpoint=None,expected_hash=None,device='cpu',synthe
             m=models.densenet121(weights=None,num_classes=classes)
             sites=('features.denseblock1','features.denseblock2','features.denseblock3','features.denseblock4')
         modality,shape='image',(3,32,32)
+    elif name == 'deit_tiny_patch16_224':
+        try:
+            from timm import create_model
+        except ImportError as exc:
+            raise ImportError('Install requirements-vit.txt to enable trained DeiT-Tiny') from exc
+        m = create_model(name + '.fb_in1k', pretrained=False, num_classes=classes)
+        sites = ('patch_embed', 'blocks.2', 'blocks.5', 'blocks.8', 'blocks.11')
+        modality, shape = 'image', (3, 224, 224)
     elif name=='vit_tiny':
         m=TinyVisionTransformer(classes);sites=('patch','encoder');modality,shape='image',(3,32,32)
     elif name=='mlp':
@@ -105,6 +113,14 @@ def build(name,classes=10,checkpoint=None,expected_hash=None,device='cpu',synthe
     elif name=='audio_cnn':
         m=nn.Sequential(nn.Conv1d(1,8,5,padding=2),nn.ReLU(),nn.AdaptiveAvgPool1d(1),nn.Flatten(),nn.Linear(8,classes))
         sites=('0','1'); modality,shape='audio',(1,128)
+    elif name == 'audio_spectral_cnn':
+        m = nn.Sequential(
+            nn.Conv1d(1, 16, 5, padding=2), nn.ReLU(),
+            nn.Conv1d(16, 24, 5, padding=2), nn.ReLU(),
+            nn.AdaptiveAvgPool1d(16), nn.Flatten(), nn.Linear(384, classes),
+        )
+        sites = ('1', '3', '4')
+        modality, shape = 'audio', (1, 128)
     elif name=='tiny_transformer':
         m=TinyTransformer(classes); sites=('proj','encoder'); modality,shape='sequence',(12,16)
     elif name in CUSTOM_REGISTRY:
@@ -122,4 +138,4 @@ def build(name,classes=10,checkpoint=None,expected_hash=None,device='cpu',synthe
         raise FileNotFoundError('Trained checkpoint required; random weights only in explicit synthetic mode')
     return Adapter(name,m.to(device).eval(),modality,shape,classes,sites,digest,synthetic)
 
-REGISTRY=('resnet18','mobilenet_v3_small','densenet121','mlp','lstm','gru','text_lstm','audio_cnn','tiny_transformer','vit_tiny')
+REGISTRY=('resnet18','mobilenet_v3_small','densenet121','mlp','lstm','gru','text_lstm','audio_cnn','tiny_transformer','vit_tiny','audio_spectral_cnn','deit_tiny_patch16_224')

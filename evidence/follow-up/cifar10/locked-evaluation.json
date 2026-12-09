@@ -1,0 +1,149 @@
+{
+  "lock_sha256": "084f3c15503bae46c2b8c1f26c1f01ef97e7e43b490da064a4213fa53653d4a6",
+  "test_sha256": "14f59ca600ee2e4a301922b5ddc06981300b70f5eef60a3f08b2125771ce3884",
+  "campaign": "CIFAR10-SCALED-TEST",
+  "test_counts": {
+    "rows": 5600,
+    "inputs": 350,
+    "harms": 369,
+    "harmful_inputs": 234
+  },
+  "cost_basis": "offline measured replay time; excludes scoring and feature overhead",
+  "interpretation": "Empirical risk and cluster intervals conditional on a frozen policy.",
+  "policies": {
+    "verify_all": {
+      "threshold": null,
+      "overall": {
+        "residual_harm": 0.0,
+        "harm_events": 369,
+        "missed_harms": 0,
+        "verification_rate": 1.0,
+        "weighted_cost_fraction": 1.0
+      },
+      "residual_harm_interval": {
+        "lower": 0.0,
+        "upper": 0.0,
+        "valid": 500,
+        "requested": 500
+      },
+      "by_model": {
+        "mobilenet_v3_small": {
+          "residual_harm": 0.0,
+          "harm_events": 282,
+          "missed_harms": 0,
+          "verification_rate": 1.0,
+          "weighted_cost_fraction": 1.0
+        },
+        "resnet18": {
+          "residual_harm": 0.0,
+          "harm_events": 87,
+          "missed_harms": 0,
+          "verification_rate": 1.0,
+          "weighted_cost_fraction": 1.0
+        }
+      }
+    },
+    "static": {
+      "threshold": 0.017407604268749054,
+      "overall": {
+        "residual_harm": 0.06621519939804364,
+        "harm_events": 369,
+        "missed_harms": 22,
+        "verification_rate": 0.8798214285714285,
+        "weighted_cost_fraction": 0.7937528771910112
+      },
+      "residual_harm_interval": {
+        "lower": 0.043153605867173706,
+        "upper": 0.09481085782921564,
+        "valid": 500,
+        "requested": 500
+      },
+      "by_model": {
+        "mobilenet_v3_small": {
+          "residual_harm": 0.0,
+          "harm_events": 282,
+          "missed_harms": 0,
+          "verification_rate": 1.0,
+          "weighted_cost_fraction": 1.0
+        },
+        "resnet18": {
+          "residual_harm": 0.25287356321839083,
+          "harm_events": 87,
+          "missed_harms": 22,
+          "verification_rate": 0.7596428571428572,
+          "weighted_cost_fraction": 0.7442279847317705
+        }
+      },
+      "metrics": {
+        "auroc": 0.6557068743644026,
+        "auprc": 0.04738853655775829,
+        "brier": 0.029111164716948978
+      },
+      "reliability_bins": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "rows": 5600,
+          "weighted_mass": 1.0,
+          "mean_prediction": 0.03646764684530268,
+          "observed_harm": 0.03021690691646583
+        }
+      ]
+    },
+    "pre_injection": {
+      "threshold": 0.01982766320358032,
+      "overall": {
+        "residual_harm": 0.030097817908201655,
+        "harm_events": 369,
+        "missed_harms": 10,
+        "verification_rate": 0.8483928571428572,
+        "weighted_cost_fraction": 0.7829110893673036
+      },
+      "residual_harm_interval": {
+        "lower": 0.012708487774568627,
+        "upper": 0.05008962429418449,
+        "valid": 500,
+        "requested": 500
+      },
+      "by_model": {
+        "mobilenet_v3_small": {
+          "residual_harm": 0.00815494393476045,
+          "harm_events": 282,
+          "missed_harms": 2,
+          "verification_rate": 0.96,
+          "weighted_cost_fraction": 0.9610332491986237
+        },
+        "resnet18": {
+          "residual_harm": 0.09195402298850575,
+          "harm_events": 87,
+          "missed_harms": 8,
+          "verification_rate": 0.7367857142857143,
+          "weighted_cost_fraction": 0.7401396766556525
+        }
+      },
+      "metrics": {
+        "auroc": 0.6598500786007623,
+        "auprc": 0.05076285191522435,
+        "brier": 0.02908112738405196
+      },
+      "reliability_bins": [
+        {
+          "lower": 0.0,
+          "upper": 0.1,
+          "rows": 5582,
+          "weighted_mass": 0.9971124550952662,
+          "mean_prediction": 0.03573864245233931,
+          "observed_harm": 0.030121992931250712
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "rows": 18,
+          "weighted_mass": 0.0028875449047337546,
+          "mean_prediction": 0.11518111501100443,
+          "observed_harm": 0.06299212598425197
+        }
+      ]
+    }
+  }
+}
