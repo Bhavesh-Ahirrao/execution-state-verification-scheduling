@@ -7,6 +7,9 @@ under `evidence/`; see the [integration verification](docs/V2_INTEGRATION.md)
 for initial runs, the [follow-up report](docs/V2_FOLLOW_UP.md)
 for scaled and cross-modality results, and the [tracker](docs/V2_TRACKER.csv) for milestone status.
 
+
+For an NVIDIA laptop, follow the [GPU handoff](docs/V2_GPU_HANDOFF.md) for pinned inputs, a smoke test, and the resumable full run.
+
 ## Install and verify
 
 Use a matching PyTorch and torchvision build for the target device. Install
