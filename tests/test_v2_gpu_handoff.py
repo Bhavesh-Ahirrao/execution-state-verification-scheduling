@@ -8,7 +8,11 @@ from scripts.run_v2_gpu_handoff import run_stage
 from src.v2.faults import flip
 
 
-def test_input_install_checks_digest_before_publishing(tmp_path):
+def test_input_install_checks_digest_before_publishing(tmp_path, monkeypatch):
+    def reject_hard_link(*args, **kwargs):
+        raise PermissionError('Hard links are unavailable')
+
+    monkeypatch.setattr(os, 'link', reject_hard_link)
     source = tmp_path / 'original'
     source.write_bytes(b'known bytes')
     destination = tmp_path / 'models' / 'checkpoint'

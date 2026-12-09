@@ -7,6 +7,8 @@ import shutil
 import tempfile
 from urllib.request import urlopen
 
+from filelock import FileLock
+
 
 ROOT = Path(__file__).resolve().parents[1]
 RESNET_SHA = 'f656242526b567dbd46857276acbcfcb4ee74a7f8a7ae5e56557b7e8fa5d914a'
@@ -29,20 +31,18 @@ def require_digest(path, expected):
 
 
 def install(path, url, expected):
-    if path.exists():
-        require_digest(path, expected)
-        return
     path.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=path.parent) as directory:
-        temp = Path(directory) / path.name
-        with urlopen(url, timeout=60) as response, temp.open('wb') as stream:
-            shutil.copyfileobj(response, stream)
-        require_digest(temp, expected)
-        # Publish only fully verified bytes and preserve files placed by other runs.
-        try:
-            path.hardlink_to(temp)
-        except FileExistsError:
+    with FileLock(path.with_name(path.name + '.lock')):
+        if path.exists():
             require_digest(path, expected)
+            return
+        with tempfile.TemporaryDirectory(dir=path.parent) as directory:
+            temp = Path(directory) / path.name
+            with urlopen(url, timeout=60) as response, temp.open('wb') as stream:
+                shutil.copyfileobj(response, stream)
+            require_digest(temp, expected)
+            # Same-volume rename publishes only verified bytes without a hard link.
+            temp.replace(path)
 
 
 def main():

@@ -42,6 +42,12 @@ ranking on CUDA. Use a new output directory such as
 `artifacts_v2/laptop-smoke-fixed` after updating because each run is pinned
 to the source that launched it.
 
+For the Windows installer retry, use the same Python environment and a
+new smoke output directory after updating the checkout. The installer
+publishes verified files with a same-volume rename and an installer
+lock, so it works without hard-link support. Keep the earlier completed
+full run with its original commit and manifest.
+
 ## Full evidence run
 
 ```text
