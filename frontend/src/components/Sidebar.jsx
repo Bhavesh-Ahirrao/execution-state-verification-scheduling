@@ -32,6 +32,7 @@ export default function Sidebar({
     { id: 'simulator', label: 'Fault Simulator', icon: Activity, badge: 'Live SEU' },
     { id: 'pareto', label: 'Policy Scheduler', icon: TrendingDown, badge: 'Budget' },
     { id: 'benchmarks', label: 'Empirical Benchmarks', icon: BarChart3, badge: 'Audited' },
+    { id: 'v2', label: 'Version 2 Evidence', icon: BarChart3 },
     { id: 'calculator', label: 'Edge Savings Calculator', icon: Zap, badge: 'Hardware' },
   ];
 
@@ -82,17 +83,17 @@ export default function Sidebar({
       {/* 3. SIDEBAR FOOTER (CONTROLS & SETTINGS) */}
       <div className="sidebar-footer">
         {/* Model Spec Card */}
-        <div className="sidebar-model-card">
+        {activeTab !== 'v2' && <div className="sidebar-model-card">
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 800, color: '#059669', textTransform: 'uppercase' }}>
             <ShieldCheck size={14} /> ResNet-18 Active
           </div>
           <div style={{ fontSize: '12.5px', color: 'var(--text-muted)', marginTop: '3px' }}>
             CIFAR-10 ({current.cleanAccuracy}% Clean Accuracy)
           </div>
-        </div>
+        </div>}
 
         {/* Dataset Switcher */}
-        <div style={{ marginBottom: '10px' }}>
+        {activeTab !== 'v2' && <div style={{ marginBottom: '10px' }}>
           <div style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-dim)', textTransform: 'uppercase', marginBottom: '6px' }}>
             Dataset Scope
           </div>
@@ -110,7 +111,7 @@ export default function Sidebar({
               4K Multi-Seed
             </button>
           </div>
-        </div>
+        </div>}
 
         {/* Action Controls: Theme & Fullscreen */}
         <div style={{ display: 'flex', gap: '8px' }}>

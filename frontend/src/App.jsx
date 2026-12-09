@@ -4,6 +4,7 @@ import Sidebar from './components/Sidebar';
 import SimulatorTab from './components/SimulatorTab';
 import ParetoTab from './components/ParetoTab';
 import BenchmarksTab from './components/BenchmarksTab';
+import V2EvidenceTab from './components/V2EvidenceTab';
 import CalculatorTab from './components/CalculatorTab';
 import { benchmarkDatasets } from './data/benchmarkData';
 import { ShieldCheck, Cpu, ArrowLeft } from 'lucide-react';
@@ -54,6 +55,7 @@ export default function App() {
       case 'simulator': return 'Hardware SEU Fault Simulator';
       case 'pareto': return 'Policy & Budget Scheduler';
       case 'benchmarks': return 'Empirical Benchmarks';
+      case 'v2': return 'Version 2 Evidence';
       case 'calculator': return 'Edge Savings Calculator';
       default: return 'Dashboard';
     }
@@ -111,14 +113,14 @@ export default function App() {
             </span>
           </div>
 
-          <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
+          {activeTab !== 'v2' && <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
             <span className="badge badge-success" style={{ fontSize: '11px', padding: '4px 10px' }}>
               <ShieldCheck size={13} /> CIFAR-10 ({currentDataset.cleanAccuracy}% Acc)
             </span>
             <span className="badge" style={{ fontSize: '11px', padding: '4px 10px', background: '#f5f3ff', color: '#6d28d9', borderColor: '#ddd6fe' }}>
               <Cpu size={13} /> ResNet-18 FP32
             </span>
-          </div>
+          </div>}
         </header>
 
         {/* Dynamic Dashboard Views */}
@@ -126,6 +128,7 @@ export default function App() {
           {activeTab === 'simulator' && <SimulatorTab />}
           {activeTab === 'pareto' && <ParetoTab dataset={currentDataset} />}
           {activeTab === 'benchmarks' && <BenchmarksTab dataset={currentDataset} />}
+          {activeTab === 'v2' && <V2EvidenceTab />}
           {activeTab === 'calculator' && <CalculatorTab />}
         </main>
 
@@ -134,11 +137,11 @@ export default function App() {
           <div>
             Execution-State-Conditioned Verification Scheduling • Neural Network Memory Reliability Research
           </div>
-          <div style={{ display: 'flex', gap: '16px' }}>
+          {activeTab !== 'v2' && <div style={{ display: 'flex', gap: '16px' }}>
             <span>Dataset: {currentDataset.label}</span>
             <span>Clean Acc: 94.60% (CIFAR-10)</span>
             <span>Validated on NVIDIA RTX 3050 GPU</span>
-          </div>
+          </div>}
         </footer>
       </div>
     </div>

@@ -1,0 +1,84 @@
+{
+  "dataset_file_sha256": "841389e6f2d64f28bf17310e430aebac20ec3ba611a3c5e231dc93c645ce84de",
+  "campaign_id": "CIFAR10-SCALED-DEV",
+  "git_commit": "8f94496a8b3d3ff167c54f3bcc5eebaae79978a4",
+  "torch": "2.15.0+cpu",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "device": "cpu",
+  "synthetic": false,
+  "seed": 313,
+  "arguments": {
+    "models": [
+      "resnet18",
+      "mobilenet_v3_small"
+    ],
+    "synthetic": false,
+    "checkpoints": "../runs/cross-model-config.json",
+    "data_dir": "./data",
+    "npz": null,
+    "dataset_id": null,
+    "preprocessing": null,
+    "sample_offset": 200,
+    "classes": 10,
+    "samples": 500,
+    "injections": 8,
+    "seed": 313,
+    "input_seed": 42,
+    "campaign_id": "CIFAR10-SCALED-DEV",
+    "output": "../upstream-runs/cifar10-dev",
+    "device": "cpu",
+    "gamma": 0.1,
+    "recovery": true,
+    "threads": 1,
+    "dataset": null,
+    "sensitivity": false,
+    "min_clean_accuracy": 0.35
+  },
+  "models": [
+    {
+      "model": "resnet18",
+      "checkpoint_hash": "f656242526b567dbd46857276acbcfcb4ee74a7f8a7ae5e56557b7e8fa5d914a",
+      "modality": "image",
+      "shape": [
+        3,
+        32,
+        32
+      ],
+      "rows": 4000,
+      "harms": 131,
+      "clean_accuracy": 0.968
+    },
+    {
+      "model": "mobilenet_v3_small",
+      "checkpoint_hash": "9f8ccb80950773b7ec1345c57f697dd2d82cb1d816d77e5d5f993b4257a8932d",
+      "modality": "image",
+      "shape": [
+        3,
+        32,
+        32
+      ],
+      "rows": 4000,
+      "harms": 405,
+      "clean_accuracy": 0.566
+    }
+  ],
+  "npz_sha256": null,
+  "records_sha256": "eced7c7a12a8163519fb6adf7aa223953b31abdcb35b84d4a096a5587510fa7f",
+  "source_sha256": {
+    "src/v2/__init__.py": "ed61bac4deff20d2f813e8884c9ab4b0d32335d7a8ed8ca3945285f647e37fe9",
+    "src/v2/sensitivity.py": "cb73bea9b0aa5aff4a98d5652bb834a41f602c992dcd43b9f4a1eec0f9e7a8b9",
+    "src/v2/instrumentation.py": "27df920b258ae818df34c3fcc59db87bcd2bdd98983ed28d0d7d21697aefb359",
+    "src/v2/adapters.py": "f7271c4e86dc300520f354ab832819676d333ea8f6c304e2805a0f691726f1b0",
+    "src/v2/faults.py": "64cf1a2e74ab062bf50a2eb5285c4a9404bcd92d3f63fc32b28005dd1d99e7b4",
+    "src/v2/campaign.py": "f9294bd4131f3dbc1ff84c6eceabe2376cf9623813fcb09aa27c1089fe2fc450",
+    "src/v2/features.py": "fa5a094698d4aa22a82d7e7212f764debacff3f0a506ccba9dfa0b8286b3650f",
+    "src/v2/recovery.py": "a5ae7210e302d53770f95659cd4c75cda9f5e0aa1b4c47ec5d0a548af5da08a4",
+    "src/v2/risk.py": "3f6646b9e481683c9768131c04c8a68c53c7c7958dde59f9dc3f7a02f369458e",
+    "src/v2/metrics.py": "9a5c36b7b5b66cadb0bf4ad093fe96f3fdb6d6cc9dc3e0a3e96865d9db820942",
+    "src/v2/validation.py": "068711c1f2b8893b528b17e0b8fa7e8fdb6c8ae429ff08a7296ca36a1f720ad9",
+    "src/v2/datasets.py": "cafccf799691a187fa1cc613ac8672c6ff1b95e56b0b6d2736f48bc207a530bd",
+    "/workspace/work/upstream/experiments/run_v2.py": "b1aea05eabfb30fdb26495bc86bd82f1cd2c5597d4ad26e2914588ee4ea3ac33"
+  },
+  "assumptions": "Single transient FP32 logical activation fault; uniform selected site and element, exponent-enriched bit sampling; trusted replay; empirical harm only. Synthetic campaigns are engineering tests, not research evidence."
+}

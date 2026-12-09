@@ -1,0 +1,3 @@
+# Install a matching CUDA-enabled torch and torchvision first.
+-r requirements-vit.txt
+filelock>=3.12
