@@ -1,0 +1,192 @@
+{
+  "arguments": {
+    "checkpoint": "../runs/cross-model-config.json",
+    "data_dir": "data",
+    "output": "../upstream-runs/runtime-matched",
+    "device": "cpu",
+    "reference_offset": 1200,
+    "reference_inputs": 40,
+    "offset": 1240,
+    "inputs": 80,
+    "draws": 4,
+    "window": 4,
+    "budget_percent": 50,
+    "seed": 941,
+    "harm_limit": 0.1,
+    "resnet_clean_gate": 0.8,
+    "mobile_clean_gate": 0.35,
+    "min_clean_accuracy": {
+      "resnet18": 0.8,
+      "mobilenet_v3_small": 0.35
+    }
+  },
+  "torch": "2.15.0+cpu",
+  "device": "CPU",
+  "source_sha256": {
+    "/workspace/work/upstream/experiments/benchmark_v2_matched_budget.py": "bb57f1b09d0d5e291739712dbfb14c72bc4337ea1f2403732e517bed13da8daa",
+    "src/v2/__init__.py": "ed61bac4deff20d2f813e8884c9ab4b0d32335d7a8ed8ca3945285f647e37fe9",
+    "src/v2/adapters.py": "de2d5f3f4a4840513f567f13c27bf4fcf0d7b1f9a52f27a8a96630faf50a598d",
+    "src/v2/campaign.py": "5c6ccdc2fe492de09c4451c35bb708ec69f5fd285c4bb862792f467652cbe8e8",
+    "src/v2/datasets.py": "cafccf799691a187fa1cc613ac8672c6ff1b95e56b0b6d2736f48bc207a530bd",
+    "src/v2/faults.py": "64cf1a2e74ab062bf50a2eb5285c4a9404bcd92d3f63fc32b28005dd1d99e7b4",
+    "src/v2/features.py": "fa5a094698d4aa22a82d7e7212f764debacff3f0a506ccba9dfa0b8286b3650f",
+    "src/v2/instrumentation.py": "27df920b258ae818df34c3fcc59db87bcd2bdd98983ed28d0d7d21697aefb359",
+    "src/v2/metrics.py": "9a5c36b7b5b66cadb0bf4ad093fe96f3fdb6d6cc9dc3e0a3e96865d9db820942",
+    "src/v2/recovery.py": "a5ae7210e302d53770f95659cd4c75cda9f5e0aa1b4c47ec5d0a548af5da08a4",
+    "src/v2/risk.py": "3f6646b9e481683c9768131c04c8a68c53c7c7958dde59f9dc3f7a02f369458e",
+    "src/v2/sensitivity.py": "cb73bea9b0aa5aff4a98d5652bb834a41f602c992dcd43b9f4a1eec0f9e7a8b9",
+    "src/v2/validation.py": "068711c1f2b8893b528b17e0b8fa7e8fdb6c8ae429ff08a7296ca36a1f720ad9"
+  },
+  "dataset_sha256": "841389e6f2d64f28bf17310e430aebac20ec3ba611a3c5e231dc93c645ce84de",
+  "timing_scope": "Instrumented faulted forward plus amortized ranking and handling. Excludes window queueing, reference capture and harness labels. Forward timing is shared.",
+  "models": {
+    "resnet18": {
+      "clean_accuracy": 0.9625,
+      "checkpoint_sha256": "f656242526b567dbd46857276acbcfcb4ee74a7f8a7ae5e56557b7e8fa5d914a",
+      "records_sha256": "c0848e437d37afa0ca3e5648ce60ea27ff97799ad880c891ed4d8cc8cbab5b9a",
+      "inputs": 80,
+      "harms": 12,
+      "harmful_inputs": 11,
+      "policies": {
+        "random": {
+          "residual_harm": 0.5,
+          "harm_events": 12,
+          "missed_harms": 6,
+          "verification_rate": 0.5,
+          "residual_harm_interval_by_window": {
+            "lower": 0.25,
+            "upper": 0.7932142857142854,
+            "valid": 500,
+            "requested": 500
+          },
+          "point_estimate_meets_harm_limit": false,
+          "decision_mean_ms_per_candidate": 0.006868534374149249,
+          "handling_mean_ms_per_candidate": 12.90220362812704,
+          "instrumented_total_mean_ms_per_candidate": 39.18134352812679
+        },
+        "confidence": {
+          "residual_harm": 0.9166666666666666,
+          "harm_events": 12,
+          "missed_harms": 11,
+          "verification_rate": 0.5,
+          "residual_harm_interval_by_window": {
+            "lower": 0.75,
+            "upper": 1.0,
+            "valid": 500,
+            "requested": 500
+          },
+          "point_estimate_meets_harm_limit": false,
+          "decision_mean_ms_per_candidate": 0.017802421875146024,
+          "handling_mean_ms_per_candidate": 12.771344799999795,
+          "instrumented_total_mean_ms_per_candidate": 39.06141858750054
+        },
+        "output_deviation": {
+          "residual_harm": 0.0,
+          "harm_events": 12,
+          "missed_harms": 0,
+          "verification_rate": 0.5,
+          "residual_harm_interval_by_window": {
+            "lower": 0.0,
+            "upper": 0.0,
+            "valid": 500,
+            "requested": 500
+          },
+          "point_estimate_meets_harm_limit": true,
+          "decision_mean_ms_per_candidate": 0.015567199999821923,
+          "handling_mean_ms_per_candidate": 12.92710597187785,
+          "instrumented_total_mean_ms_per_candidate": 39.21494453750327
+        },
+        "verify_all": {
+          "residual_harm": 0.0,
+          "harm_events": 12,
+          "missed_harms": 0,
+          "verification_rate": 1.0,
+          "residual_harm_interval_by_window": {
+            "lower": 0.0,
+            "upper": 0.0,
+            "valid": 500,
+            "requested": 500
+          },
+          "point_estimate_meets_harm_limit": true,
+          "decision_mean_ms_per_candidate": 0.0028192750004762956,
+          "handling_mean_ms_per_candidate": 26.17896320312667,
+          "instrumented_total_mean_ms_per_candidate": 52.45405384375274
+        }
+      }
+    },
+    "mobilenet_v3_small": {
+      "clean_accuracy": 0.55,
+      "checkpoint_sha256": "9f8ccb80950773b7ec1345c57f697dd2d82cb1d816d77e5d5f993b4257a8932d",
+      "records_sha256": "cba6954b77d9c69ed92daf42df753a2610cbfebfccf1c593cc6c45f4de5dc0d7",
+      "inputs": 80,
+      "harms": 27,
+      "harmful_inputs": 23,
+      "policies": {
+        "random": {
+          "residual_harm": 0.4375,
+          "harm_events": 27,
+          "missed_harms": 12,
+          "verification_rate": 0.5,
+          "residual_harm_interval_by_window": {
+            "lower": 0.24576612903225808,
+            "upper": 0.615065913370998,
+            "valid": 500,
+            "requested": 500
+          },
+          "point_estimate_meets_harm_limit": false,
+          "decision_mean_ms_per_candidate": 0.005435074999837752,
+          "handling_mean_ms_per_candidate": 3.1290546843717237,
+          "instrumented_total_mean_ms_per_candidate": 9.44757546249626
+        },
+        "confidence": {
+          "residual_harm": 0.4270833333333333,
+          "harm_events": 27,
+          "missed_harms": 11,
+          "verification_rate": 0.5,
+          "residual_harm_interval_by_window": {
+            "lower": 0.2447071083808688,
+            "upper": 0.6266826923076922,
+            "valid": 500,
+            "requested": 500
+          },
+          "point_estimate_meets_harm_limit": false,
+          "decision_mean_ms_per_candidate": 0.012598396875063145,
+          "handling_mean_ms_per_candidate": 3.3836696781250453,
+          "instrumented_total_mean_ms_per_candidate": 9.709353778124807
+        },
+        "output_deviation": {
+          "residual_harm": 0.10416666666666667,
+          "harm_events": 27,
+          "missed_harms": 4,
+          "verification_rate": 0.5,
+          "residual_harm_interval_by_window": {
+            "lower": 0.0,
+            "upper": 0.2518485915492957,
+            "valid": 500,
+            "requested": 500
+          },
+          "point_estimate_meets_harm_limit": false,
+          "decision_mean_ms_per_candidate": 0.011332184375234533,
+          "handling_mean_ms_per_candidate": 3.1200844875026945,
+          "instrumented_total_mean_ms_per_candidate": 9.444502375002628
+        },
+        "verify_all": {
+          "residual_harm": 0.0,
+          "harm_events": 27,
+          "missed_harms": 0,
+          "verification_rate": 1.0,
+          "residual_harm_interval_by_window": {
+            "lower": 0.0,
+            "upper": 0.0,
+            "valid": 500,
+            "requested": 500
+          },
+          "point_estimate_meets_harm_limit": true,
+          "decision_mean_ms_per_candidate": 0.00223167812478664,
+          "handling_mean_ms_per_candidate": 5.9912235843725625,
+          "instrumented_total_mean_ms_per_candidate": 12.306540965622048
+        }
+      }
+    }
+  }
+}
