@@ -48,6 +48,14 @@ def input_digest(x):
     return hashlib.sha256(x.cpu().contiguous().numpy().tobytes()).hexdigest()
 
 
+def reference_statistics(reference):
+    # CUDA median(dim=...) returns indices and is rejected in deterministic mode.
+    cpu_reference = reference.to(device='cpu', dtype=torch.float64)
+    center = cpu_reference.median(dim=0).values
+    scale = (cpu_reference - center).abs().median(dim=0).values.clamp_min(.1)
+    return center.to(reference.device), scale.to(reference.device)
+
+
 def run_model(args, name, checkpoint):
     if checkpoint['preprocessing'] != CIFAR_PREPROCESS:
         raise ValueError(f'Unexpected preprocessing for {name}')
@@ -59,9 +67,8 @@ def run_model(args, name, checkpoint):
     if {input_digest(x) for _, x, _ in development} & {input_digest(x) for _, x, _ in heldout}:
         raise ValueError('Reference inputs and test inputs share image content')
     with torch.inference_mode():
-        reference = torch.cat([adapter.model(x.to(args.device)) for _, x, _ in development]).double()
-        center = reference.median(dim=0).values
-        scale = (reference - center).abs().median(dim=0).values.clamp_min(.1)
+        reference = torch.cat([adapter.model(x.to(args.device)) for _, x, _ in development])
+        center, scale = reference_statistics(reference)
         correct = sum(int(adapter.model(x.to(args.device)).argmax()) == y for _, x, y in heldout)
     accuracy = correct / len(heldout)
     if accuracy < args.min_clean_accuracy[name]:

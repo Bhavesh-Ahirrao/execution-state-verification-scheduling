@@ -35,6 +35,13 @@ add `--precision fp16` to both the smoke and full commands and record
 the resulting BF16 gap. If the CUDA indicator is false, check the NVIDIA
 driver and the installed PyTorch build before proceeding.
 
+If an older checkout reported `median CUDA with indices output` in
+deterministic mode, fetch the updated branch. The corrected benchmark
+computes its reference medians on the CPU and keeps the inference and
+ranking on CUDA. Use a new output directory such as
+`artifacts_v2/laptop-smoke-fixed` after updating because each run is pinned
+to the source that launched it.
+
 ## Full evidence run
 
 ```text
